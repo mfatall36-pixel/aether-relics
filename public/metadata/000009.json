@@ -1,0 +1,30 @@
+{
+  "name": "Nebula Orb",
+  "description": "Nebula Orb — an original AETHER RELICS digital collectible.",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "AETHER RELICS"
+    },
+    {
+      "trait_type": "Edition",
+      "value": "9/10"
+    },
+    {
+      "trait_type": "Model",
+      "value": "Orb"
+    },
+    {
+      "trait_type": "Background",
+      "value": "Violet Nebula"
+    },
+    {
+      "trait_type": "Symbol",
+      "value": "Orbit"
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Uncommon"
+    }
+  ]
+}

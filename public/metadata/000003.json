@@ -1,0 +1,30 @@
+{
+  "name": "Lunar Key",
+  "description": "Lunar Key — an original AETHER RELICS digital collectible.",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "AETHER RELICS"
+    },
+    {
+      "trait_type": "Edition",
+      "value": "3/10"
+    },
+    {
+      "trait_type": "Model",
+      "value": "Key"
+    },
+    {
+      "trait_type": "Background",
+      "value": "Moonlit Silver"
+    },
+    {
+      "trait_type": "Symbol",
+      "value": "Moon"
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Epic"
+    }
+  ]
+}

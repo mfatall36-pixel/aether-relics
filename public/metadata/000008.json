@@ -1,0 +1,30 @@
+{
+  "name": "Golden Scarab",
+  "description": "Golden Scarab — an original AETHER RELICS digital collectible.",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "AETHER RELICS"
+    },
+    {
+      "trait_type": "Edition",
+      "value": "8/10"
+    },
+    {
+      "trait_type": "Model",
+      "value": "Scarab"
+    },
+    {
+      "trait_type": "Background",
+      "value": "Desert Gold"
+    },
+    {
+      "trait_type": "Symbol",
+      "value": "Scarab"
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Rare"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Ancient Sigil",
+  "description": "Ancient Sigil — an original AETHER RELICS digital collectible.",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "AETHER RELICS"
+    },
+    {
+      "trait_type": "Edition",
+      "value": "10/10"
+    },
+    {
+      "trait_type": "Model",
+      "value": "Sigil"
+    },
+    {
+      "trait_type": "Background",
+      "value": "Emerald Temple"
+    },
+    {
+      "trait_type": "Symbol",
+      "value": "Rune"
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Uncommon"
+    }
+  ]
+}

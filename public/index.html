@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09080c">
+<title>AETHER RELICS</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--relic-spin-duration:28s;}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#09080c;color:#f6e5c1;
+ font-family:Georgia,serif;
+}
+header{text-align:center;padding:30px 12px 20px}
+.logo{
+ color:#edc36e;letter-spacing:5px;
+ font-size:25px;font-weight:bold;
+ text-shadow:0 0 18px #9d702e;
+}
+.sub{font:10px Arial;color:#a99776;letter-spacing:3px;margin-top:10px}
+.banner{
+ margin:12px;padding:27px 15px;
+ border:1px solid #70572d;border-radius:18px;
+ text-align:center;
+ background:radial-gradient(circle,#49351c,#17121b 65%,#09080c);
+}
+.banner h1{font-size:23px;color:#f4d28b;margin:3px}
+.banner p{font:12px/1.8 Arial;color:#c0ae8d}
+.stats{display:flex;justify-content:space-around;text-align:center;padding:18px 4px}
+.stat strong{display:block;color:#e9bd62;font:22px Arial}
+.stat span{font:9px Arial;color:#a99b80}
+h2{font-size:15px;letter-spacing:2px;color:#e9bd62;padding:0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{
+animation:floatCard 4s ease-in-out infinite;
+ background:linear-gradient(145deg,#211b20,#100e13);
+ border:1px solid #594529;border-radius:14px;
+ overflow:hidden;cursor:pointer;
+}
+@keyframes floatCard{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-5px)}
+    }
+    @keyframes glowArt{
+      0%,100%{filter:drop-shadow(0 0 5px #a87935)}
+      50%{filter:drop-shadow(0 0 18px #f0c66e)}
+    }
+    @keyframes shimmer{
+      0%,100%{box-shadow:0 0 8px #765326}
+      50%{box-shadow:0 0 22px #d6a64d}
+    }
+    .art{
+ height:190px;background:radial-gradient(circle,#49351c,#151018 70%);
+ display:flex;align-items:center;justify-content:center;
+}
+.art img{
+      width:100%;height:100%;object-fit:contain;
+      animation:glowArt 3s ease-in-out infinite;
+    }
+
+.card:nth-child(even){animation-delay:1.2s}
+    .card:active{transform:scale(.97)}
+    .info{padding:12px}
+    .sales{
+      margin-top:16px;padding:14px;
+      border:1px solid #70572d;border-radius:14px;
+      background:linear-gradient(145deg,#211a20,#100d13);
+      animation:shimmer 3s ease-in-out infinite;
+    }
+    .sales h3{margin:0 0 8px;color:#edc36e;font:bold 15px Arial}
+    .sales p{font:11px/1.7 Arial;color:#b8a98d}
+    .pay-option{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:8px;margin-top:10px;padding:12px;
+      border:1px solid #594529;border-radius:10px;
+      background:#17121a;color:#f5dfb5;font:12px Arial;
+    }
+    .pay-option button{
+      width:auto;min-width:105px;margin:0;padding:11px;
+      font-size:11px;cursor:pointer;
+    }
+    .pay-option.ton button{
+      background:linear-gradient(110deg,#168bd0,#8bd8ff);
+      color:#071522;
+    }
+    .pay-option.stars button{
+      background:linear-gradient(110deg,#b88739,#f1d58a);
+    }
+    .fee{color:#edc36e;font-weight:bold}
+
+.pay-price{
+ margin-top:9px;
+ color:#f3d28b;
+ font:bold 15px Arial;
+ text-shadow:0 0 10px #bd8a42;
+ animation:pricePulse 2.5s ease-in-out infinite;
+}
+.net-price{
+ margin-top:5px;
+ color:#a9d8a4;
+ font:10px Arial;
+}
+.pay-option button{
+ animation:buttonGlow 2s ease-in-out infinite;
+ transition:transform .2s,filter .2s;
+}
+.pay-option button:active{
+ transform:scale(.94);
+ filter:brightness(1.3);
+}
+@keyframes pricePulse{
+ 0%,100%{opacity:.85;text-shadow:0 0 5px #bd8a42}
+ 50%{opacity:1;text-shadow:0 0 16px #f4d28b}
+}
+@keyframes buttonGlow{
+ 0%,100%{box-shadow:0 0 5px #8e682f}
+ 50%{box-shadow:0 0 17px #e6bd70}
+}
+.name{font:bold 13px Arial;color:#f5dba8}
+.number{font:11px Arial;color:#d4ad62;margin-top:7px}
+.trait{font:10px Arial;color:#a99a80;margin-top:7px}
+.tag{font:9px Arial;color:#e8c77d;margin-top:8px;letter-spacing:1px}
+.detail{
+ display:none;position:fixed;inset:0;z-index:5;
+ overflow:auto;background:#09080c;padding:18px;
+}
+.detail .art{height:48vh;max-height:430px;border:1px solid #70572d;border-radius:16px}
+
+.detail .art img.solar-floating{
+  animation:solarFloat var(--solar-float-duration,3s) ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes solarFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.solar-speed-controls{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;margin:12px auto 18px;
+  font:11px Arial;color:#e9bd62;
+}
+.solar-speed-controls button{
+  background:#211a20;color:#f4d28b;
+  border:1px solid #8e682f;border-radius:9px;
+  padding:9px 13px;font:bold 11px Arial;
+}
+.solar-speed-controls span{min-width:35px;text-align:center}
+
+.detail .art img{width:100%;height:100%;object-fit:contain}
+.detail h2{padding:0;font-size:21px}
+.properties{
+ border:1px solid #594529;border-radius:12px;
+ padding:14px;margin-top:15px;background:#151219;
+}
+.prop{display:flex;justify-content:space-between;gap:10px;
+ padding:10px 0;border-bottom:1px solid #30271d;
+ font:12px Arial}
+.prop:last-child{border:0}
+.prop span:first-child{color:#a99a80}
+.prop span:last-child{color:#edc879;text-align:right}
+button{
+ width:100%;padding:14px;margin:12px 0;
+ border:0;border-radius:10px;
+ background:linear-gradient(110deg,#b88739,#f1d58a);
+ color:#17100a;font-weight:bold;
+}
+footer{text-align:center;padding:28px;color:#776b58;font:10px Arial}
+.status{text-align:center;color:#a99a80;font:11px Arial;padding:12px}
+
+/* Telegram collectibles market */
+@keyframes cometFloat {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-12px) rotate(5deg); }
+}
+@keyframes marketGlow {
+  0%,100% { box-shadow:0 0 8px #765326; }
+  50% { box-shadow:0 0 25px #bd83d9; }
+}
+.market-section { padding:12px; }
+.market-card {
+  overflow:hidden;
+  border:1px solid #79518b;
+  border-radius:18px;
+  background:linear-gradient(145deg,#25172c,#100e16);
+  animation:marketGlow 3s ease-in-out infinite;
+}
+.market-art {
+  height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle,#9c65a8,#57335f 65%,#211526);
+}
+.market-art span {
+  font-size:90px;
+  filter:drop-shadow(0 0 18px #65d8ff);
+  animation:cometFloat 3s ease-in-out infinite;
+}
+.market-info { padding:16px; }
+.market-title { color:#f5dba8;font:bold 17px Arial; }
+.market-sub { color:#c5a5d5;font:12px Arial;margin-top:7px; }
+.market-traits {
+  display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;
+}
+.market-traits span {
+  background:#302139;border:1px solid #60436e;
+  color:#e7c9f3;border-radius:20px;
+  padding:7px 9px;font:10px Arial;
+}
+.market-price {
+  color:#f3d28b;font:bold 23px Arial;margin-top:16px;
+}
+.market-price small {
+  display:block;color:#a99b80;font:10px Arial;margin-top:5px;
+}
+.market-fees {
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;
+}
+.market-fees div {
+  padding:12px 7px;text-align:center;
+  border:1px solid #594529;border-radius:10px;
+  color:#f3d28b;font:12px Arial;
+}
+.market-link {
+  display:block;text-align:center;text-decoration:none;
+  margin-top:14px;padding:14px;border-radius:10px;
+  background:linear-gradient(110deg,#8c58a1,#d6a5e8);
+  color:#160e1b;font:bold 12px Arial;
+}
+.market-note {
+  color:#b8a98d;font:10px/1.8 Arial;
+  text-align:center;margin:13px 2px 2px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">AETHER RELICS</div>
+ <div class="sub">THE DIGITAL LUXURY COLLECTION</div>
+</header>
+
+<section class="banner">
+ <h1>BEYOND THE ORDINARY</h1>
+ <p>Ten unique digital relics.<br>
+ A universe of gold, crystal and rarity.</p>
+</section>
+
+<div class="stats">
+ <div class="stat"><strong>10</strong><span>COLLECTIBLES</span></div>
+ <div class="stat"><strong>TON</strong><span>PLANNED NETWORK</span></div>
+ <div class="stat"><strong>5%</strong><span>STARS FEE</span></div>
+<div class="stat"><strong>10%</strong><span>TON FEE</span></div>
+</div>
+
+<h2>THE COLLECTION</h2>
+<div class="grid" id="collection"></div>
+<div class="status" id="status">Loading collection...</div>
+
+
+<section class="market-section" id="aether-market">
+  <h2>AETHER RELICS MARKETPLACE</h2>
+  <div class="market-card">
+    <div class="market-art"><span>💎</span></div>
+    <div class="market-info">
+      <div class="market-title">THE AETHER MARKET</div>
+      <div class="market-sub">TEN UNIQUE DIGITAL RELICS</div>
+      <div class="market-fees">
+        <div>⭐ Telegram Stars<br><b>5% marketplace fee</b></div>
+        <div>💎 TON<br><b>10% marketplace fee</b></div>
+      </div>
+      <p class="market-note">
+        PRICE DISPLAY IS PREVIEW ONLY.
+        Buying, selling, wallet payments and NFT transfers are not activated yet.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="detail" id="detail">
+ <button onclick="closeDetail()">← BACK TO COLLECTION</button>
+ <div id="detailContent"></div>
+</div>
+
+<footer>
+ AETHER RELICS · INDEPENDENT DIGITAL COLLECTION<br>
+ Not affiliated with or endorsed by Telegram
+</footer>
+
+<script>
+const files=[
+ ["Solar Crown","000001_Solar_Crown.gif","000001.json"],
+ ["Crystal Phoenix","000002_Crystal_Phoenix_Optimized.gif","000002.json"],
+ ["Lunar Key","000003_Lunar_Key.gif","000003.json"],
+ ["Eternal Eye","000004_Eternal_Eye.gif","000004.json"],
+ ["Celestial Heart","000005_Celestial_Heart.gif","000005.json"],
+ ["Aether Compass","000006_Aether_Compass.gif","000006.json"],
+ ["Frost Relic","000007_Frost_Relic.gif","000007.json"],
+ ["Golden Scarab","000008_Golden_Scarab.gif","000008.json"],
+ ["Nebula Orb","000009_Nebula_Orb.gif","000009.json"],
+ ["Ancient Sigil","000010_Ancient_Sigil.gif","000010.json"]
+];
+
+const grid=document.getElementById("collection");
+const status=document.getElementById("status");
+let items=[];
+let pricing=null;
+let solarFloatDuration=3;
+
+async function loadPricing(){
+ try{
+  const response=await fetch("pricing.json?v=1");
+  if(!response.ok) throw new Error("Pricing unavailable");
+  pricing=await response.json();
+ }catch(e){
+  console.warn("Pricing preview unavailable:",e.message);
+ }
+}
+
+function addPriceInfo(container, rarity, method){
+ const tier=pricing?.tiers?.[rarity];
+ if(!tier) return;
+
+ const isStars=method==="stars";
+ const fee=isStars
+  ? pricing.marketplace_fees.stars_percent
+  : pricing.marketplace_fees.ton_percent;
+ const amount=isStars ? tier.stars : Number(tier.ton);
+ const net=isStars
+  ? Math.floor(amount*(100-fee)/100)
+  : (amount*(100-fee)/100).toFixed(9).replace(/0+$/,"").replace(/\.$/,"");
+
+ const line=document.createElement("div");
+ line.className="pay-price";
+ line.textContent=(isStars?"⭐ ":"💎 ")+amount+" "+(isStars?"Stars":"TON");
+
+ const received=document.createElement("div");
+ received.className="net-price";
+ received.textContent="After fee: "+net+" "+(isStars?"Stars":"TON");
+
+ container.append(line,received);
+}
+
+function getTrait(data,name){
+ const a=data.attributes?.find(x=>x.trait_type===name);
+ return a ? a.value : "—";
+}
+
+async function loadCollection(){
+ await loadPricing();
+
+ for(let i=0;i<files.length;i++){
+  const [name,gif,json]=files[i];
+  try{
+   const response=await fetch("metadata/"+json);
+   if(!response.ok) throw new Error("Metadata unavailable");
+   const metadata=await response.json();
+   items.push({name,gif,metadata});
+  }catch(e){
+   items.push({name,gif,metadata:{attributes:[]}});
+  }
+  const item=items[i];
+  const rarity=getTrait(item.metadata,"Rarity");
+  const card=document.createElement("div");
+  card.className="card";
+  const art=document.createElement("div");
+  art.className="art";
+  const img=document.createElement("img");
+  img.src="assets/animated/"+gif;
+  img.alt=name;
+  img.loading="lazy";
+  art.appendChild(img);
+  const info=document.createElement("div");
+  info.className="info";
+  const title=document.createElement("div");
+  title.className="name";
+  title.textContent=name;
+  const number=document.createElement("div");
+  number.className="number";
+  number.textContent="#"+String(i+1).padStart(6,"0");
+  const trait=document.createElement("div");
+  trait.className="trait";
+  trait.textContent=getTrait(item.metadata,"Background");
+  const tag=document.createElement("div");
+  tag.className="tag";
+  tag.textContent=rarity.toUpperCase();
+  info.append(title,number,trait,tag);
+  card.append(art,info);
+  card.addEventListener("click",()=>openDetail(i));
+  grid.appendChild(card);
+ }
+ status.textContent="10 DIGITAL COLLECTIBLES · COLLECTION LOADED";
+}
+
+function openDetail(i){
+ const item=items[i];
+ const m=item.metadata;
+ const content=document.getElementById("detailContent");
+ content.replaceChildren();
+
+ const art=document.createElement("div");
+ art.className="art";
+ const img=document.createElement("img");
+ img.src="assets/animated/"+item.gif;
+ img.alt=item.name;
+ art.appendChild(img);
+ content.appendChild(art);
+
+  if(i===0){
+    img.classList.add("solar-floating");
+    img.style.setProperty("--solar-float-duration",solarFloatDuration+"s");
+    const controls=document.createElement("div");
+    controls.className="solar-speed-controls";
+    const slower=document.createElement("button");
+    slower.type="button";
+    slower.textContent="SLOWER";
+    const speed=document.createElement("span");
+    speed.textContent=solarFloatDuration.toFixed(1)+"s";
+    const faster=document.createElement("button");
+    faster.type="button";
+    faster.textContent="FASTER";
+    function updateSolarSpeed(){
+      img.style.setProperty("--solar-float-duration",solarFloatDuration+"s");
+      speed.textContent=solarFloatDuration.toFixed(1)+"s";
+    }
+    slower.addEventListener("click",()=>{
+      solarFloatDuration=Math.min(6,solarFloatDuration+0.5);
+      updateSolarSpeed();
+    });
+    faster.addEventListener("click",()=>{
+      solarFloatDuration=Math.max(1,solarFloatDuration-0.5);
+      updateSolarSpeed();
+    });
+    controls.append(slower,speed,faster);
+    content.appendChild(controls);
+  }
+
+  
+
+ const title=document.createElement("h2");
+ title.textContent=item.name;
+ content.appendChild(title);
+
+ const number=document.createElement("p");
+ number.style.color="#d5ad60";
+ number.textContent="#"+String(i+1).padStart(6,"0");
+ content.appendChild(number);
+
+ const box=document.createElement("div");
+ box.className="properties";
+
+ const fields=["Collection","Edition","Model","Background","Symbol","Rarity"];
+ fields.forEach(key=>{
+  const row=document.createElement("div");
+  row.className="prop";
+  const left=document.createElement("span");
+  left.textContent=key;
+  const right=document.createElement("span");
+  right.textContent=getTrait(m,key);
+  if(key==="Edition") right.textContent=(i+1)+"/10";
+  if(key==="Collection") right.textContent="AETHER RELICS";
+  row.append(left,right);
+  box.appendChild(row);
+ });
+
+ ["Blockchain ownership","Price"].forEach((key,j)=>{
+  const row=document.createElement("div");
+  row.className="prop";
+  const left=document.createElement("span");
+  left.textContent=key;
+  const right=document.createElement("span");
+  right.textContent=j===0?"Not yet minted":"Not listed";
+  row.append(left,right);
+  box.appendChild(row);
+ });
+
+ content.appendChild(box);
+ 
+  const sales = document.createElement("div");
+  sales.className = "sales";
+
+  const salesTitle = document.createElement("h3");
+  salesTitle.textContent = "CHOOSE YOUR PAYMENT";
+  sales.appendChild(salesTitle);
+
+  const note = document.createElement("p");
+  note.textContent = "Marketplace fees: Stars 5% · TON 10%. Payment is not connected yet.";
+  sales.appendChild(note);
+
+  const stars = document.createElement("div");
+  stars.className = "pay-option stars";
+  stars.innerHTML = '<span>⭐ Telegram Stars<br><b class="fee">5% fee</b></span>';
+  addPriceInfo(stars, getTrait(m,"Rarity"), "stars");
+
+  const starsBtn = document.createElement("button");
+  starsBtn.textContent = "PREVIEW STARS · NOT ACTIVE";
+  starsBtn.addEventListener("click", () => paymentNotice("Telegram Stars"));
+  stars.appendChild(starsBtn);
+
+  const ton = document.createElement("div");
+  ton.className = "pay-option ton";
+  ton.innerHTML = '<span>💎 TON<br><b class="fee">10% fee</b></span>';
+  addPriceInfo(ton, getTrait(m,"Rarity"), "ton");
+
+  const tonBtn = document.createElement("button");
+  tonBtn.textContent = "PREVIEW TON · NOT ACTIVE";
+  tonBtn.addEventListener("click", () => paymentNotice("TON"));
+  ton.appendChild(tonBtn);
+
+  sales.append(stars, ton);
+  content.appendChild(sales);
+
+  document.getElementById("detail").style.display="block";
+}
+
+function paymentNotice(method){
+  const message = method + " payment is not connected yet. No payment was made.";
+  if(window.Telegram?.WebApp?.showAlert){
+    Telegram.WebApp.showAlert(message);
+  }else{
+    alert(message);
+  }
+}
+
+function closeDetail(){
+ document.getElementById("detail").style.display="none";
+}
+
+
+// volumeSpinControl: experimental Android volume-key handler
+(function volumeSpinControl(){
+  let duration = 28;
+  const minDuration = 4;
+  const maxDuration = 90;
+
+  const indicator = document.createElement("div");
+  indicator.id = "spinSpeedStatus";
+  indicator.textContent = "سرعت چرخش: معمولی";
+  indicator.style.cssText =
+    "position:fixed;bottom:18px;left:50%;transform:translateX(-50%);" +
+    "z-index:9999;background:#211a20;color:#f5dfb5;border:1px solid #b88a43;" +
+    "border-radius:20px;padding:9px 16px;font:12px Arial;display:none";
+  document.body.appendChild(indicator);
+
+  let hideIndicator;
+  function changeSpeed(direction){
+    duration = direction === "faster"
+      ? Math.max(minDuration, duration * 0.85)
+      : Math.min(maxDuration, duration / 0.85);
+
+    document.documentElement.style.setProperty(
+      "--relic-spin-duration", duration.toFixed(1) + "s"
+    );
+
+    indicator.textContent =
+      "سرعت چرخش: " + (28 / duration).toFixed(1) + "x";
+    indicator.style.display = "block";
+
+    clearTimeout(hideIndicator);
+    hideIndicator = setTimeout(() => {
+      indicator.style.display = "none";
+    }, 1800);
+  }
+
+  window.addEventListener("keydown", function(e){
+    const key = e.key;
+    const code = e.code;
+    const up = key === "AudioVolumeUp" || key === "VolumeUp" ||
+               code === "AudioVolumeUp" || e.keyCode === 175;
+    const down = key === "AudioVolumeDown" || key === "VolumeDown" ||
+                 code === "AudioVolumeDown" || e.keyCode === 174;
+
+    if(up || down){
+      e.preventDefault();
+      changeSpeed(up ? "faster" : "slower");
+    }
+  }, true);
+})();
+
+loadCollection();
+
+if(window.Telegram?.WebApp){
+ Telegram.WebApp.ready();
+ Telegram.WebApp.expand();
+}
+</script>
+
+<!-- PHOENIX PREVIEW -->
+<section id="phoenix-preview" style="
+  margin:24px 12px;padding:16px;
+  border:1px solid #70572d;border-radius:18px;
+  background:#15121d;text-align:center;color:#f5dfaa">
+  <h3>Crystal Phoenix — Frame Preview</h3>
+  <img
+    src="/assets/preview/phoenix_royal.gif?v=2"
+    alt="Crystal Phoenix animation frames"
+    style="display:block;width:100%;height:auto;
+    max-width:744px;margin:12px auto;border-radius:12px">
+  <p style="font-size:13px;opacity:.8">
+    بررسی فریم‌های اصلی ققنوس
+  </p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "tiers": {
+    "Legendary": {
+      "stars": 500,
+      "ton": "1"
+    },
+    "Epic": {
+      "stars": 300,
+      "ton": "0.6"
+    },
+    "Rare": {
+      "stars": 180,
+      "ton": "0.35"
+    },
+    "Uncommon": {
+      "stars": 100,
+      "ton": "0.2"
+    }
+  },
+  "marketplace_fees": {
+    "stars_percent": 5,
+    "ton_percent": 10
+  },
+  "preview_only": true,
+  "payments_enabled": false
+}
