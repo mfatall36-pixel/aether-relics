@@ -523,37 +523,6 @@ input::placeholder, textarea::placeholder {
 #phoenix-preview img { border-radius: 12px; }
 
 
-/* AETHER_HYBRID_ELITE_GYRO_BOX */
-.gyro-section{margin:22px 12px;padding:18px 14px;background:#212d3b;
-border:1px solid #2b3948;border-radius:18px;text-align:center;color:#f5f5f5}
-.gyro-section h2{margin:0 0 8px;color:#f5f5f5;font: bold 18px Arial}
-.gyro-section p{color:#8b9eae;font:12px/1.7 Arial}
-.gyro-stage{height:260px;display:flex;align-items:center;justify-content:center;
-perspective:850px;overflow:hidden;touch-action:pan-y}
-.gyro-box{position:relative;width:150px;height:150px;transform-style:preserve-3d;
-transform:rotateX(0deg) rotateY(0deg);will-change:transform}
-.gyro-face{position:absolute;display:flex;align-items:center;justify-content:center;
-border:1px solid rgba(115,190,255,.8);background:linear-gradient(145deg,#294b69,#172b40 65%,#101d2b);
-box-shadow:inset 0 0 24px rgba(51,144,236,.24),0 0 18px rgba(51,144,236,.12);
-color:#d9efff;font-family:Arial,sans-serif;backface-visibility:visible}
-.gyro-front,.gyro-back{width:150px;height:150px}
-.gyro-front{transform:translateZ(60px);flex-direction:column;gap:8px}
-.gyro-back{transform:rotateY(180deg) translateZ(60px)}
-.gyro-right,.gyro-left{width:120px;height:150px;left:15px}
-.gyro-right{transform:rotateY(90deg) translateZ(75px)}
-.gyro-left{transform:rotateY(-90deg) translateZ(75px)}
-.gyro-top,.gyro-bottom{width:150px;height:120px;top:15px}
-.gyro-top{transform:rotateX(90deg) translateZ(75px)}
-.gyro-bottom{transform:rotateX(-90deg) translateZ(75px)}
-.gyro-symbol{font-size:38px;color:#73c7ff;text-shadow:0 0 18px #3390ec}
-.gyro-name{font-size:11px;letter-spacing:2px;font-weight:bold}
-.gyro-side-mark{font-size:10px;letter-spacing:2px;color:#9bd8ff}
-.gyro-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-.gyro-controls button{border:0;border-radius:20px;padding:11px 17px;
-background:#3390ec;color:white;font-weight:bold}
-.gyro-controls button.secondary{background:#2b3948;border:1px solid #456078}
-#gyro-status{min-height:20px;color:#8b9eae;font:12px Arial;margin-top:12px}
-
 </style>
 </head>
 <body>
@@ -570,29 +539,7 @@ background:#3390ec;color:white;font-weight:bold}
 </section>
 
 
-<section class="gyro-section" id="aether-gyro-box">
-  <h2>HYBRID ELITE · GYRO BOX</h2>
-  <p>جعبه شناور با تراز خودکار و حسگر حرکتی گوشی</p>
-  <div class="gyro-stage">
-    <div class="gyro-box" id="aether-gyro-model">
-      <div class="gyro-face gyro-front">
-        <div class="gyro-symbol">✧</div>
-        <div class="gyro-name">AETHER RELICS</div>
-        <div class="gyro-side-mark">HYBRID ELITE</div>
-      </div>
-      <div class="gyro-face gyro-back"><span class="gyro-side-mark">AETHER · 001</span></div>
-      <div class="gyro-face gyro-right"><span class="gyro-side-mark">ELITE</span></div>
-      <div class="gyro-face gyro-left"><span class="gyro-side-mark">GENESIS</span></div>
-      <div class="gyro-face gyro-top"><span class="gyro-side-mark">✧</span></div>
-      <div class="gyro-face gyro-bottom"></div>
-    </div>
-  </div>
-  <div class="gyro-controls">
-    <button type="button" id="gyro-start">فعال‌سازی حسگر</button>
-    <button type="button" class="secondary" id="gyro-reset">تنظیم تراز</button>
-  </div>
-  <div id="gyro-status">گوشی را صاف نگه دار و حسگر را فعال کن</div>
-</section>
+
 
 <div class="stats">
  <div class="stat"><strong>10</strong><span>COLLECTIBLES</span></div>
@@ -928,150 +875,7 @@ function closeDetail(){
 
 
 
-// AETHER HYBRID ELITE GYRO BOX · GRAVITY STABILIZER
-(function(){
-  const box = document.getElementById("aether-gyro-model");
-  const start = document.getElementById("gyro-start");
-  const reset = document.getElementById("gyro-reset");
-  const status = document.getElementById("gyro-status");
-  if(!box || !start || !reset || !status) return;
 
-  let baseGravity = null;
-  let target = [1,0,0,0];
-  let current = [1,0,0,0];
-  let active = false;
-  let frame = null;
-
-  const dot = (a,b) => a.reduce((s,v,i)=>s+v*b[i],0);
-
-  function normalize(q){
-    const n=Math.sqrt(dot(q,q)) || 1;
-    return q.map(v=>v/n);
-  }
-
-  function gravityVector(beta,gamma){
-    const b=beta*Math.PI/180;
-    const g=gamma*Math.PI/180;
-    return normalize([
-      -Math.sin(g),
-      Math.sin(b)*Math.cos(g),
-      Math.cos(b)*Math.cos(g)
-    ]);
-  }
-
-  function fromVectors(a,b){
-    const cross=[
-      a[1]*b[2]-a[2]*b[1],
-      a[2]*b[0]-a[0]*b[2],
-      a[0]*b[1]-a[1]*b[0]
-    ];
-    const d=Math.max(-1,Math.min(1,dot(a,b)));
-
-    if(d < -0.999999){
-      let axis=Math.abs(a[0])<0.9
-        ? [0,-a[2],a[1]]
-        : [-a[1],a[0],0];
-      const n=Math.hypot(...axis)||1;
-      return [0,...axis.map(v=>v/n)];
-    }
-
-    return normalize([1+d,...cross]);
-  }
-
-  function slerp(a,b,t){
-    let d=dot(a,b);
-    if(d<0){
-      b=b.map(v=>-v);
-      d=-d;
-    }
-    d=Math.max(-1,Math.min(1,d));
-
-    if(d>0.9995)
-      return normalize(a.map((v,i)=>v+(b[i]-v)*t));
-
-    const theta=Math.acos(d);
-    const s=Math.sin(theta);
-    const x=Math.sin((1-t)*theta)/s;
-    const y=Math.sin(t*theta)/s;
-
-    return a.map((v,i)=>v*x+b[i]*y);
-  }
-
-  function applyRotation(q){
-    const [w,x,y,z]=q;
-    const xx=x*x, yy=y*y, zz=z*z;
-
-    const m=[
-      1-2*(yy+zz), 2*(x*y+w*z), 2*(x*z-w*y), 0,
-      2*(x*y-w*z), 1-2*(xx+zz), 2*(y*z+w*x), 0,
-      2*(x*z+w*y), 2*(y*z-w*x), 1-2*(xx+yy), 0,
-      0,0,0,1
-    ];
-
-    box.style.transform="matrix3d("+m.join(",")+")";
-  }
-
-  function animate(){
-    current=slerp(current,target,0.14);
-    applyRotation(current);
-    frame=requestAnimationFrame(animate);
-  }
-
-  function orientation(event){
-    if(event.beta===null || event.gamma===null) return;
-
-    const gravity=gravityVector(event.beta,event.gamma);
-
-    if(!baseGravity){
-      baseGravity=gravity;
-      status.textContent="تراز مرجع ثبت شد؛ جعبه پایدار است";
-      return;
-    }
-
-    target=fromVectors(baseGravity,gravity);
-  }
-
-  async function enable(){
-    if(!window.isSecureContext){
-      status.textContent="حسگر به اتصال HTTPS نیاز دارد";
-      return;
-    }
-
-    if(!("DeviceOrientationEvent" in window)){
-      status.textContent="حسگر در این مرورگر پشتیبانی نمی‌شود";
-      return;
-    }
-
-    try{
-      if(typeof DeviceOrientationEvent.requestPermission==="function"){
-        const permission=await DeviceOrientationEvent.requestPermission();
-        if(permission!=="granted"){
-          status.textContent="اجازه دسترسی به حسگر داده نشد";
-          return;
-        }
-      }
-
-      if(!active){
-        window.addEventListener("deviceorientation",orientation,true);
-        active=true;
-        baseGravity=null;
-        if(frame===null) animate();
-        start.textContent="حسگر فعال است";
-        status.textContent="گوشی را در وضعیت مرجع نگه دار...";
-      }
-    }catch(error){
-      status.textContent="فعال‌سازی حسگر ناموفق بود";
-    }
-  }
-
-  start.addEventListener("click",enable);
-
-  reset.addEventListener("click",function(){
-    baseGravity=null;
-    target=[1,0,0,0];
-    status.textContent="گوشی را در وضعیت مرجع نگه دار؛ تراز مجدد انجام می‌شود";
-  });
-})();
 
 
 loadCollection();
