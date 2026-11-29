@@ -433,6 +433,95 @@ button:active {
   }
 }
 
+
+/* AETHER_TELEGRAM_STYLE_V2 */
+:root {
+  --tg-bg: #17212b;
+  --tg-panel: #212d3b;
+  --tg-panel-2: #1d2936;
+  --tg-border: #2b3948;
+  --tg-text: #f5f5f5;
+  --tg-muted: #8b9eae;
+  --tg-blue: #3390ec;
+  --tg-blue-pressed: #287fcf;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+html, body {
+  background: var(--tg-bg) !important;
+  color: var(--tg-text) !important;
+}
+body { min-height: 100vh; }
+header, main { color: var(--tg-text); }
+h1, h2, h3, .logo, .name, .market-title {
+  color: var(--tg-text) !important;
+  text-shadow: none !important;
+  letter-spacing: normal !important;
+}
+.sub, .stat span, .number, .trait, .tag, footer,
+.status, .market-sub, .market-note, .small,
+.banner p, .sales p {
+  color: var(--tg-muted) !important;
+}
+.banner, .card, .sales, .pay-option, .properties,
+.market-card, .market-fees div, .market-traits span,
+.detail .art, #phoenix-preview, .status {
+  background: var(--tg-panel) !important;
+  border: 1px solid var(--tg-border) !important;
+  box-shadow: none !important;
+}
+.banner { text-align: left; }
+.art, .market-art {
+  background: var(--tg-panel-2) !important;
+}
+.card, .market-card, .sales {
+  animation: none !important;
+}
+.art img, .market-art img {
+  animation: none !important;
+  filter: none !important;
+}
+button, .market-link, .pay-option button {
+  background: var(--tg-blue) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+button:active, .market-link:active {
+  background: var(--tg-blue-pressed) !important;
+}
+input, textarea, select {
+  background: var(--tg-bg) !important;
+  color: var(--tg-text) !important;
+  border: 1px solid var(--tg-border) !important;
+  border-radius: 10px;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--tg-muted) !important;
+}
+.prop, .market-fees div {
+  border-color: var(--tg-border) !important;
+}
+.prop span:first-child, .market-price small {
+  color: var(--tg-muted) !important;
+}
+.prop span:last-child, .fee, .pay-price, .net-price,
+.market-price, .stat strong {
+  color: var(--tg-text) !important;
+  text-shadow: none !important;
+}
+#spinSpeedStatus {
+  background: var(--tg-panel) !important;
+  color: var(--tg-text) !important;
+  border: 1px solid var(--tg-border) !important;
+}
+#phoenix-preview img { border-radius: 12px; }
+
 </style>
 </head>
 <body>
