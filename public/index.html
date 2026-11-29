@@ -523,6 +523,59 @@ input::placeholder, textarea::placeholder {
 #phoenix-preview img { border-radius: 12px; }
 
 
+
+/* AETHER RELICS — read-only pricing preview */
+.pricing-preview {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--tg-border, #594529);
+  border-radius: 12px;
+  background: var(--tg-panel-2, #17121a);
+}
+.pricing-preview h3 {
+  margin: 0 0 12px;
+  color: var(--tg-text, #f3d28b);
+  font: bold 14px Arial, sans-serif;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.pricing-tier {
+  padding: 12px 9px;
+  border: 1px solid var(--tg-border, #594529);
+  border-radius: 10px;
+  background: var(--tg-panel, #211a20);
+}
+.pricing-tier strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--tg-text, #f3d28b);
+  font: bold 12px Arial, sans-serif;
+}
+.pricing-tier span {
+  display: block;
+  color: var(--tg-muted, #b8a98d);
+  font: 12px/1.8 Arial, sans-serif;
+}
+.pricing-fee-summary {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--tg-border, #594529);
+  color: var(--tg-muted, #b8a98d);
+  font: 11px/1.9 Arial, sans-serif;
+}
+.pricing-status {
+  margin-top: 10px;
+  color: var(--tg-muted, #b8a98d);
+  font: 10px/1.8 Arial, sans-serif;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -534,23 +587,18 @@ input::placeholder, textarea::placeholder {
 
 <section class="banner">
  <h1>BEYOND THE ORDINARY</h1>
- <p>Ten unique digital relics.<br>
- A universe of gold, crystal and rarity.</p>
+ <p>A new chapter of digital creation.<br>The AETHER RELICS marketplace.</p>
 </section>
 
 
 
 
 <div class="stats">
- <div class="stat"><strong>10</strong><span>COLLECTIBLES</span></div>
- <div class="stat"><strong>TON CONNECT</strong><span>WALLET CONNECTION</span></div>
- <div class="stat"><strong>5%</strong><span>STARS FEE</span></div>
-<div class="stat"><strong>NFT</strong><span>DIRECT DELIVERY</span></div>
+  <div class="stat"><strong>TON CONNECT</strong><span>WALLET CONNECTION</span></div>
+  <div class="stat"><strong>5%</strong><span>PROPOSED STARS FEE</span></div>
 </div>
 
-<h2>THE COLLECTION</h2>
-<div class="grid" id="collection"></div>
-<div class="status" id="status">Loading collection...</div>
+<section class="collection-empty" id="collection-empty"><h2>NEW DIGITAL CREATIONS</h2><p>New AETHER RELICS collectibles are being prepared.</p></section>
 
 
 <section class="market-section" id="aether-market">
@@ -559,7 +607,7 @@ input::placeholder, textarea::placeholder {
     <div class="market-art"><span>💎</span></div>
     <div class="market-info">
       <div class="market-title">THE AETHER MARKET</div>
-      <div class="market-sub">TEN UNIQUE DIGITAL RELICS</div>
+      <div class="market-sub">AETHER RELICS DIGITAL MARKETPLACE</div>
       <div class="market-fees">
         <div>⭐ Telegram Stars<br><b>Digital goods checkout</b></div>
         <div>🔗 TON Connect<br><b>Wallet connection only</b></div>
@@ -571,12 +619,19 @@ input::placeholder, textarea::placeholder {
       </p>
     </div>
   </div>
-</section>
 
-<div class="detail" id="detail">
- <button onclick="closeDetail()">← BACK TO COLLECTION</button>
- <div id="detailContent"></div>
+<div class="pricing-preview" id="pricing-preview">
+  <h3>COLLECTIBLE PRICE GUIDE</h3>
+  <div class="pricing-grid" id="pricing-grid">
+    <div class="pricing-status">Loading preview prices...</div>
+  </div>
+  <div class="pricing-fee-summary" id="pricing-fees"></div>
+  <div class="pricing-status" id="pricing-status">
+    PREVIEW ONLY · PAYMENTS DISABLED · NO NFT DELIVERY
+  </div>
 </div>
+
+</section>
 
 <footer>
  AETHER RELICS · INDEPENDENT DIGITAL COLLECTION<br>
@@ -584,245 +639,6 @@ input::placeholder, textarea::placeholder {
 </footer>
 
 <script>
-const files=[
- ["Solar Crown","000001_Solar_Crown.gif","000001.json"],
- ["Crystal Phoenix","000002_Crystal_Phoenix_Optimized.gif","000002.json"],
- ["Lunar Key","000003_Lunar_Key.gif","000003.json"],
- ["Eternal Eye","000004_Eternal_Eye.gif","000004.json"],
- ["Celestial Heart","000005_Celestial_Heart.gif","000005.json"],
- ["Aether Compass","000006_Aether_Compass.gif","000006.json"],
- ["Frost Relic","000007_Frost_Relic.gif","000007.json"],
- ["Golden Scarab","000008_Golden_Scarab.gif","000008.json"],
- ["Nebula Orb","000009_Nebula_Orb.gif","000009.json"],
- ["Ancient Sigil","000010_Ancient_Sigil.gif","000010.json"]
-];
-
-const grid=document.getElementById("collection");
-const status=document.getElementById("status");
-let items=[];
-let pricing=null;
-let solarFloatDuration=3;
-
-async function loadPricing(){
- try{
-  const response=await fetch("pricing.json?v=1");
-  if(!response.ok) throw new Error("Pricing unavailable");
-  pricing=await response.json();
- }catch(e){
-  console.warn("Pricing preview unavailable:",e.message);
- }
-}
-
-function addPriceInfo(container, rarity, method){
-  if(method !== "stars") return;
-
-  const tier = pricing?.tiers?.[rarity];
-  if(!tier || !Number.isSafeInteger(tier.stars)) return;
-
-  const line = document.createElement("div");
-  line.className = "pay-price";
-  line.textContent = "⭐ " + tier.stars + " Stars";
-
-  const note = document.createElement("div");
-  note.className = "net-price";
-  note.textContent = "Preview price · checkout disabled";
-
-  container.append(line, note);
-}
-
-
-function applyArtworkFallback(img,label){
-  img.addEventListener("error",function(){
-    const fallback=document.createElement("div");
-    fallback.className="art-fallback";
-    fallback.textContent=label;
-    fallback.style.cssText="width:100%;min-height:180px;display:grid;place-items:center;box-sizing:border-box;padding:18px;background:linear-gradient(145deg,#1d2936,#17212b);color:#8b9eae;border:1px solid #2b3948;text-align:center;font-size:13px;letter-spacing:1px";
-    img.replaceWith(fallback);
-  },{once:true});
-}
-
-function getTrait(data,name){
- const a=data.attributes?.find(x=>x.trait_type===name);
- return a ? a.value : "—";
-}
-
-async function loadCollection(){
- await loadPricing();
-
- for(let i=0;i<files.length;i++){
-  const [name,gif,json]=files[i];
-  try{
-   const response=await fetch("metadata/"+json);
-   if(!response.ok) throw new Error("Metadata unavailable");
-   const metadata=await response.json();
-   items.push({name,gif,metadata});
-  }catch(e){
-   items.push({name,gif,metadata:{attributes:[]}});
-  }
-  const item=items[i];
-  const rarity=getTrait(item.metadata,"Rarity");
-  const card=document.createElement("div");
-  card.className="card";
-  const art=document.createElement("div");
-  art.className="art";
-  const img=document.createElement("img");
-  img.alt=name;
-  img.loading="lazy";
-  applyArtworkFallback(img,name);
-  img.src="assets/animated/"+gif;
-  art.appendChild(img);
-  const info=document.createElement("div");
-  info.className="info";
-  const title=document.createElement("div");
-  title.className="name";
-  title.textContent=name;
-  const number=document.createElement("div");
-  number.className="number";
-  number.textContent="#"+String(i+1).padStart(6,"0");
-  const trait=document.createElement("div");
-  trait.className="trait";
-  trait.textContent=getTrait(item.metadata,"Background");
-  const tag=document.createElement("div");
-  tag.className="tag";
-  tag.textContent=rarity.toUpperCase();
-  info.append(title,number,trait,tag);
-  card.append(art,info);
-  card.addEventListener("click",()=>openDetail(i));
-  grid.appendChild(card);
- }
- status.textContent="10 DIGITAL COLLECTIBLES · COLLECTION LOADED";
-}
-
-function openDetail(i){
- const item=items[i];
- const m=item.metadata;
- const content=document.getElementById("detailContent");
- content.replaceChildren();
-
- const art=document.createElement("div");
- art.className="art";
- const img=document.createElement("img");
- img.alt=item.name;
- applyArtworkFallback(img,item.name);
- img.src="assets/animated/"+item.gif;
- art.appendChild(img);
- content.appendChild(art);
-
-  if(i===0){
-    img.classList.add("solar-floating");
-    img.style.setProperty("--solar-float-duration",solarFloatDuration+"s");
-    const controls=document.createElement("div");
-    controls.className="solar-speed-controls";
-    const slower=document.createElement("button");
-    slower.type="button";
-    slower.textContent="SLOWER";
-    const speed=document.createElement("span");
-    speed.textContent=solarFloatDuration.toFixed(1)+"s";
-    const faster=document.createElement("button");
-    faster.type="button";
-    faster.textContent="FASTER";
-    function updateSolarSpeed(){
-      img.style.setProperty("--solar-float-duration",solarFloatDuration+"s");
-      speed.textContent=solarFloatDuration.toFixed(1)+"s";
-    }
-    slower.addEventListener("click",()=>{
-      solarFloatDuration=Math.min(6,solarFloatDuration+0.5);
-      updateSolarSpeed();
-    });
-    faster.addEventListener("click",()=>{
-      solarFloatDuration=Math.max(1,solarFloatDuration-0.5);
-      updateSolarSpeed();
-    });
-    controls.append(slower,speed,faster);
-    content.appendChild(controls);
-  }
-
-  
-
- const title=document.createElement("h2");
- title.textContent=item.name;
- content.appendChild(title);
-
- const number=document.createElement("p");
- number.style.color="#d5ad60";
- number.textContent="#"+String(i+1).padStart(6,"0");
- content.appendChild(number);
-
- const box=document.createElement("div");
- box.className="properties";
-
- const fields=["Collection","Edition","Model","Background","Symbol","Rarity"];
- fields.forEach(key=>{
-  const row=document.createElement("div");
-  row.className="prop";
-  const left=document.createElement("span");
-  left.textContent=key;
-  const right=document.createElement("span");
-  right.textContent=getTrait(m,key);
-  if(key==="Edition") right.textContent=(i+1)+"/10";
-  if(key==="Collection") right.textContent="AETHER RELICS";
-  row.append(left,right);
-  box.appendChild(row);
- });
-
- ["Blockchain ownership","Price"].forEach((key,j)=>{
-  const row=document.createElement("div");
-  row.className="prop";
-  const left=document.createElement("span");
-  left.textContent=key;
-  const right=document.createElement("span");
-  right.textContent=j===0?"Not yet minted":"Not listed";
-  row.append(left,right);
-  box.appendChild(row);
- });
-
- content.appendChild(box);
- 
-  const sales = document.createElement("div");
-  sales.className = "sales";
-
-  const salesTitle = document.createElement("h3");
-  salesTitle.textContent = "TELEGRAM STARS CHECKOUT";
-  sales.appendChild(salesTitle);
-
-  const note = document.createElement("p");
-  note.textContent =
-    "Pay with Telegram Stars. TON Connect is used only for wallet connection and NFT delivery. Payments are disabled.";
-  sales.appendChild(note);
-
-  const stars = document.createElement("div");
-  stars.className = "pay-option stars";
-  stars.innerHTML =
-    '<span>⭐ Telegram Stars<br><b class="fee">Proposed project fee: 5%</b></span>';
-  addPriceInfo(stars, getTrait(m,"Rarity"), "stars");
-
-  const starsBtn = document.createElement("button");
-  starsBtn.textContent = "PREVIEW STARS · NOT ACTIVE";
-  starsBtn.addEventListener("click", () =>
-    paymentNotice("Telegram Stars")
-  );
-  stars.appendChild(starsBtn);
-
-  sales.appendChild(stars);
-  content.appendChild(sales);
-
-  document.getElementById("detail").style.display="block";
-}
-
-function paymentNotice(method){
-  const message = method + " payment is not connected yet. No payment was made.";
-  if(window.Telegram?.WebApp?.showAlert){
-    Telegram.WebApp.showAlert(message);
-  }else{
-    alert(message);
-  }
-}
-
-function closeDetail(){
- document.getElementById("detail").style.display="none";
-}
-
-
 // volumeSpinControl: experimental Android volume-key handler
 (function volumeSpinControl(){
   let duration = 28;
@@ -878,7 +694,7 @@ function closeDetail(){
 
 
 
-loadCollection();
+
 
 if(window.Telegram?.WebApp){
  Telegram.WebApp.ready();
@@ -886,21 +702,86 @@ if(window.Telegram?.WebApp){
 }
 </script>
 
-<!-- PHOENIX PREVIEW -->
-<section id="phoenix-preview" style="
-  margin:24px 12px;padding:16px;
-  border:1px solid #2b3948;border-radius:18px;
-  background:#212d3b;text-align:center;color:#f5f5f5">
-  <h3>Crystal Phoenix — Frame Preview</h3>
-  <div style="display:grid;place-items:center;min-height:180px;
-    margin:12px auto;max-width:744px;border:1px solid #2b3948;
-    border-radius:12px;background:#1d2936;color:#8b9eae">
-    CRYSTAL PHOENIX · PREVIEW
-</div>
-  <p style="font-size:13px;opacity:.8">
-    بررسی فریم‌های اصلی ققنوس
-  </p>
-</section>
+
+
+
+<script>
+/* AETHER RELICS — read-only pricing preview */
+(async function loadPricingPreview() {
+  const grid = document.getElementById("pricing-grid");
+  const fees = document.getElementById("pricing-fees");
+  const status = document.getElementById("pricing-status");
+
+  if (!grid || !fees || !status) return;
+
+  function showMessage(message) {
+    grid.replaceChildren();
+    const item = document.createElement("div");
+    item.className = "pricing-status";
+    item.textContent = message;
+    grid.appendChild(item);
+  }
+
+  try {
+    const response = await fetch("pricing.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Pricing file unavailable");
+
+    const data = await response.json();
+
+    if (data.preview_only !== true || data.payments_enabled !== false) {
+      showMessage("Pricing preview unavailable. Payment settings require review.");
+      fees.textContent = "";
+      status.textContent = "No payment or delivery action is available.";
+      return;
+    }
+
+    const tiers = data.tiers || {};
+    const order = ["Legendary", "Epic", "Rare", "Uncommon"];
+    grid.replaceChildren();
+
+    for (const name of order) {
+      const tier = tiers[name];
+      if (!tier || tier.stars == null || tier.ton == null) continue;
+
+      const card = document.createElement("div");
+      card.className = "pricing-tier";
+
+      const heading = document.createElement("strong");
+      heading.textContent = name;
+
+      const stars = document.createElement("span");
+      stars.textContent = "⭐ " + tier.stars + " Stars";
+
+      const ton = document.createElement("span");
+      ton.textContent = "💎 " + tier.ton + " TON";
+
+      card.append(heading, stars, ton);
+      grid.appendChild(card);
+    }
+
+    if (!grid.children.length) {
+      showMessage("No preview prices are currently available.");
+    }
+
+    const marketFees = data.marketplace_fees || {};
+    const starsFee = Number(marketFees.stars_percent);
+    const tonFee = Number(marketFees.ton_percent);
+
+    fees.textContent =
+      "Proposed fees — Stars: " +
+      (Number.isFinite(starsFee) ? starsFee + "%" : "Not set") +
+      " · TON: " +
+      (Number.isFinite(tonFee) ? tonFee + "%" : "Not set");
+
+    status.textContent =
+      "PREVIEW ONLY · PAYMENTS DISABLED · NFT DELIVERY NOT ACTIVE";
+  } catch (error) {
+    showMessage("Unable to load preview prices.");
+    fees.textContent = "";
+    status.textContent = "No payment or delivery action is available.";
+  }
+})();
+</script>
 
 </body>
 </html>
