@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AETHER RELICS - HEROIC HELMET</title>
+<meta name="theme-color" content="#17212b">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+  --tg-bg: #17212b;
+  --tg-panel: #212d3b;
+  --tg-text: #f5f5f5;
+  --tg-muted: #8b9eae;
+  --tg-border: #2b3948;
+  --tg-blue: #3390ec;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--tg-bg);
+  color: var(--tg-text);
+  font-family: Arial, sans-serif;
+}
+body {
+  text-align: center;
+  padding:
+    env(safe-area-inset-top, 0px)
+    0
+    env(safe-area-inset-bottom, 0px);
+}
+header {
+  padding: 18px 16px 14px;
+  background: var(--tg-panel);
+  border-bottom: 1px solid var(--tg-border);
+}
+h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--tg-text);
+}
+.subtitle {
+  margin: 7px 0 0;
+  color: var(--tg-muted);
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+#viewer {
+  width: 100%;
+  height: 68vh;
+  min-height: 360px;
+  touch-action: none;
+  background: var(--tg-bg);
+}
+#viewer canvas {
+  display: block;
+}
+.hint {
+  display: inline-block;
+  margin: 12px 16px 20px;
+  padding: 10px 15px;
+  border: 1px solid var(--tg-border);
+  border-radius: 12px;
+  background: var(--tg-panel);
+  color: var(--tg-muted);
+  font-size: 12px;
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<header>
+<h3>AETHER RELICS</h3>
+<p class="subtitle">HEROIC HELMET · 360° EXPERIENCE</p>
+</header>
+<div id="viewer"></div>
+<p class="hint">DRAG TO ROTATE · PINCH TO ZOOM</p>
+
+
+<script>
+(function(){
+  function showError(message){
+    let box = document.getElementById("helmet-error");
+    if(!box){
+      box = document.createElement("pre");
+      box.id = "helmet-error";
+      box.style.cssText =
+        "margin:12px;padding:14px;background:#401b25;color:#fff;" +
+        "white-space:pre-wrap;text-align:left;font:12px monospace;" +
+        "border:1px solid #ff6b6b;border-radius:10px;position:relative;z-index:99";
+      document.body.appendChild(box);
+    }
+    box.textContent = "AETHER RELICS DIAGNOSTIC ERROR\n" + message;
+  }
+  window.addEventListener("error", function(e){
+    showError(e.message + "\n" + (e.filename || "") + ":" + (e.lineno || ""));
+  });
+  window.addEventListener("unhandledrejection", function(e){
+    showError(String(e.reason?.stack || e.reason));
+  });
+})();
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from
+"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
+
+const box=document.getElementById("viewer");
+const scene=new THREE.Scene();
+
+function applyTelegramTheme(){
+  const tg = window.Telegram?.WebApp;
+  const p = tg?.themeParams || {};
+  const root = document.documentElement;
+
+  const values = {
+    "--tg-bg": p.bg_color || "#17212b",
+    "--tg-panel": p.secondary_bg_color || "#212d3b",
+    "--tg-text": p.text_color || "#f5f5f5",
+    "--tg-muted": p.hint_color || "#8b9eae",
+    "--tg-border": p.section_separator_color || "#2b3948",
+    "--tg-blue": p.button_color || "#3390ec"
+  };
+
+  for(const [key, value] of Object.entries(values)){
+    root.style.setProperty(key, value);
+  }
+
+  root.style.colorScheme = tg?.colorScheme || "dark";
+  scene.background = new THREE.Color(values["--tg-bg"]);
+
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.content = p.header_bg_color || values["--tg-bg"];
+
+  if(tg){
+    tg.ready();
+    tg.expand();
+  }
+}
+
+applyTelegramTheme();
+if(window.Telegram?.WebApp){
+  window.Telegram.WebApp.onEvent("themeChanged", applyTelegramTheme);
+}
+
+const camera=new THREE.PerspectiveCamera(
+ 38,box.clientWidth/box.clientHeight,0.1,100
+);
+camera.position.set(0,0.25,5.2);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(box.clientWidth,box.clientHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+box.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xc9dcff,0x21150b,2));
+
+const keyLight=new THREE.DirectionalLight(0xffd58a,3.5);
+keyLight.position.set(3,5,5);
+scene.add(keyLight);
+
+const blueLight=new THREE.PointLight(0x267dff,45);
+blueLight.position.set(-3,1,-3);
+scene.add(blueLight);
+
+const rimLight=new THREE.PointLight(0xffb84d,25);
+rimLight.position.set(2,-2,3);
+scene.add(rimLight);
+
+const helmet=new THREE.Group();
+scene.add(helmet);
+
+const gold=new THREE.MeshStandardMaterial({
+ color:0xb99a58,metalness:0.92,roughness:0.22
+});
+const brightGold=new THREE.MeshStandardMaterial({
+ color:0xf0ce7b,metalness:0.95,roughness:0.18
+});
+const dark=new THREE.MeshStandardMaterial({
+ color:0x202a38,metalness:0.88,roughness:0.24
+});
+const visorMat=new THREE.MeshStandardMaterial({
+ color:0x10243b,metalness:0.95,roughness:0.12,
+ emissive:0x071b35
+});
+const cyan=new THREE.MeshStandardMaterial({
+ color:0x42c8e8,metalness:0.7,roughness:0.12,
+ emissive:0x073344
+});
+
+function addMesh(geometry,material,x,y,z,sx=1,sy=1,sz=1){
+ const mesh=new THREE.Mesh(geometry,material);
+ mesh.position.set(x,y,z);
+ mesh.scale.set(sx,sy,sz);
+ helmet.add(mesh);
+ return mesh;
+}
+
+
+// AETHER RELICS - AZURE IMPERIAL GLADIATOR HELMET
+
+// Enamel and antique metal materials
+const azure = new THREE.MeshStandardMaterial({
+ color:0x123d68, metalness:0.78, roughness:0.23,
+ emissive:0x06182b, emissiveIntensity:0.22
+});
+const azureBright = new THREE.MeshStandardMaterial({
+ color:0x24669a, metalness:0.72, roughness:0.2
+});
+const bronze = new THREE.MeshStandardMaterial({
+ color:0x81552b, metalness:0.91, roughness:0.27
+});
+const redPlume = new THREE.MeshStandardMaterial({
+ color:0x791b2c, metalness:0.18, roughness:0.48,
+ side:THREE.DoubleSide
+});
+const redLight = new THREE.MeshStandardMaterial({
+ color:0xb93642, metalness:0.2, roughness:0.42,
+ side:THREE.DoubleSide
+});
+
+// Main domed azure helmet shell
+const shell = new THREE.Mesh(
+ new THREE.SphereGeometry(1,96,64,0,Math.PI*2,0,Math.PI*0.68),
+ azure
+);
+shell.position.set(0,0.02,0);
+shell.scale.set(1.02,1.12,0.88);
+helmet.add(shell);
+
+// Golden lower perimeter
+const lowerRim = addMesh(
+ new THREE.TorusGeometry(0.84,0.065,18,100),
+ brightGold,0,-0.20,0
+);
+lowerRim.rotation.x = Math.PI/2;
+lowerRim.scale.set(1,0.88,1);
+
+// Layered forehead armor
+const browBase = addMesh(
+ new THREE.BoxGeometry(1.18,0.17,0.17),
+ bronze,0,0.13,0.79
+);
+const browGold = addMesh(
+ new THREE.BoxGeometry(1.12,0.075,0.10),
+ brightGold,0,0.19,0.87
+);
+const browEnamel = addMesh(
+ new THREE.BoxGeometry(0.88,0.055,0.035),
+ azureBright,0,0.245,0.88
+);
+
+// Front visor opening
+addMesh(
+ new THREE.BoxGeometry(0.83,0.17,0.055),
+ dark,0,-0.005,0.865
+);
+addMesh(
+ new THREE.BoxGeometry(0.73,0.018,0.025),
+ cyan,0,-0.095,0.90
+);
+
+// Central nose guard: tapered gold-edged armor
+const noseShape = new THREE.Shape();
+noseShape.moveTo(-0.105,0.16);
+noseShape.lineTo(0.105,0.16);
+noseShape.lineTo(0.075,-0.27);
+noseShape.lineTo(0,-0.43);
+noseShape.lineTo(-0.075,-0.27);
+noseShape.closePath();
+
+const nose = new THREE.Mesh(
+ new THREE.ExtrudeGeometry(noseShape,{
+  depth:0.10, bevelEnabled:true, bevelSegments:4,
+  bevelSize:0.025, bevelThickness:0.025
+ }),
+ brightGold
+);
+nose.position.set(0,-0.18,0.91);
+helmet.add(nose);
+
+const noseInlay = addMesh(
+ new THREE.BoxGeometry(0.045,0.34,0.025),
+ azureBright,0,-0.30,1.025
+);
+
+// Sculpted cheek armor, mirrored on both sides
+for(const side of [-1,1]){
+ const cheekShape = new THREE.Shape();
+ cheekShape.moveTo(0.02,0.29);
+ cheekShape.lineTo(0.31,0.23);
+ cheekShape.lineTo(0.34,-0.03);
+ cheekShape.lineTo(0.25,-0.36);
+ cheekShape.lineTo(0.10,-0.55);
+ cheekShape.lineTo(-0.035,-0.39);
+ cheekShape.lineTo(-0.02,-0.05);
+ cheekShape.closePath();
+
+ const cheek = new THREE.Mesh(
+  new THREE.ExtrudeGeometry(cheekShape,{
+   depth:0.13, bevelEnabled:true, bevelSegments:4,
+   bevelSize:0.035, bevelThickness:0.025
+  }),
+  bronze
+ );
+ cheek.position.set(side*0.48,-0.40,0.70);
+ cheek.scale.x = side;
+ helmet.add(cheek);
+
+ const insetShape = new THREE.Shape();
+ insetShape.moveTo(0.04,0.18);
+ insetShape.lineTo(0.22,0.13);
+ insetShape.lineTo(0.23,-0.10);
+ insetShape.lineTo(0.15,-0.34);
+ insetShape.lineTo(0.045,-0.43);
+ insetShape.lineTo(-0.005,-0.27);
+ insetShape.lineTo(0.005,-0.03);
+ insetShape.closePath();
+
+ const inset = new THREE.Mesh(
+  new THREE.ExtrudeGeometry(insetShape,{
+   depth:0.035, bevelEnabled:true, bevelSegments:2,
+   bevelSize:0.012, bevelThickness:0.012
+  }),
+  azureBright
+ );
+ inset.position.set(side*0.48,-0.40,0.855);
+ inset.scale.x = side;
+ helmet.add(inset);
+
+ // Raised golden cheek engraving
+ const engravingPoints = [
+  new THREE.Vector3(side*0.53,-0.31,0.91),
+  new THREE.Vector3(side*0.65,-0.25,0.91),
+  new THREE.Vector3(side*0.70,-0.39,0.91),
+  new THREE.Vector3(side*0.64,-0.53,0.91),
+  new THREE.Vector3(side*0.55,-0.59,0.91)
+ ];
+ const engraving = new THREE.CatmullRomCurve3(engravingPoints);
+ addMesh(
+  new THREE.TubeGeometry(engraving,40,0.014,8,false),
+  brightGold,0,0,0
+ );
+
+ // Side circular royal medallion
+ addMesh(
+  new THREE.TorusGeometry(0.16,0.035,16,64),
+  brightGold,side*0.84,-0.24,0.48
+ );
+ addMesh(
+  new THREE.CylinderGeometry(0.12,0.12,0.045,48),
+  bronze,side*0.84,-0.24,0.48,1,1,1
+ );
+ addMesh(
+  new THREE.SphereGeometry(0.085,32,24),
+  azureBright,side*0.84,-0.24,0.515
+ );
+ addMesh(
+  new THREE.OctahedronGeometry(0.065,0),
+  brightGold,side*0.84,-0.24,0.58
+ );
+
+ // Side armor trim
+ const sideTrim = addMesh(
+  new THREE.BoxGeometry(0.055,0.48,0.07),
+  brightGold,side*0.76,-0.48,0.78
+ );
+ sideTrim.rotation.z = side*-0.18;
+}
+
+// Ornate central forehead crest frame
+addMesh(
+ new THREE.TorusGeometry(0.235,0.035,16,72),
+ brightGold,0,0.39,0.79
+);
+addMesh(
+ new THREE.TorusGeometry(0.185,0.014,12,64),
+ bronze,0,0.39,0.82
+);
+
+// SINGLE ROYAL RUBY - 16 FACET BRILLIANT CUT
+
+const rubyGeometry = new THREE.BufferGeometry();
+const rubyPositions = [];
+const rubyColors = [];
+
+const rubyCenter = new THREE.Vector3(0,0.39,0.995);
+const rubyBack = new THREE.Vector3(0,0.39,0.835);
+const rubyInner = [];
+const rubyOuter = [];
+const rubyPalette = [
+ 0xff174b,0xd90036,0xff4268,0x9e0029,
+ 0xf51b4b,0xb50032,0xff315c,0x850020
+];
+
+for(let i=0;i<16;i++){
+ const angle = (i/16)*Math.PI*2;
+ rubyInner.push(new THREE.Vector3(
+  Math.cos(angle)*0.073,
+  0.39+Math.sin(angle)*0.073,
+  0.985
+ ));
+ rubyOuter.push(new THREE.Vector3(
+  Math.cos(angle)*0.145,
+  0.39+Math.sin(angle)*0.145,
+  0.935
+ ));
+}
+
+function rubyTriangle(a,b,c,color){
+ const col = new THREE.Color(color);
+ for(const v of [a,b,c]){
+  rubyPositions.push(v.x,v.y,v.z);
+  rubyColors.push(col.r,col.g,col.b);
+ }
+}
+
+for(let i=0;i<16;i++){
+ const j=(i+1)%16;
+ const shade=rubyPalette[i%rubyPalette.length];
+
+ rubyTriangle(rubyCenter,rubyInner[i],rubyInner[j],0xff3158);
+ rubyTriangle(rubyInner[i],rubyOuter[i],rubyOuter[j],shade);
+ rubyTriangle(rubyInner[i],rubyOuter[j],rubyInner[j],rubyPalette[(i+3)%8]);
+ rubyTriangle(rubyOuter[i],rubyBack,rubyOuter[j],rubyPalette[(i+5)%8]);
+}
+
+rubyGeometry.setAttribute(
+ "position",new THREE.Float32BufferAttribute(rubyPositions,3)
+);
+rubyGeometry.setAttribute(
+ "color",new THREE.Float32BufferAttribute(rubyColors,3)
+);
+rubyGeometry.computeVertexNormals();
+
+const rubyMaterial = new THREE.MeshPhysicalMaterial({
+ color:0xb00038,
+ vertexColors:false,
+ metalness:0.0,
+ roughness:0.045,
+ clearcoat:1,
+ clearcoatRoughness:0.012,
+ specularIntensity:1,
+ emissive:0x850020,
+ emissiveIntensity:0.65,
+ side:THREE.DoubleSide
+});
+
+const singleRuby = addMesh(
+ rubyGeometry,rubyMaterial,0,0,0
+);
+
+// Gold bezel around the single gemstone
+addMesh(
+ new THREE.TorusGeometry(0.15,0.018,12,64),
+ brightGold,0,0.39,0.925
+);
+addMesh(
+ new THREE.TorusGeometry(0.18,0.014,12,64),
+ bronze,0,0.39,0.885
+);
+
+// Colored reflections across the ruby facets
+const rubySparkLight = new THREE.PointLight(0xff668f,5.5,3.0);
+rubySparkLight.position.set(-0.16,0.52,1.15);
+helmet.add(rubySparkLight);
+
+const rubyFireLight = new THREE.PointLight(0xff174b,5.0,2.5);
+rubyFireLight.position.set(0.18,0.25,1.12);
+helmet.add(rubyFireLight);
+
+// Symmetrical raised golden scrollwork
+for(const side of [-1,1]){
+ const points = [
+  new THREE.Vector3(side*0.22,0.30,0.93),
+  new THREE.Vector3(side*0.31,0.43,0.92),
+  new THREE.Vector3(side*0.43,0.45,0.89),
+  new THREE.Vector3(side*0.47,0.34,0.88),
+  new THREE.Vector3(side*0.39,0.26,0.91)
+ ];
+ const curve = new THREE.CatmullRomCurve3(points);
+ addMesh(
+  new THREE.TubeGeometry(curve,48,0.018,8,false),
+  brightGold,0,0,0
+ );
+}
+
+// Tall red horsehair crest with individually shaped feathers
+for(let i=0;i<13;i++){
+ const x=(i-6)*0.052;
+ const featherShape = new THREE.Shape();
+ featherShape.moveTo(-0.045,0);
+ featherShape.quadraticCurveTo(-0.10,0.28,-0.025,0.65);
+ featherShape.quadraticCurveTo(0.025,0.78,0.075,0.66);
+ featherShape.quadraticCurveTo(0.045,0.30,0.045,0);
+ featherShape.closePath();
+
+ const feather = new THREE.Mesh(
+  new THREE.ExtrudeGeometry(featherShape,{
+   depth:0.035, bevelEnabled:true, bevelSegments:2,
+   bevelSize:0.012, bevelThickness:0.01
+  }),
+  redPlume
+ );
+ feather.position.set(x,0.99,-0.18);
+ feather.rotation.z=-x*0.48;
+ helmet.add(feather);
+}
+
+// Gold crest mounting band
+const crestBand = addMesh(
+ new THREE.TorusGeometry(0.30,0.045,16,72),
+ brightGold,0,1.00,-0.15
+);
+crestBand.rotation.x=Math.PI/2;
+
+// Crown side fins
+for(const side of [-1,1]){
+ const fin = addMesh(
+  new THREE.ConeGeometry(0.13,0.42,5),
+  bronze,side*0.70,0.57,-0.02
+ );
+ fin.rotation.z=side*-0.65;
+ fin.rotation.x=Math.PI/2;
+}
+
+// Fine decorative brow studs
+for(const side of [-1,1]){
+ for(let i=0;i<4;i++){
+  addMesh(
+   new THREE.SphereGeometry(0.025,16,12),
+   brightGold,side*(0.25+i*0.13),0.15,0.94
+  );
+ }
+}
+
+// Precision side rivets
+for(const side of [-1,1]){
+ for(let i=0;i<3;i++){
+  addMesh(
+   new THREE.SphereGeometry(0.035,16,12),
+   brightGold,
+   side*(0.78+i*0.025),
+   -0.30-i*0.13,
+   0.70
+  );
+ }
+}
+
+// Rear armor reinforcement
+// Back ornament
+
+addMesh(new THREE.BoxGeometry(0.55,0.18,0.12),dark,0,-0.35,-0.67);
+
+
+// AETHER RELICS - floating holographic owner name
+const ownerCanvas = document.createElement("canvas");
+ownerCanvas.width = 1024;
+ownerCanvas.height = 512;
+const ctx = ownerCanvas.getContext("2d");
+
+ctx.clearRect(0, 0, 1024, 512);
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+ctx.shadowColor = "#f0ce7b";
+ctx.shadowBlur = 32;
+ctx.fillStyle = "#ffe5a0";
+ctx.font = "bold 104px Arial";
+ctx.fillText("AETHER RELICS", 512, 256);
+
+const ownerTexture = new THREE.CanvasTexture(ownerCanvas);
+ownerTexture.colorSpace = THREE.SRGBColorSpace;
+
+const ownerScreen = new THREE.Mesh(
+ new THREE.PlaneGeometry(1.15, 0.38),
+ new THREE.MeshBasicMaterial({
+  map: ownerTexture,
+  transparent: true,
+  opacity: 0.98,
+  depthWrite: false,
+  side: THREE.DoubleSide
+ })
+);
+
+ownerScreen.position.set(0, -0.40, -0.347);
+ownerScreen.rotation.set(-0.35, Math.PI, 0);
+helmet.add(ownerScreen);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.dampingFactor=0.06;
+controls.enablePan=false;
+controls.autoRotate=true;
+controls.autoRotateSpeed=2.873;
+controls.minDistance=3;
+controls.maxDistance=7;
+controls.target.set(0,0.1,0);
+
+function animate(){
+ requestAnimationFrame(animate);
+ controls.update();
+ renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener("resize",()=>{
+ const w=box.clientWidth;
+ const h=box.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+});
+</script>
+</body>
+</html>

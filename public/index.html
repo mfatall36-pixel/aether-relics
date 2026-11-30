@@ -2,1447 +2,165 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17212b">
 <title>AETHER RELICS</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
-:root{--relic-spin-duration:28s;}
-*{box-sizing:border-box}
-body{
- margin:0;background:#09080c;color:#f6e5c1;
- font-family:Georgia,serif;
-}
-header{text-align:center;padding:30px 12px 20px}
-.logo{
- color:#edc36e;letter-spacing:5px;
- font-size:25px;font-weight:bold;
- text-shadow:0 0 18px #9d702e;
-}
-.sub{font:10px Arial;color:#a99776;letter-spacing:3px;margin-top:10px}
-.stat span{font:9px Arial;color:#a99b80}
-h2{font-size:15px;letter-spacing:2px;color:#e9bd62;padding:0 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{
-animation:floatCard 4s ease-in-out infinite;
- background:linear-gradient(145deg,#211b20,#100e13);
- border:1px solid #594529;border-radius:14px;
- overflow:hidden;cursor:pointer;
-}
-@keyframes floatCard{
-      0%,100%{transform:translateY(0)}
-      50%{transform:translateY(-5px)}
-    }
-    @keyframes glowArt{
-      0%,100%{filter:drop-shadow(0 0 5px #a87935)}
-      50%{filter:drop-shadow(0 0 18px #f0c66e)}
-    }
-    @keyframes shimmer{
-      0%,100%{box-shadow:0 0 8px #765326}
-      50%{box-shadow:0 0 22px #d6a64d}
-    }
-    .art{
- height:190px;background:radial-gradient(circle,#49351c,#151018 70%);
- display:flex;align-items:center;justify-content:center;
-}
-.art img{
-      width:100%;height:100%;object-fit:contain;
-      animation:glowArt 3s ease-in-out infinite;
-    }
-
-.card:nth-child(even){animation-delay:1.2s}
-    .card:active{transform:scale(.97)}
-    .info{padding:12px}
-    .sales{
-      margin-top:16px;padding:14px;
-      border:1px solid #70572d;border-radius:14px;
-      background:linear-gradient(145deg,#211a20,#100d13);
-      animation:shimmer 3s ease-in-out infinite;
-    }
-    .sales h3{margin:0 0 8px;color:#edc36e;font:bold 15px Arial}
-    .sales p{font:11px/1.7 Arial;color:#b8a98d}
-    .pay-option{
-      display:flex;align-items:center;justify-content:space-between;
-      gap:8px;margin-top:10px;padding:12px;
-      border:1px solid #594529;border-radius:10px;
-      background:#17121a;color:#f5dfb5;font:12px Arial;
-    }
-    .pay-option button{
-      width:auto;min-width:105px;margin:0;padding:11px;
-      font-size:11px;cursor:pointer;
-    }
-    .pay-option.ton button{
-      background:linear-gradient(110deg,#168bd0,#8bd8ff);
-      color:#071522;
-    }
-    .pay-option.stars button{
-      background:linear-gradient(110deg,#b88739,#f1d58a);
-    }
-    .fee{color:#edc36e;font-weight:bold}
-
-.pay-price{
- margin-top:9px;
- color:#f3d28b;
- font:bold 15px Arial;
- text-shadow:0 0 10px #bd8a42;
- animation:pricePulse 2.5s ease-in-out infinite;
-}
-.net-price{
- margin-top:5px;
- color:#a9d8a4;
- font:10px Arial;
-}
-.pay-option button{
- animation:buttonGlow 2s ease-in-out infinite;
- transition:transform .2s,filter .2s;
-}
-.pay-option button:active{
- transform:scale(.94);
- filter:brightness(1.3);
-}
-@keyframes pricePulse{
- 0%,100%{opacity:.85;text-shadow:0 0 5px #bd8a42}
- 50%{opacity:1;text-shadow:0 0 16px #f4d28b}
-}
-@keyframes buttonGlow{
- 0%,100%{box-shadow:0 0 5px #8e682f}
- 50%{box-shadow:0 0 17px #e6bd70}
-}
-.name{font:bold 13px Arial;color:#f5dba8}
-.number{font:11px Arial;color:#d4ad62;margin-top:7px}
-.trait{font:10px Arial;color:#a99a80;margin-top:7px}
-.tag{font:9px Arial;color:#e8c77d;margin-top:8px;letter-spacing:1px}
-.detail{
- display:none;position:fixed;inset:0;z-index:5;
- overflow:auto;background:#09080c;padding:18px;
-}
-.detail .art{height:48vh;max-height:430px;border:1px solid #70572d;border-radius:16px}
-
-.detail .art img.solar-floating{
-  animation:solarFloat var(--solar-float-duration,3s) ease-in-out infinite;
-  will-change:transform;
-}
-@keyframes solarFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-8px)}
-}
-.solar-speed-controls{
-  display:flex;align-items:center;justify-content:center;
-  gap:12px;margin:12px auto 18px;
-  font:11px Arial;color:#e9bd62;
-}
-.solar-speed-controls button{
-  background:#211a20;color:#f4d28b;
-  border:1px solid #8e682f;border-radius:9px;
-  padding:9px 13px;font:bold 11px Arial;
-}
-.solar-speed-controls span{min-width:35px;text-align:center}
-
-.detail .art img{width:100%;height:100%;object-fit:contain}
-.detail h2{padding:0;font-size:21px}
-.properties{
- border:1px solid #594529;border-radius:12px;
- padding:14px;margin-top:15px;background:#151219;
-}
-.prop{display:flex;justify-content:space-between;gap:10px;
- padding:10px 0;border-bottom:1px solid #30271d;
- font:12px Arial}
-.prop:last-child{border:0}
-.prop span:first-child{color:#a99a80}
-.prop span:last-child{color:#edc879;text-align:right}
-button{
- width:100%;padding:14px;margin:12px 0;
- border:0;border-radius:10px;
- background:linear-gradient(110deg,#b88739,#f1d58a);
- color:#17100a;font-weight:bold;
-}
-footer{text-align:center;padding:28px;color:#776b58;font:10px Arial}
-.status{text-align:center;color:#a99a80;font:11px Arial;padding:12px}
-
-
-/* AETHER_TELEGRAM_STYLE_V1 */
-:root {
-  color-scheme: dark;
-  --tg-bg: #17212b;
-  --tg-panel: #212d3b;
-  --tg-panel-2: #1d2936;
-  --tg-border: #2b3948;
-  --tg-text: #f5f5f5;
-  --tg-muted: #8b9eae;
-  --tg-blue: #3390ec;
-  --tg-blue-pressed: #287fcf;
-}
-html, body {
-  background: var(--tg-bg) !important;
-  color: var(--tg-text) !important;
-  font-family: Arial, sans-serif !important;
-}
-body { min-height: 100vh; }
-header {
-  padding: 18px 14px 14px;
-  background: var(--tg-bg);
-  border-bottom: 1px solid var(--tg-border);
-}
-.logo {
-  color: var(--tg-text);
-  font: bold 21px Arial, sans-serif;
-  letter-spacing: 2px;
-  text-shadow: none;
-}
-.sub {
-  color: var(--tg-muted);
-  letter-spacing: 1.5px;
-}
-.banner {
-  margin: 12px;
-  padding: 20px 15px;
-  border: 1px solid var(--tg-border);
-  border-radius: 14px;
-  background: var(--tg-panel);
-  text-align: left;
-}
-.banner h1 {
-  color: var(--tg-text);
-  font: bold 19px Arial, sans-serif;
-}
-.banner p {
-  color: var(--tg-muted);
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  padding: 1px;
-  margin: 12px;
-  border: 1px solid var(--tg-border);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--tg-border);
-}
-.stat {
-  min-width: 0;
-  padding: 13px 6px;
-  background: var(--tg-panel);
-}
-.stat strong {
-  color: var(--tg-text);
-  font: bold 17px Arial, sans-serif;
-}
-.stat span {
-  display: block;
-  margin-top: 5px;
-  color: var(--tg-muted);
-  font: 10px Arial, sans-serif;
-}
-h2 {
-  color: var(--tg-text);
-  font: bold 16px Arial, sans-serif;
-  letter-spacing: .3px;
-  padding: 0 14px;
-}
-.grid { gap: 9px; padding: 10px; }
-.card {
-  background: var(--tg-panel);
-  border: 1px solid var(--tg-border);
-  border-radius: 12px;
-  animation: none;
-}
-.card:active { transform: scale(.98); }
-.art {
-  background: #182533;
-}
-.info { padding: 11px; }
-.name { color: var(--tg-text); }
-.number, .trait { color: var(--tg-muted); }
-.tag {
-  color: #72b7f5;
-  letter-spacing: .5px;
-}
-.detail {
-  background: var(--tg-bg);
-  padding: 14px;
-}
-.detail .art {
-  background: #1d2936;
-  border: 1px solid var(--tg-border);
-  border-radius: 12px;
-}
-.properties {
-  background: var(--tg-panel);
-  border: 1px solid var(--tg-border);
-  border-radius: 12px;
-  padding: 4px 14px;
-}
-.prop {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--tg-border);
-  font: 13px Arial, sans-serif;
-}
-.prop span:first-child { color: var(--tg-muted); }
-.prop span:last-child { color: var(--tg-text); }
-button {
-  background: var(--tg-blue);
-  color: #fff;
-  border: 0;
-  border-radius: 10px;
-  font: bold 14px Arial, sans-serif;
-  cursor: pointer;
-}
-button:active {
-  background: var(--tg-blue-pressed);
-  transform: scale(.98);
-}
-.sales {
-  background: var(--tg-panel);
-  border: 1px solid var(--tg-border);
-  border-radius: 12px;
-  animation: none;
-}
-.sales h3 { color: var(--tg-text); }
-.sales p { color: var(--tg-muted); }
-.pay-option {
-  background: var(--tg-panel-2);
-  border: 1px solid var(--tg-border);
-  border-radius: 10px;
-  color: var(--tg-text);
-}
-.pay-option.stars button,
-.pay-option.ton button {
-  background: var(--tg-blue);
-  color: white;
-}
-.pay-price {
-  color: #72b7f5;
-  text-shadow: none;
-  animation: none;
-}
-.net-price { color: var(--tg-muted); }
-.pay-option button { animation: none; }
-.market-card {
-  background: var(--tg-panel);
-  border: 1px solid var(--tg-border);
-  border-radius: 12px;
-  animation: none;
-}
-.market-art {
-  background: #1d2936;
-}
-.market-art span {
-  filter: none;
-}
-.market-title { color: var(--tg-text); }
-.market-sub, .market-note { color: var(--tg-muted); }
-.market-fees div {
-  color: var(--tg-text);
-  border-color: var(--tg-border);
-  background: var(--tg-panel-2);
-  border-radius: 10px;
-}
-.market-link {
-  background: var(--tg-blue);
-  color: white;
-  border-radius: 10px;
-}
-.status, footer { color: var(--tg-muted); }
-.solar-speed-controls { color: #72b7f5; }
-.solar-speed-controls button {
-  background: var(--tg-panel);
-  color: var(--tg-text);
-  border: 1px solid var(--tg-border);
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* AETHER_TELEGRAM_STYLE_V2 */
-:root {
-  --tg-bg: #17212b;
-  --tg-panel: #212d3b;
-  --tg-panel-2: #1d2936;
-  --tg-border: #2b3948;
-  --tg-text: #f5f5f5;
-  --tg-muted: #8b9eae;
-  --tg-blue: #3390ec;
-  --tg-blue-pressed: #287fcf;
-  color-scheme: dark;
-}
-* {
-  box-sizing: border-box;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
-}
-html, body {
-  background: var(--tg-bg) !important;
-  color: var(--tg-text) !important;
-}
-body { min-height: 100vh; }
-header, main { color: var(--tg-text); }
-h1, h2, h3, .logo, .name, .market-title {
-  color: var(--tg-text) !important;
-  text-shadow: none !important;
-  letter-spacing: normal !important;
-}
-.sub, .stat span, .number, .trait, .tag, footer,
-.status, .market-sub, .market-note, .small,
-.banner p, .sales p {
-  color: var(--tg-muted) !important;
-}
-.banner, .card, .sales, .pay-option, .properties,
-.market-card, .market-fees div, .market-traits span,
-.detail .art, #phoenix-preview, .status {
-  background: var(--tg-panel) !important;
-  border: 1px solid var(--tg-border) !important;
-  box-shadow: none !important;
-}
-.banner { text-align: left; }
-.art, .market-art {
-  background: var(--tg-panel-2) !important;
-}
-.card, .market-card, .sales {
-  animation: none !important;
-}
-.art img, .market-art img {
-  animation: none !important;
-  filter: none !important;
-}
-button, .market-link, .pay-option button {
-  background: var(--tg-blue) !important;
-  color: #ffffff !important;
-  border: 0 !important;
-  border-radius: 10px;
-  box-shadow: none !important;
-  text-shadow: none !important;
-}
-button:active, .market-link:active {
-  background: var(--tg-blue-pressed) !important;
-}
-input, textarea, select {
-  background: var(--tg-bg) !important;
-  color: var(--tg-text) !important;
-  border: 1px solid var(--tg-border) !important;
-  border-radius: 10px;
-}
-input::placeholder, textarea::placeholder {
-  color: var(--tg-muted) !important;
-}
-.prop, .market-fees div {
-  border-color: var(--tg-border) !important;
-}
-.prop span:first-child, .market-price small {
-  color: var(--tg-muted) !important;
-}
-.prop span:last-child, .fee, .pay-price, .net-price,
-.market-price, .stat strong {
-  color: var(--tg-text) !important;
-  text-shadow: none !important;
-}
-#spinSpeedStatus {
-  background: var(--tg-panel) !important;
-  color: var(--tg-text) !important;
-  border: 1px solid var(--tg-border) !important;
-}
-#phoenix-preview img { border-radius: 12px; }
-
-
-/* AETHER RELICS — integrated 3D helmet */
-
-.helmet-experience {
-  margin: 14px 12px;
-  padding: 16px 10px;
-  border: 1px solid #70572d;
-  border-radius: 18px;
-  background: radial-gradient(circle, #49351c, #17121b 70%, #09080c);
-  text-align: center;
-  overflow: hidden;
-}
-
-#helmet-viewer {
-  width: 100%;
-  height: 68vh;
-  min-height: 360px;
-  max-height: 620px;
-  touch-action: none;
-  overflow: hidden;
-  background: var(--tg-bg, #17212b);
-  border-radius: 12px;
-}
-#helmet-viewer canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.helmet-subtitle {
-  margin: 7px 0 14px;
-  color: #b8a98d;
-  font: 11px Arial, sans-serif;
-  letter-spacing: 1px;
-}
-.helmet-hint {
-  margin: 12px 4px 2px;
-  color: #b8a98d;
-  font: 11px Arial, sans-serif;
-}
-
-
-/* Telegram Android font */
-*, *::before, *::after {
-  font-family: Roboto, sans-serif !important;
-}
-
-
-/* Telegram-style collectible attributes */
-.gift-attributes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 12px 0 2px;
-  text-align: left;
-}
-.gift-attribute {
-  min-width: 0;
-  padding: 13px 12px;
-  border: 1px solid var(--tg-border);
-  border-radius: 12px;
-  background: var(--tg-panel);
-}
-.gift-attribute-label {
-  display: block;
-  color: var(--tg-muted);
-  font-size: 13px;
-  margin-bottom: 5px;
-}
-.gift-attribute-value {
-  display: block;
-  color: var(--tg-text);
-  font-size: 15px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-.gift-attribute-rarity {
-  display: block;
-  color: var(--tg-muted);
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-
-/* Telegram collectible information layout */
-#gift-owner .gift-attribute,
-#gift-number .gift-attribute {
-  grid-column: 1 / -1;
-}
-
-
-/* AETHER TELEGRAM GIFT FINISH */
-.helmet-experience {
-  margin: 12px;
-  padding: 14px 12px;
-  border: 1px solid var(--tg-border);
-  border-radius: 16px;
-  background: var(--tg-bg);
-  text-align: center;
-  overflow: hidden;
-}
-
-.helmet-experience h2 {
-  margin: 8px 0;
-  padding: 0;
-  color: var(--tg-text);
-  font-family: Roboto, sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.helmet-subtitle {
-  margin: 6px 0 12px;
-  color: var(--tg-muted);
-  font: 11px Roboto, sans-serif;
-  letter-spacing: .4px;
-}
-
-#helmet-viewer {
-  background: var(--tg-panel);
-  border: 1px solid var(--tg-border);
-  border-radius: 14px;
-}
-
-.gift-attributes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 10px 0 0;
-  text-align: left;
-}
-
-.gift-attribute {
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid var(--tg-border);
-  border-radius: 12px;
-  background: var(--tg-panel);
-}
-
-.gift-attribute-label {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--tg-muted);
-  font: 12px Roboto, sans-serif;
-}
-
-.gift-attribute-value {
-  display: block;
-  color: var(--tg-text);
-  font: 500 14px Roboto, sans-serif;
-  overflow-wrap: anywhere;
-}
-
-.gift-attribute-rarity {
-  display: block;
-  margin-top: 6px;
-  color: var(--tg-muted);
-  font: 11px Roboto, sans-serif;
-}
-
-#gift-owner .gift-attribute,
-#gift-number .gift-attribute {
-  grid-column: 1 / -1;
-}
-
-
-/* AETHER RELICS — unified theme and banner */
-:root {
-  --tg-bg:#101d2b;
-  --tg-panel:#192b3d;
-  --tg-panel-2:#20364b;
-  --tg-border:#304a63;
-  --tg-text:#edf5ff;
-  --tg-muted:#9aafc4;
+:root{
+  --tg-bg:#17212b;
+  --tg-panel:#212d3b;
+  --tg-panel-2:#1d2936;
+  --tg-border:#2b3948;
+  --tg-text:#f5f5f5;
+  --tg-muted:#91a0ad;
   --tg-blue:#3390ec;
-  --tg-blue-pressed:#287fcf;
-  --tg-button-text:#ffffff;
 }
-body {
-  background:var(--tg-bg)!important;
-  color:var(--tg-text)!important;
-  font-family:Roboto,Arial,sans-serif!important;
-}
-header {
-  padding:22px 12px 12px!important;
-  background:var(--tg-bg)!important;
-}
-.logo { color:var(--tg-text)!important; text-shadow:none!important; }
-.sub { color:var(--tg-muted)!important; }
-.aether-banner {
-  margin:8px 12px 14px;
-  padding:18px;
-  border:1px solid var(--tg-border);
-  border-radius:16px;
-  background:linear-gradient(125deg,var(--tg-panel-2),var(--tg-panel));
-  text-align:left;
-}
-.aether-eyebrow {
-  color:var(--tg-blue);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.5px;
-}
-.aether-banner h1 {
-  margin:8px 0 5px;
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--tg-bg);
   color:var(--tg-text);
-  font-size:22px;
-  letter-spacing:1.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-.aether-banner p {
+body{
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+header{
+  padding:22px 18px 16px;
+  text-align:center;
+}
+.brand{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.subtitle{
+  margin-top:6px;
+  color:var(--tg-muted);
+  font-size:11px;
+  letter-spacing:2px;
+}
+main{
+  width:100%;
+  max-width:760px;
+  margin:auto;
+  padding:8px 12px 24px;
+}
+.intro{
+  text-align:center;
+  padding:18px 8px 20px;
+}
+.intro h1{
+  margin:0 0 9px;
+  font-size:21px;
+  font-weight:700;
+}
+.intro p{
   margin:0;
   color:var(--tg-muted);
   font-size:13px;
+  line-height:1.6;
 }
-.aether-theme-row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-top:16px;
-  padding-top:12px;
-  border-top:1px solid var(--tg-border);
+.viewer{
+  overflow:hidden;
+  width:100%;
+  height:620px;
+  min-height:480px;
+  border:1px solid var(--tg-border);
+  border-radius:20px;
+  background:var(--tg-panel);
 }
-.aether-theme-row label {
+.viewer iframe{
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:var(--tg-bg);
+}
+.hint{
+  margin:13px 4px 0;
+  text-align:center;
   color:var(--tg-muted);
   font-size:12px;
 }
-#aether-theme {
-  max-width:58%;
-  padding:9px 30px 9px 11px;
-  border:1px solid var(--tg-border);
-  border-radius:10px;
-  background:var(--tg-panel);
-  color:var(--tg-text);
-  font:13px Roboto,Arial,sans-serif;
+footer{
+  padding:20px 12px 28px;
+  text-align:center;
+  color:var(--tg-muted);
+  font-size:11px;
+  line-height:1.8;
 }
-.helmet-experience,.gift-attribute {
-  background:var(--tg-panel)!important;
-  border-color:var(--tg-border)!important;
+.admin-link{
+  display:inline-block;
+  margin-top:12px;
+  color:var(--tg-blue);
+  text-decoration:none;
+  font-size:12px;
 }
-#helmet-viewer { background:var(--tg-panel-2)!important; }
-.helmet-experience h2,.gift-attribute-value { color:var(--tg-text)!important; }
-.helmet-subtitle,.gift-attribute-label,.gift-attribute-rarity { color:var(--tg-muted)!important; }
-button,.button {
-  background:var(--tg-blue);
-  color:var(--tg-button-text);
+@media(max-width:420px){
+  header{padding-top:18px}
+  .viewer{height:590px;min-height:450px}
 }
-@media (max-width:380px) {
-  .aether-banner { padding:14px; }
-  .aether-banner h1 { font-size:19px; }
-}
-
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
-</script>
 </head>
-<body>
 
+<body>
 <header>
- <div class="logo">AETHER RELICS</div>
- <div class="sub">THE DIGITAL LUXURY COLLECTION</div>
- <a href="./admin/" style="display:inline-block;margin:10px auto;padding:9px 16px;border:1px solid var(--tg-border,#2b3948);border-radius:10px;color:inherit;text-decoration:none;font-size:13px">مدیریت خصوصی</a>
+  <div class="brand">AETHER RELICS</div>
+  <div class="subtitle">DIGITAL COLLECTIBLES</div>
 </header>
 
-<section class="aether-banner" aria-label="AETHER RELICS">
-  <div class="aether-banner-copy">
-    <span class="aether-eyebrow">INDEPENDENT DIGITAL COLLECTIBLES</span>
-    <h1>AETHER RELICS</h1>
-    <p>Discover the details. Experience every angle.</p>
-  </div>
-  <div class="aether-theme-row">
-    <label for="aether-theme">Appearance</label>
-    <select id="aether-theme" aria-label="Choose appearance">
-      <option value="telegram">Telegram theme</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-      <option value="aether" selected>AETHER Blue</option>
-    </select>
-  </div>
-</section>
+<main>
+  <section class="intro">
+    <h1>AZURE IMPERIAL GLADIATOR</h1>
+    <p>Explore the collectible in an interactive 3D preview.</p>
+  </section>
 
+  <section class="viewer">
+    <iframe
+      src="./helmet-preview.html"
+      title="AETHER RELICS 3D Helmet"
+      loading="eager"
+      allow="fullscreen">
+    </iframe>
+  </section>
 
+  <p class="hint">The helmet rotates automatically. Drag to explore it in 360°.</p>
+</main>
 
-
-
-
-
-
-<section class="helmet-experience" id="aether-heroic-helmet">
-  <h2>HEROIC HELMET</h2>
-  <p class="helmet-subtitle">AETHER RELICS · 360° EXPERIENCE</p>
-  <div id="helmet-viewer"></div>
-
-  <div class="gift-attributes" id="gift-owner">
-    <div class="gift-attribute">
-      <span class="gift-attribute-label">Owner</span>
-      <span class="gift-attribute-value">Not assigned</span>
-    </div>
-  </div>
-
-  <div class="gift-attributes" id="gift-attributes">
-    <div class="gift-attribute">
-      <span class="gift-attribute-label">Model</span>
-      <span class="gift-attribute-value">Not assigned</span>
-      <span class="gift-attribute-rarity">Rarity —</span>
-    </div>
-    <div class="gift-attribute">
-      <span class="gift-attribute-label">Symbol</span>
-      <span class="gift-attribute-value">Not assigned</span>
-      <span class="gift-attribute-rarity">Rarity —</span>
-    </div>
-    <div class="gift-attribute">
-      <span class="gift-attribute-label">Backdrop</span>
-      <span class="gift-attribute-value">Not assigned</span>
-      <span class="gift-attribute-rarity">Rarity —</span>
-    </div>
-  </div>
-
-  <div class="gift-attributes" id="gift-number">
-    <div class="gift-attribute">
-      <span class="gift-attribute-label">Number</span>
-      <span class="gift-attribute-value">Not assigned</span>
-    </div>
-  </div>
-
-  <div class="gift-attributes" id="gift-owner-availability">
-    <div class="gift-attribute">
-      <span class="gift-attribute-label">Availability</span>
-      <span class="gift-attribute-value">Not assigned</span>
-    </div>
-    <div class="gift-attribute">
-      <span class="gift-attribute-label">Value</span>
-      <span class="gift-attribute-value">Not assigned</span>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-<script>
-
-
-
-
-
-
-
-
-
-if(window.Telegram?.WebApp){
- const tg = window.Telegram.WebApp;
- tg.ready();
- tg.expand();
-}
-</script>
-
-
-
-
-
-
+<footer>
+  AETHER RELICS
+  <br>
+  Independent digital collectibles project.
+  <br>
+  Not affiliated with or endorsed by Telegram.
+  <br>
+  <a class="admin-link" href="./admin/">Admin access</a>
+</footer>
 
 <script>
 (function(){
-  function showError(message){
-    let box = document.getElementById("helmet-error");
-    if(!box){
-      box = document.createElement("pre");
-      box.id = "helmet-error";
-      box.style.cssText =
-        "margin:12px;padding:14px;background:#401b25;color:#fff;" +
-        "white-space:pre-wrap;text-align:left;font:12px monospace;" +
-        "border:1px solid #ff6b6b;border-radius:10px;position:relative;z-index:99";
-      document.body.appendChild(box);
-    }
-    box.textContent = "AETHER RELICS DIAGNOSTIC ERROR\n" + message;
+  const tg=window.Telegram?.WebApp;
+  if(!tg)return;
+
+  function applyTelegramTheme(){
+    const p=tg.themeParams||{};
+    const root=document.documentElement;
+    if(p.bg_color)root.style.setProperty("--tg-bg",p.bg_color);
+    if(p.secondary_bg_color)root.style.setProperty("--tg-panel",p.secondary_bg_color);
+    if(p.text_color)root.style.setProperty("--tg-text",p.text_color);
+    if(p.hint_color)root.style.setProperty("--tg-muted",p.hint_color);
+    if(p.button_color)root.style.setProperty("--tg-blue",p.button_color);
   }
-  window.addEventListener("error", function(e){
-    showError(e.message + "\n" + (e.filename || "") + ":" + (e.lineno || ""));
-  });
-  window.addEventListener("unhandledrejection", function(e){
-    showError(String(e.reason?.stack || e.reason));
-  });
+
+  applyTelegramTheme();
+  tg.onEvent("themeChanged",applyTelegramTheme);
+  tg.ready();
+  tg.expand();
 })();
-</script>
-<script type="module">
-
-import * as THREE from "three";
-import {OrbitControls} from
-"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
-
-const box=document.getElementById("helmet-viewer");
-const scene=new THREE.Scene();
-applyTelegramTheme();
-
-function applyTelegramTheme(){
-  const tg = window.Telegram?.WebApp;
-  const p = tg?.themeParams || {};
-  const root = document.documentElement;
-  const selector = document.getElementById("aether-theme");
-  let mode = "aether";
-
-  try {
-    mode = selector?.value || localStorage.getItem("aether-theme") || "aether";
-  } catch (_) {}
-
-  if (selector && selector.value !== mode) selector.value = mode;
-
-  const light = {
-    "--tg-bg":"#f4f6f8",
-    "--tg-panel":"#ffffff",
-    "--tg-panel-2":"#e9eef3",
-    "--tg-border":"#d7e0e8",
-    "--tg-text":"#17212b",
-    "--tg-muted":"#667788",
-    "--tg-blue":"#2481cc",
-    "--tg-blue-pressed":"#1d6eae",
-    "--tg-button-text":"#ffffff"
-  };
-  const dark = {
-    "--tg-bg":"#17212b",
-    "--tg-panel":"#212d3b",
-    "--tg-panel-2":"#1d2936",
-    "--tg-border":"#2b3948",
-    "--tg-text":"#f5f5f5",
-    "--tg-muted":"#8b9eae",
-    "--tg-blue":"#3390ec",
-    "--tg-blue-pressed":"#287fcf",
-    "--tg-button-text":"#ffffff"
-  };
-  const aether = {
-    "--tg-bg":"#101d2b",
-    "--tg-panel":"#192b3d",
-    "--tg-panel-2":"#20364b",
-    "--tg-border":"#304a63",
-    "--tg-text":"#edf5ff",
-    "--tg-muted":"#9aafc4",
-    "--tg-blue":"#3390ec",
-    "--tg-blue-pressed":"#287fcf",
-    "--tg-button-text":"#ffffff"
-  };
-
-  let values = aether;
-  if (mode === "light") values = light;
-  if (mode === "dark") values = dark;
-  if (mode === "telegram") {
-    const fallback = tg?.colorScheme === "light" ? light : dark;
-    values = {
-      ...fallback,
-      "--tg-bg":p.bg_color || fallback["--tg-bg"],
-      "--tg-panel":p.secondary_bg_color || fallback["--tg-panel"],
-      "--tg-panel-2":p.section_bg_color || p.secondary_bg_color || fallback["--tg-panel-2"],
-      "--tg-border":p.section_separator_color || fallback["--tg-border"],
-      "--tg-text":p.text_color || fallback["--tg-text"],
-      "--tg-muted":p.hint_color || fallback["--tg-muted"],
-      "--tg-blue":p.button_color || fallback["--tg-blue"],
-      "--tg-button-text":p.button_text_color || fallback["--tg-button-text"]
-    };
-  }
-
-  for (const [key,value] of Object.entries(values)) {
-    root.style.setProperty(key,value);
-  }
-  root.style.colorScheme = mode === "telegram"
-    ? (tg?.colorScheme || "dark")
-    : (mode === "light" ? "light" : "dark");
-
-  scene.background = new THREE.Color(values["--tg-bg"]);
-
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.content = mode === "telegram"
-      ? (p.header_bg_color || values["--tg-bg"])
-      : values["--tg-bg"];
-  }
-}
-
-const themeSelector = document.getElementById("aether-theme");
-if (themeSelector) {
-  try {
-    themeSelector.value = localStorage.getItem("aether-theme") || "aether";
-  } catch (_) {
-    themeSelector.value = "aether";
-  }
-  themeSelector.addEventListener("change", () => {
-    try { localStorage.setItem("aether-theme",themeSelector.value); } catch (_) {}
-    applyTelegramTheme();
-  });
-}
-
-if (window.Telegram?.WebApp) {
-  window.Telegram.WebApp.onEvent("themeChanged",applyTelegramTheme);
-}
-
-if(window.Telegram?.WebApp){
-  window.Telegram.WebApp.onEvent("themeChanged", applyTelegramTheme);
-}
-
-const camera=new THREE.PerspectiveCamera(
- 38,box.clientWidth/box.clientHeight,0.1,100
-);
-camera.position.set(0,2.21,5.8);
-
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(box.clientWidth,box.clientHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
-box.appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0xc9dcff,0x21150b,2));
-
-const keyLight=new THREE.DirectionalLight(0xffd58a,3.5);
-keyLight.position.set(3,5,5);
-scene.add(keyLight);
-
-const blueLight=new THREE.PointLight(0x267dff,45);
-blueLight.position.set(-3,1,-3);
-scene.add(blueLight);
-
-const rimLight=new THREE.PointLight(0xffb84d,25);
-rimLight.position.set(2,-2,3);
-scene.add(rimLight);
-
-// AETHER RELICS - SOFT GROUND SHADOW (TEST)
-const shadowCanvas = document.createElement("canvas");
-shadowCanvas.width = 256;
-shadowCanvas.height = 256;
-
-const shadowContext = shadowCanvas.getContext("2d");
-const shadowGradient = shadowContext.createRadialGradient(
- 128,128,12,128,128,128
-);
-shadowGradient.addColorStop(0,"rgba(8,12,20,0.32)");
-shadowGradient.addColorStop(0.38,"rgba(8,12,20,0.14)");
-shadowGradient.addColorStop(1,"rgba(35,22,10,0)");
-
-shadowContext.fillStyle = shadowGradient;
-shadowContext.fillRect(0,0,256,256);
-
-const shadowTexture = new THREE.CanvasTexture(shadowCanvas);
-const groundShadow = new THREE.Mesh(
- new THREE.PlaneGeometry(2.5,1.35),
- new THREE.MeshBasicMaterial({
-  map:shadowTexture,
-  transparent:true,
-  depthWrite:false,
-  toneMapped:false
- })
-);
-groundShadow.rotation.x = -Math.PI/2;
-groundShadow.position.set(0,-1.08,0);
-groundShadow.renderOrder = 1;
-scene.add(groundShadow);
-// END TEST SHADOW
-
-const helmet=new THREE.Group();
-helmet.scale.setScalar(0.92);
-scene.add(helmet);
-
-const gold=new THREE.MeshStandardMaterial({
- color:0xb99a58,metalness:0.92,roughness:0.22
-});
-const brightGold=new THREE.MeshStandardMaterial({
- color:0xf0ce7b,metalness:0.95,roughness:0.18
-});
-const dark=new THREE.MeshStandardMaterial({
- color:0x202a38,metalness:0.88,roughness:0.24
-});
-const visorMat=new THREE.MeshStandardMaterial({
- color:0x10243b,metalness:0.95,roughness:0.12,
- emissive:0x071b35
-});
-const cyan=new THREE.MeshStandardMaterial({
- color:0x42c8e8,metalness:0.7,roughness:0.12,
- emissive:0x073344
-});
-
-function addMesh(geometry,material,x,y,z,sx=1,sy=1,sz=1){
- const mesh=new THREE.Mesh(geometry,material);
- mesh.position.set(x,y,z);
- mesh.scale.set(sx,sy,sz);
- helmet.add(mesh);
- return mesh;
-}
-
-
-// AETHER RELICS - AZURE IMPERIAL GLADIATOR HELMET
-
-// Enamel and antique metal materials
-const azure = new THREE.MeshStandardMaterial({
- color:0x123d68, metalness:0.78, roughness:0.23,
- emissive:0x06182b, emissiveIntensity:0.22
-});
-const azureBright = new THREE.MeshStandardMaterial({
- color:0x24669a, metalness:0.72, roughness:0.2
-});
-const bronze = new THREE.MeshStandardMaterial({
- color:0x81552b, metalness:0.91, roughness:0.27
-});
-const redPlume = new THREE.MeshStandardMaterial({
- color:0x791b2c, metalness:0.18, roughness:0.48,
- side:THREE.DoubleSide
-});
-const redLight = new THREE.MeshStandardMaterial({
- color:0xb93642, metalness:0.2, roughness:0.42,
- side:THREE.DoubleSide
-});
-
-// Main domed azure helmet shell
-const shell = new THREE.Mesh(
- new THREE.SphereGeometry(1,96,64,0,Math.PI*2,0,Math.PI*0.68),
- azure
-);
-shell.position.set(0,0.02,0);
-shell.scale.set(1.02,1.12,0.88);
-helmet.add(shell);
-
-// Golden lower perimeter
-const lowerRim = addMesh(
- new THREE.TorusGeometry(0.84,0.065,18,100),
- brightGold,0,-0.20,0
-);
-lowerRim.rotation.x = Math.PI/2;
-lowerRim.scale.set(1,0.88,1);
-
-// Layered forehead armor
-const browBase = addMesh(
- new THREE.BoxGeometry(1.18,0.17,0.17),
- bronze,0,0.13,0.79
-);
-const browGold = addMesh(
- new THREE.BoxGeometry(1.12,0.075,0.10),
- brightGold,0,0.19,0.87
-);
-const browEnamel = addMesh(
- new THREE.BoxGeometry(0.88,0.055,0.035),
- azureBright,0,0.245,0.88
-);
-
-// Front visor opening
-addMesh(
- new THREE.BoxGeometry(0.83,0.17,0.055),
- dark,0,-0.005,0.865
-);
-addMesh(
- new THREE.BoxGeometry(0.73,0.018,0.025),
- cyan,0,-0.095,0.90
-);
-
-// Central nose guard: tapered gold-edged armor
-const noseShape = new THREE.Shape();
-noseShape.moveTo(-0.105,0.16);
-noseShape.lineTo(0.105,0.16);
-noseShape.lineTo(0.075,-0.27);
-noseShape.lineTo(0,-0.43);
-noseShape.lineTo(-0.075,-0.27);
-noseShape.closePath();
-
-const nose = new THREE.Mesh(
- new THREE.ExtrudeGeometry(noseShape,{
-  depth:0.10, bevelEnabled:true, bevelSegments:4,
-  bevelSize:0.025, bevelThickness:0.025
- }),
- brightGold
-);
-nose.position.set(0,-0.18,0.91);
-helmet.add(nose);
-
-const noseInlay = addMesh(
- new THREE.BoxGeometry(0.045,0.34,0.025),
- azureBright,0,-0.30,1.025
-);
-
-// Sculpted cheek armor, mirrored on both sides
-for(const side of [-1,1]){
- const cheekShape = new THREE.Shape();
- cheekShape.moveTo(0.02,0.29);
- cheekShape.lineTo(0.31,0.23);
- cheekShape.lineTo(0.34,-0.03);
- cheekShape.lineTo(0.25,-0.36);
- cheekShape.lineTo(0.10,-0.55);
- cheekShape.lineTo(-0.035,-0.39);
- cheekShape.lineTo(-0.02,-0.05);
- cheekShape.closePath();
-
- const cheek = new THREE.Mesh(
-  new THREE.ExtrudeGeometry(cheekShape,{
-   depth:0.13, bevelEnabled:true, bevelSegments:4,
-   bevelSize:0.035, bevelThickness:0.025
-  }),
-  bronze
- );
- cheek.position.set(side*0.48,-0.40,0.70);
- cheek.scale.x = side;
- helmet.add(cheek);
-
- const insetShape = new THREE.Shape();
- insetShape.moveTo(0.04,0.18);
- insetShape.lineTo(0.22,0.13);
- insetShape.lineTo(0.23,-0.10);
- insetShape.lineTo(0.15,-0.34);
- insetShape.lineTo(0.045,-0.43);
- insetShape.lineTo(-0.005,-0.27);
- insetShape.lineTo(0.005,-0.03);
- insetShape.closePath();
-
- const inset = new THREE.Mesh(
-  new THREE.ExtrudeGeometry(insetShape,{
-   depth:0.035, bevelEnabled:true, bevelSegments:2,
-   bevelSize:0.012, bevelThickness:0.012
-  }),
-  azureBright
- );
- inset.position.set(side*0.48,-0.40,0.855);
- inset.scale.x = side;
- helmet.add(inset);
-
- // Raised golden cheek engraving
- const engravingPoints = [
-  new THREE.Vector3(side*0.53,-0.31,0.91),
-  new THREE.Vector3(side*0.65,-0.25,0.91),
-  new THREE.Vector3(side*0.70,-0.39,0.91),
-  new THREE.Vector3(side*0.64,-0.53,0.91),
-  new THREE.Vector3(side*0.55,-0.59,0.91)
- ];
- const engraving = new THREE.CatmullRomCurve3(engravingPoints);
- addMesh(
-  new THREE.TubeGeometry(engraving,40,0.014,8,false),
-  brightGold,0,0,0
- );
-
- // Side circular royal medallion
- addMesh(
-  new THREE.TorusGeometry(0.16,0.035,16,64),
-  brightGold,side*0.84,-0.24,0.48
- );
- addMesh(
-  new THREE.CylinderGeometry(0.12,0.12,0.045,48),
-  bronze,side*0.84,-0.24,0.48,1,1,1
- );
- addMesh(
-  new THREE.SphereGeometry(0.085,32,24),
-  azureBright,side*0.84,-0.24,0.515
- );
- addMesh(
-  new THREE.OctahedronGeometry(0.065,0),
-  brightGold,side*0.84,-0.24,0.58
- );
-
- // Side armor trim
- const sideTrim = addMesh(
-  new THREE.BoxGeometry(0.055,0.48,0.07),
-  brightGold,side*0.76,-0.48,0.78
- );
- sideTrim.rotation.z = side*-0.18;
-}
-
-// Ornate central forehead crest frame
-addMesh(
- new THREE.TorusGeometry(0.235,0.035,16,72),
- brightGold,0,0.39,0.79
-);
-addMesh(
- new THREE.TorusGeometry(0.185,0.014,12,64),
- bronze,0,0.39,0.82
-);
-
-// SINGLE ROYAL RUBY - 16 FACET BRILLIANT CUT
-
-const rubyGeometry = new THREE.BufferGeometry();
-const rubyPositions = [];
-const rubyColors = [];
-
-const rubyCenter = new THREE.Vector3(0,0.39,0.995);
-const rubyBack = new THREE.Vector3(0,0.39,0.835);
-const rubyInner = [];
-const rubyOuter = [];
-const rubyPalette = [
- 0xff174b,0xd90036,0xff4268,0x9e0029,
- 0xf51b4b,0xb50032,0xff315c,0x850020
-];
-
-for(let i=0;i<16;i++){
- const angle = (i/16)*Math.PI*2;
- rubyInner.push(new THREE.Vector3(
-  Math.cos(angle)*0.073,
-  0.39+Math.sin(angle)*0.073,
-  0.985
- ));
- rubyOuter.push(new THREE.Vector3(
-  Math.cos(angle)*0.145,
-  0.39+Math.sin(angle)*0.145,
-  0.935
- ));
-}
-
-function rubyTriangle(a,b,c,color){
- const col = new THREE.Color(color);
- for(const v of [a,b,c]){
-  rubyPositions.push(v.x,v.y,v.z);
-  rubyColors.push(col.r,col.g,col.b);
- }
-}
-
-for(let i=0;i<16;i++){
- const j=(i+1)%16;
- const shade=rubyPalette[i%rubyPalette.length];
-
- rubyTriangle(rubyCenter,rubyInner[i],rubyInner[j],0xff3158);
- rubyTriangle(rubyInner[i],rubyOuter[i],rubyOuter[j],shade);
- rubyTriangle(rubyInner[i],rubyOuter[j],rubyInner[j],rubyPalette[(i+3)%8]);
- rubyTriangle(rubyOuter[i],rubyBack,rubyOuter[j],rubyPalette[(i+5)%8]);
-}
-
-rubyGeometry.setAttribute(
- "position",new THREE.Float32BufferAttribute(rubyPositions,3)
-);
-rubyGeometry.setAttribute(
- "color",new THREE.Float32BufferAttribute(rubyColors,3)
-);
-rubyGeometry.computeVertexNormals();
-
-const rubyMaterial = new THREE.MeshPhysicalMaterial({
- color:0xffffff,
- vertexColors:true,
- metalness:0.0,
- roughness:0.045,
- clearcoat:1,
- clearcoatRoughness:0.012,
- specularIntensity:1,
- emissive:0x850020,
- emissiveIntensity:0.65,
- side:THREE.DoubleSide
-});
-
-const singleRuby = addMesh(
- rubyGeometry,rubyMaterial,0,0,0
-);
-
-// Gold bezel around the single gemstone
-addMesh(
- new THREE.TorusGeometry(0.15,0.018,12,64),
- brightGold,0,0.39,0.925
-);
-addMesh(
- new THREE.TorusGeometry(0.18,0.014,12,64),
- bronze,0,0.39,0.885
-);
-
-// Colored reflections across the ruby facets
-const rubySparkLight = new THREE.PointLight(0xff668f,5.5,3.0);
-rubySparkLight.position.set(-0.16,0.52,1.15);
-helmet.add(rubySparkLight);
-
-const rubyFireLight = new THREE.PointLight(0xff174b,5.0,2.5);
-rubyFireLight.position.set(0.18,0.25,1.12);
-helmet.add(rubyFireLight);
-
-// Symmetrical raised golden scrollwork
-for(const side of [-1,1]){
- const points = [
-  new THREE.Vector3(side*0.22,0.30,0.93),
-  new THREE.Vector3(side*0.31,0.43,0.92),
-  new THREE.Vector3(side*0.43,0.45,0.89),
-  new THREE.Vector3(side*0.47,0.34,0.88),
-  new THREE.Vector3(side*0.39,0.26,0.91)
- ];
- const curve = new THREE.CatmullRomCurve3(points);
- addMesh(
-  new THREE.TubeGeometry(curve,48,0.018,8,false),
-  brightGold,0,0,0
- );
-}
-
-// Tall red horsehair crest with individually shaped feathers
-for(let i=0;i<13;i++){
- const x=(i-6)*0.052;
- const featherShape = new THREE.Shape();
- featherShape.moveTo(-0.045,0);
- featherShape.quadraticCurveTo(-0.10,0.28,-0.025,0.65);
- featherShape.quadraticCurveTo(0.025,0.78,0.075,0.66);
- featherShape.quadraticCurveTo(0.045,0.30,0.045,0);
- featherShape.closePath();
-
- const feather = new THREE.Mesh(
-  new THREE.ExtrudeGeometry(featherShape,{
-   depth:0.035, bevelEnabled:true, bevelSegments:2,
-   bevelSize:0.012, bevelThickness:0.01
-  }),
-  redPlume
- );
- feather.position.set(x,0.99,-0.18);
- feather.rotation.z=-x*0.48;
- helmet.add(feather);
-}
-
-// Gold crest mounting band
-const crestBand = addMesh(
- new THREE.TorusGeometry(0.30,0.045,16,72),
- brightGold,0,1.00,-0.15
-);
-crestBand.rotation.x=Math.PI/2;
-
-// Crown side fins
-for(const side of [-1,1]){
- const fin = addMesh(
-  new THREE.ConeGeometry(0.13,0.42,5),
-  bronze,side*0.70,0.57,-0.02
- );
- fin.rotation.z=side*-0.65;
- fin.rotation.x=Math.PI/2;
-}
-
-// Fine decorative brow studs
-for(const side of [-1,1]){
- for(let i=0;i<4;i++){
-  addMesh(
-   new THREE.SphereGeometry(0.025,16,12),
-   brightGold,side*(0.25+i*0.13),0.15,0.94
-  );
- }
-}
-
-// Precision side rivets
-for(const side of [-1,1]){
- for(let i=0;i<3;i++){
-  addMesh(
-   new THREE.SphereGeometry(0.035,16,12),
-   brightGold,
-   side*(0.78+i*0.025),
-   -0.30-i*0.13,
-   0.70
-  );
- }
-}
-
-// Rear armor reinforcement
-// Back ornament
-
-addMesh(new THREE.BoxGeometry(0.55,0.18,0.12),dark,0,-0.35,-0.67);
-
-
-// Floating owner name removed
-
-
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.dampingFactor=0.06;
-controls.enablePan=false;
-controls.enableZoom=false;
-controls.minPolarAngle=1.22;
-controls.maxPolarAngle=1.22;
-
-controls.autoRotate=true;
-controls.autoRotateSpeed=2.873;
-controls.minDistance=3;
-controls.maxDistance=7;
-controls.target.set(0,0.1,0);
-
-function animate(){
- requestAnimationFrame(animate);
- controls.update();
- renderer.render(scene,camera);
-}
-animate();
-
-function resizeHelmet(){
- const w=box.clientWidth;
- const h=box.clientHeight;
- if(!w || !h) return;
- camera.aspect=w/h;
- camera.updateProjectionMatrix();
- renderer.setSize(w,h);
-}
-
-window.addEventListener("resize",resizeHelmet);
-
-if("ResizeObserver" in window){
- const helmetObserver = new ResizeObserver(resizeHelmet);
- helmetObserver.observe(box);
-}
-
-resizeHelmet();
-
 </script>
 </body>
 </html>
