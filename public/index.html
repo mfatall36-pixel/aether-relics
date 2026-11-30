@@ -613,6 +613,93 @@ input::placeholder, textarea::placeholder {
   grid-column: 1 / -1;
 }
 
+
+/* AETHER RELICS — unified theme and banner */
+:root {
+  --tg-bg:#101d2b;
+  --tg-panel:#192b3d;
+  --tg-panel-2:#20364b;
+  --tg-border:#304a63;
+  --tg-text:#edf5ff;
+  --tg-muted:#9aafc4;
+  --tg-blue:#3390ec;
+  --tg-blue-pressed:#287fcf;
+  --tg-button-text:#ffffff;
+}
+body {
+  background:var(--tg-bg)!important;
+  color:var(--tg-text)!important;
+  font-family:Roboto,Arial,sans-serif!important;
+}
+header {
+  padding:22px 12px 12px!important;
+  background:var(--tg-bg)!important;
+}
+.logo { color:var(--tg-text)!important; text-shadow:none!important; }
+.sub { color:var(--tg-muted)!important; }
+.aether-banner {
+  margin:8px 12px 14px;
+  padding:18px;
+  border:1px solid var(--tg-border);
+  border-radius:16px;
+  background:linear-gradient(125deg,var(--tg-panel-2),var(--tg-panel));
+  text-align:left;
+}
+.aether-eyebrow {
+  color:var(--tg-blue);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+.aether-banner h1 {
+  margin:8px 0 5px;
+  color:var(--tg-text);
+  font-size:22px;
+  letter-spacing:1.5px;
+}
+.aether-banner p {
+  margin:0;
+  color:var(--tg-muted);
+  font-size:13px;
+}
+.aether-theme-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px solid var(--tg-border);
+}
+.aether-theme-row label {
+  color:var(--tg-muted);
+  font-size:12px;
+}
+#aether-theme {
+  max-width:58%;
+  padding:9px 30px 9px 11px;
+  border:1px solid var(--tg-border);
+  border-radius:10px;
+  background:var(--tg-panel);
+  color:var(--tg-text);
+  font:13px Roboto,Arial,sans-serif;
+}
+.helmet-experience,.gift-attribute {
+  background:var(--tg-panel)!important;
+  border-color:var(--tg-border)!important;
+}
+#helmet-viewer { background:var(--tg-panel-2)!important; }
+.helmet-experience h2,.gift-attribute-value { color:var(--tg-text)!important; }
+.helmet-subtitle,.gift-attribute-label,.gift-attribute-rarity { color:var(--tg-muted)!important; }
+button,.button {
+  background:var(--tg-blue);
+  color:var(--tg-button-text);
+}
+@media (max-width:380px) {
+  .aether-banner { padding:14px; }
+  .aether-banner h1 { font-size:19px; }
+}
+
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
@@ -623,7 +710,26 @@ input::placeholder, textarea::placeholder {
 <header>
  <div class="logo">AETHER RELICS</div>
  <div class="sub">THE DIGITAL LUXURY COLLECTION</div>
+ <a href="./admin/" style="display:inline-block;margin:10px auto;padding:9px 16px;border:1px solid var(--tg-border,#2b3948);border-radius:10px;color:inherit;text-decoration:none;font-size:13px">مدیریت خصوصی</a>
 </header>
+
+<section class="aether-banner" aria-label="AETHER RELICS">
+  <div class="aether-banner-copy">
+    <span class="aether-eyebrow">INDEPENDENT DIGITAL COLLECTIBLES</span>
+    <h1>AETHER RELICS</h1>
+    <p>Discover the details. Experience every angle.</p>
+  </div>
+  <div class="aether-theme-row">
+    <label for="aether-theme">Appearance</label>
+    <select id="aether-theme" aria-label="Choose appearance">
+      <option value="telegram">Telegram theme</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="aether" selected>AETHER Blue</option>
+    </select>
+  </div>
+</section>
+
 
 
 
@@ -702,36 +808,6 @@ input::placeholder, textarea::placeholder {
 
 if(window.Telegram?.WebApp){
  const tg = window.Telegram.WebApp;
- const root = document.documentElement;
-
- function applyTelegramTheme(){
-   const p = tg.themeParams || {};
-   const styles = {
-     "--tg-bg": p.bg_color || "#17212b",
-     "--tg-panel": p.secondary_bg_color || "#212d3b",
-     "--tg-panel-2": p.section_bg_color || p.secondary_bg_color || "#1d2936",
-     "--tg-border": p.section_separator_color || "#2b3948",
-     "--tg-text": p.text_color || "#f5f5f5",
-     "--tg-muted": p.hint_color || "#8b9eae",
-     "--tg-blue": p.button_color || "#3390ec",
-     "--tg-blue-pressed": p.button_color || "#287fcf",
-     "--tg-button-text": p.button_text_color || "#ffffff"
-   };
-
-   for(const [key, value] of Object.entries(styles)){
-     root.style.setProperty(key, value);
-   }
-
-   root.style.colorScheme = tg.colorScheme || "dark";
-
-   const themeMeta = document.querySelector('meta[name="theme-color"]');
-   if(themeMeta){
-     themeMeta.content = p.header_bg_color || p.bg_color || "#17212b";
-   }
- }
-
- applyTelegramTheme();
- tg.onEvent("themeChanged", applyTelegramTheme);
  tg.ready();
  tg.expand();
 }
@@ -774,38 +850,107 @@ import {OrbitControls} from
 
 const box=document.getElementById("helmet-viewer");
 const scene=new THREE.Scene();
+applyTelegramTheme();
 
 function applyTelegramTheme(){
   const tg = window.Telegram?.WebApp;
   const p = tg?.themeParams || {};
   const root = document.documentElement;
+  const selector = document.getElementById("aether-theme");
+  let mode = "aether";
 
-  const values = {
-    "--tg-bg": p.bg_color || "#17212b",
-    "--tg-panel": p.secondary_bg_color || "#212d3b",
-    "--tg-text": p.text_color || "#f5f5f5",
-    "--tg-muted": p.hint_color || "#8b9eae",
-    "--tg-border": p.section_separator_color || "#2b3948",
-    "--tg-blue": p.button_color || "#3390ec"
+  try {
+    mode = selector?.value || localStorage.getItem("aether-theme") || "aether";
+  } catch (_) {}
+
+  if (selector && selector.value !== mode) selector.value = mode;
+
+  const light = {
+    "--tg-bg":"#f4f6f8",
+    "--tg-panel":"#ffffff",
+    "--tg-panel-2":"#e9eef3",
+    "--tg-border":"#d7e0e8",
+    "--tg-text":"#17212b",
+    "--tg-muted":"#667788",
+    "--tg-blue":"#2481cc",
+    "--tg-blue-pressed":"#1d6eae",
+    "--tg-button-text":"#ffffff"
+  };
+  const dark = {
+    "--tg-bg":"#17212b",
+    "--tg-panel":"#212d3b",
+    "--tg-panel-2":"#1d2936",
+    "--tg-border":"#2b3948",
+    "--tg-text":"#f5f5f5",
+    "--tg-muted":"#8b9eae",
+    "--tg-blue":"#3390ec",
+    "--tg-blue-pressed":"#287fcf",
+    "--tg-button-text":"#ffffff"
+  };
+  const aether = {
+    "--tg-bg":"#101d2b",
+    "--tg-panel":"#192b3d",
+    "--tg-panel-2":"#20364b",
+    "--tg-border":"#304a63",
+    "--tg-text":"#edf5ff",
+    "--tg-muted":"#9aafc4",
+    "--tg-blue":"#3390ec",
+    "--tg-blue-pressed":"#287fcf",
+    "--tg-button-text":"#ffffff"
   };
 
-  for(const [key, value] of Object.entries(values)){
-    root.style.setProperty(key, value);
+  let values = aether;
+  if (mode === "light") values = light;
+  if (mode === "dark") values = dark;
+  if (mode === "telegram") {
+    const fallback = tg?.colorScheme === "light" ? light : dark;
+    values = {
+      ...fallback,
+      "--tg-bg":p.bg_color || fallback["--tg-bg"],
+      "--tg-panel":p.secondary_bg_color || fallback["--tg-panel"],
+      "--tg-panel-2":p.section_bg_color || p.secondary_bg_color || fallback["--tg-panel-2"],
+      "--tg-border":p.section_separator_color || fallback["--tg-border"],
+      "--tg-text":p.text_color || fallback["--tg-text"],
+      "--tg-muted":p.hint_color || fallback["--tg-muted"],
+      "--tg-blue":p.button_color || fallback["--tg-blue"],
+      "--tg-button-text":p.button_text_color || fallback["--tg-button-text"]
+    };
   }
 
-  root.style.colorScheme = tg?.colorScheme || "dark";
+  for (const [key,value] of Object.entries(values)) {
+    root.style.setProperty(key,value);
+  }
+  root.style.colorScheme = mode === "telegram"
+    ? (tg?.colorScheme || "dark")
+    : (mode === "light" ? "light" : "dark");
+
   scene.background = new THREE.Color(values["--tg-bg"]);
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.content = p.header_bg_color || values["--tg-bg"];
-
-  if(tg){
-    tg.ready();
-    tg.expand();
+  if (meta) {
+    meta.content = mode === "telegram"
+      ? (p.header_bg_color || values["--tg-bg"])
+      : values["--tg-bg"];
   }
 }
 
-applyTelegramTheme();
+const themeSelector = document.getElementById("aether-theme");
+if (themeSelector) {
+  try {
+    themeSelector.value = localStorage.getItem("aether-theme") || "aether";
+  } catch (_) {
+    themeSelector.value = "aether";
+  }
+  themeSelector.addEventListener("change", () => {
+    try { localStorage.setItem("aether-theme",themeSelector.value); } catch (_) {}
+    applyTelegramTheme();
+  });
+}
+
+if (window.Telegram?.WebApp) {
+  window.Telegram.WebApp.onEvent("themeChanged",applyTelegramTheme);
+}
+
 if(window.Telegram?.WebApp){
   window.Telegram.WebApp.onEvent("themeChanged", applyTelegramTheme);
 }

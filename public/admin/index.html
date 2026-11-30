@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AETHER RELICS | Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#100e18;color:#f5e8c8;font-family:Arial,sans-serif}
+main{max-width:650px;margin:auto}
+h1{color:#d9b66d;text-align:center}
+.card{background:#211b2b;border:1px solid #70572d;border-radius:16px;padding:17px;margin:15px 0}
+input{width:100%;padding:12px;margin:7px 0 12px;border-radius:9px;border:1px solid #70572d;background:#120f19;color:white;font-size:16px}
+button{padding:13px 18px;border:0;border-radius:10px;background:#b58a43;color:#17111c;font-weight:bold;font-size:15px;width:100%;margin-top:8px}
+.small{color:#b9a98b;font-size:13px}
+.status{padding:12px;background:#171421;border-radius:9px;margin-top:12px;white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+h3{color:#e4c47f}
+
+/* AETHER_TELEGRAM_STYLE_V2 */
+:root {
+  --tg-bg: #17212b;
+  --tg-panel: #212d3b;
+  --tg-panel-2: #1d2936;
+  --tg-border: #2b3948;
+  --tg-text: #f5f5f5;
+  --tg-muted: #8b9eae;
+  --tg-blue: #3390ec;
+  --tg-blue-pressed: #287fcf;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+body {
+  background: var(--tg-bg) !important;
+  color: var(--tg-text) !important;
+}
+header, main {
+  color: var(--tg-text);
+}
+h1, h2, h3, .logo, .name, .market-title {
+  color: var(--tg-text) !important;
+  text-shadow: none !important;
+  letter-spacing: normal !important;
+}
+.sub, .stat span, .number, .trait, .tag, footer,
+.status, .market-sub, .market-note, .small {
+  color: var(--tg-muted) !important;
+}
+.banner, .card, .sales, .pay-option, .properties,
+.market-card, .market-fees div, .market-traits span,
+.detail .art, #phoenix-preview, .status {
+  background: var(--tg-panel) !important;
+  border: 1px solid var(--tg-border) !important;
+  box-shadow: none !important;
+}
+.art, .market-art {
+  background: var(--tg-panel-2) !important;
+}
+button, .market-link, .pay-option button {
+  background: var(--tg-blue) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+button:active, .market-link:active {
+  background: var(--tg-blue-pressed) !important;
+}
+input, textarea, select {
+  background: var(--tg-bg) !important;
+  color: var(--tg-text) !important;
+  border: 1px solid var(--tg-border) !important;
+  border-radius: 10px;
+}
+input::placeholder {
+  color: var(--tg-muted) !important;
+}
+.prop, .market-fees div {
+  border-color: var(--tg-border) !important;
+}
+.prop span:first-child, .market-price small {
+  color: var(--tg-muted) !important;
+}
+.prop span:last-child, .fee, .pay-price, .net-price,
+.market-price, .stat strong {
+  color: var(--tg-text) !important;
+  text-shadow: none !important;
+}
+#spinSpeedStatus {
+  background: var(--tg-panel) !important;
+  color: var(--tg-text) !important;
+  border: 1px solid var(--tg-border) !important;
+}
+#phoenix-preview img {
+  border-radius: 12px;
+}
+
+</style>
+</head>
+<body>
+<main>
+<h1>✦ AETHER RELICS ✦</h1>
+<p class="small" style="text-align:center">پنل خصوصی مدیریت قیمت‌ها</p>
+
+<section class="card">
+<h3>ورود مدیر</h3>
+<label>کلید محرمانه مدیریت</label>
+<input id="key" type="password" autocomplete="off" placeholder="کلید مدیریت را وارد کن">
+<button onclick="loadPrices()">ورود و دریافت قیمت‌ها</button>
+<div id="status" class="status">هنوز وارد نشده‌ای.</div>
+</section>
+
+<section class="card">
+
+<section id="adminActions" class="card" style="display:none">
+  <h3>امنیت حساب مدیر</h3>
+  <label>رمز جدید دلخواه
+    <input id="newPassword" type="password" minlength="8" maxlength="128"
+      autocomplete="new-password" placeholder="حداقل ۸ نویسه">
+  </label>
+  <label>تکرار رمز جدید
+    <input id="confirmPassword" type="password" minlength="8" maxlength="128"
+      autocomplete="new-password" placeholder="رمز را دوباره وارد کن">
+  </label>
+  <button onclick="changeAdminKey()">تغییر کلید محرمانه مدیر</button>
+  <p id="newKeyNotice" class="small"></p>
+  <button onclick="logoutAdmin()" style="background:#713c46;color:white">
+    خروج از پنل مدیریت
+  </button>
+</section>
+
+<h3>قیمت‌گذاری NFTها</h3>
+<div id="prices">ابتدا وارد پنل شو.</div>
+<button id="save" onclick="savePrices()" disabled>ذخیره پیش‌نویس قیمت‌ها</button>
+<p class="small">انتشار عمومی فعلاً غیرفعال است. تغییرات فقط در پیش‌نویس ذخیره می‌شوند.</p>
+</section>
+
+<section class="card">
+<h3>کارمزد بازار</h3>
+<p>فروش با Telegram Stars: <b>۵٪</b></p>
+<p>فروش با TON: <b>۱۰٪</b></p>
+</section>
+</main>
+
+<script>
+const names=["Legendary","Epic","Rare","Uncommon"];
+let tiers=null;
+const statusBox=document.getElementById("status");
+function headers(){
+ return {"Content-Type":"application/json","x-admin-key":document.getElementById("key").value};
+}
+function message(s){statusBox.textContent=s;}
+async function loadPrices(){
+ const key=document.getElementById("key").value.trim();
+ if(!key){message("کلید مدیریت را وارد کن.");return;}
+ try{
+  const r=await fetch("http://127.0.0.1:3000/api/admin/pricing",{headers:headers()});
+  const data=await r.json();
+  if(!r.ok){message("خطا: "+r.status+" — "+(data.error||"دسترسی رد شد"));return;}
+  tiers=data.tiers;
+  document.getElementById("prices").innerHTML=names.map(n=>`
+   <div class="card">
+    <h3>${n}</h3>
+    <div class="grid">
+     <label>Stars
+      <input type="number" min="1" max="1000000" step="1" id="s-${n}" value="${tiers[n].stars}">
+     </label>
+     <label>TON
+      <input type="number" min="0.000000001" step="0.000000001" id="t-${n}" value="${tiers[n].ton}">
+     </label>
+    </div>
+   </div>`).join("");
+  document.getElementById("save").disabled=false;
+    document.getElementById("adminActions").style.display="block";
+  message("ورود مدیر موفق بود. قیمت‌ها دریافت شدند.");
+ }catch(e){message("ارتباط با سرور برقرار نشد: "+e.message);}
+}
+async function savePrices(){
+ if(!tiers)return;
+ const updated={};
+ for(const n of names){
+  const stars=Number(document.getElementById("s-"+n).value);
+  const ton=document.getElementById("t-"+n).value.trim();
+  if(!Number.isSafeInteger(stars)||stars<1||stars>1000000||
+     !/^(0|[1-9]\d*)(\.\d{1,9})?$/.test(ton)||Number(ton)<=0){
+    message("قیمت واردشده برای "+n+" معتبر نیست.");return;
+  }
+  updated[n]={stars,ton};
+ }
+ try{
+  const r=await fetch("http://127.0.0.1:3000/api/admin/pricing",{
+   method:"PUT",headers:headers(),body:JSON.stringify({tiers:updated})
+  });
+  const data=await r.json();
+  message(r.ok?"پیش‌نویس با موفقیت ذخیره شد.":("خطا: "+r.status+" — "+(data.error||"ذخیره ناموفق")));
+ }catch(e){message("خطا در ارتباط با سرور: "+e.message);}
+}
+
+function logoutAdmin(){
+  document.getElementById("key").value="";
+  tiers=null;
+  document.getElementById("prices").textContent="ابتدا وارد پنل شو.";
+  document.getElementById("save").disabled=true;
+  document.getElementById("adminActions").style.display="none";
+  document.getElementById("newKeyNotice").textContent="";
+  message("با موفقیت از پنل خارج شدی.");
+}
+
+async function changeAdminKey(){
+  if(!tiers){message("ابتدا وارد پنل شو.");return;}
+
+  const first=document.getElementById("newPassword").value;
+  const second=document.getElementById("confirmPassword").value;
+
+  if(first.length<8 || first.length>128 || /[\r\n\x00]/.test(first)){
+    message("رمز باید ۸ تا ۱۲۸ نویسه باشد و خط جدید نداشته باشد.");return;
+  }
+  if(first!==second){
+    message("دو رمز یکسان نیستند.");return;
+  }
+  if(!confirm("رمز مدیریت با رمز دلخواه جدید جایگزین شود؟")) return;
+
+  try{
+    const r=await fetch("http://127.0.0.1:3000/api/admin/change-key",{
+      method:"POST",
+      headers:headers(),
+      body:JSON.stringify({new_key:first})
+    });
+    const data=await r.json();
+    if(!r.ok){
+      message("خطا: "+r.status+" — "+(data.error||"تغییر رمز ناموفق"));
+      return;
+    }
+    document.getElementById("key").value=first;
+    document.getElementById("newPassword").value="";
+    document.getElementById("confirmPassword").value="";
+    document.getElementById("newKeyNotice").textContent="رمز جدید ذخیره شد؛ آن را در جای امن نگه دار.";
+    message("رمز مدیریت با موفقیت تغییر کرد.");
+  }catch(e){
+    message("خطا در ارتباط با سرور: "+e.message);
+  }
+}
+
+</script>
+</body>
+</html>
