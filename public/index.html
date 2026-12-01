@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17212b">
 <title>AETHER RELICS</title>
 <style>
 :root{
@@ -12,101 +13,362 @@
  --tg-hint:#9eafbf;
  --tg-button:#3390ec;
  --tg-button-text:#ffffff;
+ --tg-link:#6ab3f3;
+ --tg-separator:rgba(255,255,255,.09);
 }
 *{box-sizing:border-box}
-html{
- background:var(--tg-bg);
- color-scheme:dark;
-}
+html{background:var(--tg-bg);color-scheme:dark}
 body{
  margin:0;
  min-height:100vh;
+ min-height:100dvh;
  background:var(--tg-bg);
  color:var(--tg-text);
  font-family:Arial,sans-serif;
 }
-main{
+button,a{-webkit-tap-highlight-color:transparent}
+.app{
+ width:100%;
+ max-width:600px;
  min-height:100vh;
  min-height:100dvh;
+ margin:auto;
+ padding:
+  max(12px,env(safe-area-inset-top))
+  16px
+  max(24px,env(safe-area-inset-bottom));
+}
+.topbar{
  display:flex;
  align-items:center;
- justify-content:center;
- text-align:center;
- padding:
-  max(24px,env(safe-area-inset-top))
-  max(24px,env(safe-area-inset-right))
-  max(24px,env(safe-area-inset-bottom))
-  max(24px,env(safe-area-inset-left));
+ justify-content:space-between;
+ padding:12px 2px 18px;
 }
-.panel{
- width:100%;
- max-width:480px;
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+ width:38px;height:38px;border-radius:12px;
+ display:grid;place-items:center;
+ background:var(--tg-button);
+ color:var(--tg-button-text);
+ font-size:15px;font-weight:800;
+}
+.brand-name{font-size:16px;font-weight:800;letter-spacing:1.2px}
+.brand-caption{font-size:11px;color:var(--tg-hint);margin-top:3px}
+.store-label{
+ font-size:12px;color:var(--tg-hint);
  background:var(--tg-panel);
- border-radius:20px;
- padding:36px 24px;
+ padding:8px 11px;border-radius:20px;
 }
-.logo{font-size:25px;font-weight:800;letter-spacing:3px}
-.subtitle{margin-top:14px;color:var(--tg-hint);font-size:14px}
-.status{
- display:block;
- text-decoration:none;
- cursor:pointer;
- margin-top:32px;
- padding:16px;
- background:var(--tg-bg);
- border-radius:14px;
+.section-title{font-size:20px;font-weight:700;margin:12px 0 5px}
+.section-subtitle{font-size:13px;color:var(--tg-hint);line-height:1.5}
+.product{
+ margin-top:20px;
+ overflow:hidden;
+ background:var(--tg-panel);
+ border-radius:18px;
+}
+.product-art{
+ min-height:220px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ background:
+ radial-gradient(ellipse at 50% 55%,rgba(51,144,236,.20),transparent 58%),
+ var(--tg-panel);
+}
+.watch-frame{display:block;width:100%;height:300px;border:0;background:var(--tg-panel);}
+.watch-symbol{
+ width:112px;height:112px;
+ border:2px solid rgba(106,179,243,.65);
+ border-radius:32px;
+ display:grid;place-items:center;
+ font-size:58px;
+ background:rgba(51,144,236,.08);
+ box-shadow:0 12px 45px rgba(0,0,0,.18);
+}
+.art-caption{
+ color:var(--tg-hint);
+ font-size:12px;
+}
+.product-info{padding:18px}
+.product-top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+}
+.product-name{font-size:19px;font-weight:700}
+.preview-tag{
+ font-size:10px;font-weight:700;
  color:var(--tg-button);
+ background:rgba(51,144,236,.13);
+ padding:7px 9px;border-radius:20px;
+ white-space:nowrap;
 }
-footer{margin-top:24px;font-size:12px;color:var(--tg-hint)}
+.description{
+ margin:10px 0 16px;
+ color:var(--tg-hint);
+ font-size:13px;line-height:1.6;
+}
+.features{
+ display:flex;flex-wrap:wrap;gap:8px;
+ margin-bottom:18px;
+}
+
+.product-meta{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;margin:0 0 14px;font-size:10px;
+ color:var(--tg-hint);letter-spacing:.5px;
+}
+.product-meta strong{color:var(--tg-link);font-weight:700}
+.spec-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;
+ margin:0 0 18px;
+}
+.spec{
+ min-width:0;padding:12px;border-radius:11px;
+ background:var(--tg-bg);
+}
+.spec-label{
+ display:block;font-size:10px;color:var(--tg-hint);
+ margin-bottom:6px;
+}
+.spec-value{font-size:12px;font-weight:700;line-height:1.4}
+.original-tag{
+ display:inline-flex;align-items:center;gap:6px;
+ margin:0 0 12px;padding:6px 9px;border-radius:20px;
+ color:var(--tg-link);background:rgba(51,144,236,.10);
+ font-size:10px;font-weight:700;letter-spacing:.4px;
+}
+
+
+.collection-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
+ margin-top:13px;
+}
+.collection-item{
+ min-width:0;padding:14px 12px;border-radius:12px;
+ background:var(--tg-bg);border:1px solid var(--tg-separator);
+}
+.collection-icon{
+ width:34px;height:34px;border-radius:10px;
+ display:grid;place-items:center;
+ background:rgba(51,144,236,.13);
+ color:var(--tg-link);font-size:17px;margin-bottom:11px;
+}
+.collection-name{font-size:12px;font-weight:700;margin-bottom:6px}
+.collection-status{
+ display:inline-block;font-size:9px;font-weight:700;
+ color:var(--tg-link);letter-spacing:.4px;
+}
+
+.feature{
+ background:var(--tg-bg);
+ border-radius:9px;
+ padding:8px 10px;
+ font-size:11px;color:var(--tg-hint);
+}
+.primary{
+ display:flex;align-items:center;justify-content:center;
+ min-height:48px;width:100%;
+ border-radius:12px;
+ background:var(--tg-button);
+ color:var(--tg-button-text);
+ text-decoration:none;
+ font-size:14px;font-weight:700;
+}
+.primary:active{opacity:.82}
+.purchase-state{
+ margin-top:10px;
+ text-align:center;
+ color:var(--tg-hint);
+ font-size:12px;
+}
+.section{
+ margin-top:22px;
+ padding:17px;
+ border-radius:16px;
+ background:var(--tg-panel);
+}
+.section-heading{font-size:14px;font-weight:700;margin-bottom:8px}
+.section-copy{font-size:12px;color:var(--tg-hint);line-height:1.6}
+.divider{height:1px;background:var(--tg-separator);margin:16px 0}
+.footer{
+ padding:22px 8px 8px;
+ text-align:center;
+ color:var(--tg-hint);
+ font-size:11px;
+ line-height:1.7;
+}
+@media(min-width:480px){
+ .app{padding-left:22px;padding-right:22px}
+ .watch-frame{height:340px}
+}
 </style>
 </head>
 <body>
-<main>
-<section class="panel">
-<div class="logo">AETHER RELICS</div>
-<div class="subtitle">Digital creations · A new collection is being prepared</div>
-<a class="status" href="./watch-preview.html">NEW DIGITAL CREATIONS</a>
-<footer>Independent project · Not affiliated with or endorsed by Telegram</footer>
-</section>
-</main>
+<div class="app">
+ <header class="topbar">
+  <div class="brand">
+   <div class="brand-mark" aria-label="Telegram">
+    <svg viewBox="0 0 24 24" width="23" height="23"
+         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="white" d="M2.2 11.2 21.8 3.1c.8-.3 1.5.4 1.2 1.2l-7.1 17.2c-.3.8-1.4.8-1.8.1l-4.2-6.7-6.7-2c-.9-.3-.9-1.3 0-1.7Z"/>
+      <path d="m10 14.9 9.1-8.2-6.7 10.6" fill="none"
+            stroke="#3390ec" stroke-width="1.1"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+   </div>
+   <div>
+    <div class="brand-name">AETHER RELICS</div>
+    <div class="brand-caption">Digital collectibles</div>
+   </div>
+  </div>
+  <div class="store-label">MARKETPLACE</div>
+ </header>
+
+ <main>
+  <div class="section-title">Featured collectible</div>
+  <div class="section-subtitle">Explore the first AETHER RELICS creation.</div>
+
+  <article class="product">
+   <div class="product-art">
+    <iframe
+      class="watch-frame"
+      src="./watch-preview.html?embed=1"
+      title="Interactive 3D preview of AETHER WATCH 001"
+      loading="eager"
+      scrolling="no">
+    </iframe>
+   </div>
+   <div class="product-info">
+    <div class="product-top">
+     <div class="product-name">AETHER WATCH 001</div>
+     <div class="preview-tag">PREVIEW</div>
+    </div>
+    <p class="description">
+     Discover the first AETHER RELICS watch. Explore its 3D model,
+     rotate it through 360 degrees and see the live clock and date.
+    </p>
+    <div class="features">
+     <span class="feature">360° rotation</span>
+     <span class="feature">Live clock</span>
+     <span class="feature">Live date</span>
+    </div>
+
+    <div class="original-tag">✦ AETHER ORIGINAL</div>
+    <div class="product-meta">
+     <span>COLLECTIBLE ID</span>
+     <strong>AR-WATCH-001</strong>
+    </div>
+    <div class="spec-grid">
+     <div class="spec">
+      <span class="spec-label">CATEGORY</span>
+      <div class="spec-value">Digital timepiece</div>
+     </div>
+     <div class="spec">
+      <span class="spec-label">3D EXPERIENCE</span>
+      <div class="spec-value">Interactive 360°</div>
+     </div>
+     <div class="spec">
+      <span class="spec-label">CONTROLS</span>
+      <div class="spec-value">Touch + auto-rotation</div>
+     </div>
+     <div class="spec">
+      <span class="spec-label">DISPLAY</span>
+      <div class="spec-value">Live time &amp; date</div>
+     </div>
+    </div>
+
+    <a class="primary" href="./product.html">View product details</a>
+    <div class="purchase-state">Purchases are not available yet</div>
+   </div>
+  </article>
+
+
+  <section class="section collection-section">
+   <div class="section-heading">THE COLLECTION</div>
+   <div class="section-copy">
+    Discover the world of AETHER RELICS. New digital creations are in development.
+   </div>
+   <div class="collection-grid">
+    <div class="collection-item">
+     <div class="collection-icon">⌚</div>
+     <div class="collection-name">TIMEPIECES</div>
+     <span class="collection-status">FIRST PREVIEW</span>
+    </div>
+    <div class="collection-item">
+     <div class="collection-icon">✧</div>
+     <div class="collection-name">3D COLLECTIBLES</div>
+     <span class="collection-status">IN DEVELOPMENT</span>
+    </div>
+    <div class="collection-item">
+     <div class="collection-icon">◇</div>
+     <div class="collection-name">SPECIAL SERIES</div>
+     <span class="collection-status">COMING SOON</span>
+    </div>
+    <div class="collection-item">
+     <div class="collection-icon">✦</div>
+     <div class="collection-name">NEW CREATIONS</div>
+     <span class="collection-status">IN DEVELOPMENT</span>
+    </div>
+   </div>
+  </section>
+
+  <section class="section">
+   <div class="section-heading">Marketplace updates</div>
+   <div class="section-copy">
+    New digital creations are being prepared.
+    Product availability and official purchase options will be announced here.
+   </div>
+   <div class="divider"></div>
+   <div class="section-heading">Payment status</div>
+   <div class="section-copy">
+    Preview mode · Payments disabled · No purchase or delivery is currently available.
+   </div>
+  </section>
+ </main>
+
+ <footer class="footer">
+  AETHER RELICS<br>
+  Independent project · Not affiliated with or endorsed by Telegram
+ </footer>
+</div>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 (function(){
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (!tg) return;
+ const tg=window.Telegram && window.Telegram.WebApp;
+ if(!tg)return;
 
-  function applyTelegramTheme(){
-    const p = tg.themeParams || {};
-    const root = document.documentElement;
+ try{tg.BackButton.hide()}catch(e){}
 
-    const colors = {
-      '--tg-bg': p.bg_color,
-      '--tg-panel': p.secondary_bg_color || p.bg_color,
-      '--tg-text': p.text_color,
-      '--tg-hint': p.hint_color,
-      '--tg-button': p.button_color,
-      '--tg-button-text': p.button_text_color
-    };
-
-    for (const [name,value] of Object.entries(colors)){
-      if (typeof value === 'string' &&
-          /^#[0-9a-f]{6}$/i.test(value)){
-        root.style.setProperty(name,value);
-      }
-    }
-
-    if (p.bg_color && /^#[0-9a-f]{6}$/i.test(p.bg_color)){
-      try { tg.setBackgroundColor(p.bg_color); } catch(e) {}
-    }
-    try { tg.setHeaderColor('bg_color'); } catch(e) {}
+ function applyTelegramTheme(){
+  const p=tg.themeParams||{};
+  const root=document.documentElement;
+  const colors={
+   '--tg-bg':p.bg_color,
+   '--tg-panel':p.secondary_bg_color,
+   '--tg-text':p.text_color,
+   '--tg-hint':p.hint_color,
+   '--tg-button':p.button_color,
+   '--tg-button-text':p.button_text_color,
+   '--tg-link':p.link_color,
+   '--tg-separator':p.section_separator_color
+  };
+  for(const [key,value] of Object.entries(colors)){
+   if(typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value)){
+    root.style.setProperty(key,value);
+   }
   }
-
-  applyTelegramTheme();
-  try { tg.onEvent('themeChanged',applyTelegramTheme); } catch(e) {}
-  try { tg.ready(); } catch(e) {}
-  try { tg.expand(); } catch(e) {}
+  try{tg.setBackgroundColor(p.bg_color||'#17212b')}catch(e){}
+  try{tg.setHeaderColor('bg_color')}catch(e){}
+ }
+ applyTelegramTheme();
+ try{tg.onEvent('themeChanged',applyTelegramTheme)}catch(e){}
+ try{tg.ready()}catch(e){}
+ try{tg.expand()}catch(e){}
 })();
 </script>
-
 </body>
 </html>

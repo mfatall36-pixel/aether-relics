@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17212b">
+<title>AETHER WATCH 001 · AETHER RELICS</title>
+<style>
+:root{
+ --tg-bg:#17212b;--tg-panel:#212d3b;--tg-text:#fff;
+ --tg-hint:#9eafbf;--tg-button:#3390ec;--tg-button-text:#fff;
+ --tg-link:#6ab3f3;--tg-separator:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html{background:var(--tg-bg);color-scheme:dark}
+body{
+ margin:0;min-height:100vh;min-height:100dvh;
+ background:var(--tg-bg);color:var(--tg-text);
+ font-family:Arial,sans-serif;
+}
+.app{
+ width:100%;max-width:600px;margin:auto;
+ padding:max(12px,env(safe-area-inset-top)) 16px
+ max(24px,env(safe-area-inset-bottom));
+}
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:12px 2px 20px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+ width:38px;height:38px;border-radius:12px;
+ display:grid;place-items:center;background:var(--tg-button);
+}
+.brand-name{font-size:15px;font-weight:800;letter-spacing:1px}
+.brand-caption{font-size:11px;color:var(--tg-hint);margin-top:3px}
+.back{
+ color:var(--tg-link);font-size:13px;text-decoration:none;
+ padding:9px 11px;background:var(--tg-panel);border-radius:18px;
+}
+.eyebrow{
+ margin:12px 0 7px;color:var(--tg-link);
+ font-size:10px;font-weight:700;letter-spacing:1px;
+}
+h1{font-size:23px;margin:0 0 8px}
+.intro{font-size:13px;color:var(--tg-hint);line-height:1.6;margin:0 0 16px}
+.viewer{
+ overflow:hidden;border-radius:17px;background:var(--tg-panel);
+ border:1px solid var(--tg-separator);
+}
+.watch-frame{
+ display:block;width:100%;height:390px;border:0;
+ background:var(--tg-panel);
+}
+.panel{
+ margin-top:15px;padding:17px;border-radius:16px;
+ background:var(--tg-panel);
+}
+.heading{font-size:14px;font-weight:700;margin-bottom:10px}
+.copy{font-size:12px;color:var(--tg-hint);line-height:1.7}
+.meta{
+ display:flex;justify-content:space-between;gap:12px;
+ font-size:11px;padding:12px 0;
+ border-bottom:1px solid var(--tg-separator);
+}
+.meta:last-child{border:0}
+.meta span{color:var(--tg-hint)}
+.meta strong{text-align:right}
+.notice{
+ margin-top:15px;padding:14px;border-radius:12px;
+ background:rgba(51,144,236,.10);
+ color:var(--tg-link);font-size:12px;line-height:1.6;
+}
+.actions{display:grid;gap:10px;margin-top:16px}
+.action{
+ min-height:46px;display:flex;align-items:center;justify-content:center;
+ border-radius:12px;text-decoration:none;font-size:13px;font-weight:700;
+}
+.primary{background:var(--tg-button);color:var(--tg-button-text)}
+.secondary{background:var(--tg-panel);color:var(--tg-link)}
+.footer{
+ padding:22px 8px 8px;text-align:center;
+ color:var(--tg-hint);font-size:11px;line-height:1.7;
+}
+@media(min-width:480px){.app{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand">
+   <div class="brand-mark" aria-label="Telegram">
+    <svg viewBox="0 0 24 24" width="23" height="23"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+     <path fill="white" d="M2.2 11.2 21.8 3.1c.8-.3 1.5.4 1.2 1.2l-7.1 17.2c-.3.8-1.4.8-1.8.1l-4.2-6.7-6.7-2c-.9-.3-.9-1.3 0-1.7Z"/>
+     <path d="m10 14.9 9.1-8.2-6.7 10.6" fill="none"
+      stroke="#3390ec" stroke-width="1.1" stroke-linecap="round"
+      stroke-linejoin="round"/>
+    </svg>
+   </div>
+   <div>
+    <div class="brand-name">AETHER RELICS</div>
+    <div class="brand-caption">Digital collectibles</div>
+   </div>
+  </div>
+ </header>
+
+ <main>
+  <div class="eyebrow">AETHER ORIGINAL · PRODUCT 001</div>
+  <h1>AETHER WATCH 001</h1>
+  <p class="intro">
+   Explore the first AETHER RELICS timepiece in an interactive 3D preview.
+   Touch and drag to inspect its design from different angles.
+  </p>
+
+  <div class="viewer">
+   <iframe class="watch-frame"
+    src="./watch-preview.html?embed=1"
+    title="Interactive 3D preview of AETHER WATCH 001"
+    loading="eager" scrolling="no"></iframe>
+  </div>
+
+  <section class="panel">
+   <div class="heading">Product details</div>
+   <div class="meta"><span>Collectible ID</span><strong>AR-WATCH-001</strong></div>
+   <div class="meta"><span>Category</span><strong>Digital timepiece</strong></div>
+   <div class="meta"><span>3D experience</span><strong>Interactive 360°</strong></div>
+   <div class="meta"><span>Controls</span><strong>Touch + auto-rotation</strong></div>
+   <div class="meta"><span>Display</span><strong>Live time &amp; date</strong></div>
+  </section>
+
+  <div class="notice">
+   Preview mode · Purchases are not available yet.
+   Payments are disabled and no product delivery is currently offered.
+  </div>
+
+  <div class="actions">
+   <a class="action primary" href="./watch-preview.html">Open full 3D preview</a>
+   <a class="action secondary" href="./">Return to marketplace</a>
+  </div>
+ </main>
+
+ <footer class="footer">
+  AETHER RELICS<br>
+  Independent project · Not affiliated with or endorsed by Telegram
+ </footer>
+</div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+(function(){
+ const tg=window.Telegram && window.Telegram.WebApp;
+ if(!tg)return;
+
+ const telegramBack=tg.BackButton;
+ if(telegramBack){
+  const returnToStore=()=>{
+   try{telegramBack.hide()}catch(e){}
+   window.location.href='./';
+  };
+  telegramBack.onClick(returnToStore);
+  telegramBack.show();
+  window.addEventListener('pagehide',()=>{
+   try{telegramBack.offClick(returnToStore)}catch(e){}
+  });
+ }
+ function applyTelegramTheme(){
+  const p=tg.themeParams||{};
+  const root=document.documentElement;
+  const colors={
+   '--tg-bg':p.bg_color,
+   '--tg-panel':p.secondary_bg_color,
+   '--tg-text':p.text_color,
+   '--tg-hint':p.hint_color,
+   '--tg-button':p.button_color,
+   '--tg-button-text':p.button_text_color,
+   '--tg-link':p.link_color
+  };
+  for(const [name,value] of Object.entries(colors)){
+   if(typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value))
+    root.style.setProperty(name,value);
+  }
+  try{tg.ready();tg.expand()}catch(e){}
+ }
+ applyTelegramTheme();
+ try{tg.onEvent('themeChanged',applyTelegramTheme)}catch(e){}
+})();
+</script>
+</body>
+</html>
