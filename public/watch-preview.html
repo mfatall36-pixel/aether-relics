@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AETHER RELICS · Watch 001</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#17212b;color:#fff;font-family:Arial,sans-serif}
+#app{height:100%;display:flex;flex-direction:column}
+header{padding:18px 20px 10px;text-align:center}
+.brand{font-size:17px;font-weight:800;letter-spacing:4px}
+.sub{font-size:11px;color:#8da2b5;margin-top:7px;letter-spacing:2px}
+#stage{flex:1;min-height:0;position:relative}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#clock{position:absolute;top:14px;left:50%;transform:translateX(-50%);
+background:#212d3b;border:1px solid #34485c;border-radius:20px;
+padding:8px 15px;font-size:13px;font-variant-numeric:tabular-nums;
+color:#d9e8f7;white-space:nowrap}
+#hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;
+font-size:11px;color:#8da2b5;pointer-events:none}
+footer{text-align:center;padding:12px;color:#718394;font-size:10px}
+#error{display:none;position:absolute;inset:20px;color:#ffb4b4;
+text-align:center;align-content:center;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="brand">AETHER RELICS</div>
+<div class="sub">WATCH COLLECTION · 001</div>
+</header>
+<div id="stage">
+<div id="clock">--:--:--</div>
+<div id="error"></div>
+<div id="hint">360° HORIZONTAL ROTATION</div>
+</div>
+<footer>Independent digital collectible preview</footer>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const stage=document.getElementById('stage');
+const errorBox=document.getElementById('error');
+
+try{
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x17212b);
+
+const camera=new THREE.PerspectiveCamera(35,1,0.1,100);
+camera.position.set(0,4.0,7.2);
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+renderer.shadowMap.enabled=false;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;
+stage.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.dampingFactor=.055;
+controls.minDistance=5;
+controls.maxDistance=12;
+controls.autoRotate=true;
+controls.autoRotateSpeed=12.0;
+controls.target.set(0,0,0);
+controls.enableRotate=true;
+controls.enableZoom=false;
+controls.enablePan=false;
+const fixedPolarAngle=controls.getPolarAngle();
+controls.minPolarAngle=fixedPolarAngle;
+controls.maxPolarAngle=fixedPolarAngle;
+
+scene.add(new THREE.HemisphereLight(0xdcecff,0x26303b,2.1));
+const key=new THREE.DirectionalLight(0xffffff,3.2);
+key.position.set(4,7,6);scene.add(key);
+const rim=new THREE.DirectionalLight(0x70a88d,2.4);
+rim.position.set(-5,2,-4);scene.add(rim);
+const fill=new THREE.PointLight(0x8dbbff,1.1);
+fill.position.set(-3,-2,5);scene.add(fill);
+
+const steel=new THREE.MeshStandardMaterial({
+ color:0xb8c1c8,metalness:.94,roughness:.22
+});
+const brightSteel=new THREE.MeshStandardMaterial({
+ color:0xe1e6e9,metalness:.96,roughness:.16
+});
+const darkSteel=new THREE.MeshStandardMaterial({
+ color:0x343d43,metalness:.9,roughness:.3
+});
+const black=new THREE.MeshStandardMaterial({
+ color:0x080d11,metalness:.25,roughness:.2
+});
+const green=new THREE.MeshStandardMaterial({
+ color:0x075c3e,metalness:.65,roughness:.22
+});
+const gold=new THREE.MeshStandardMaterial({
+ color:0xc9a65a,metalness:.88,roughness:.2
+});
+const lume=new THREE.MeshStandardMaterial({
+ color:0xd9e8bd,emissive:0x526d35,emissiveIntensity:.35,
+ metalness:.15,roughness:.3
+});
+
+const watch=new THREE.Group();
+scene.add(watch);
+
+function cylinder(parent,r1,r2,depth,mat,x,y,z,segments=96){
+ const m=new THREE.Mesh(
+  new THREE.CylinderGeometry(r1,r2,depth,segments),mat
+ );
+ m.position.set(x,y,z);
+ m.rotation.x=Math.PI/2;
+ parent.add(m);return m;
+}
+function box(parent,w,h,d,mat,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);parent.add(m);return m;
+}
+
+// Bracelet: articulated-looking steel links above and below case
+for(const sign of [-1,1]){
+ for(let i=0;i<9;i++){
+  const y=sign*(1.12+i*.31);
+  const width=Math.max(.56,.9-i*.025);
+  box(watch,width,.27,.17,steel,0,y,0);
+  box(watch,width*.22,.275,.185,brightSteel,-width*.29,y,0);
+  box(watch,width*.22,.275,.185,brightSteel,width*.29,y,0);
+  box(watch,width*.12,.28,.19,darkSteel,0,y,0);
+ }
+}
+
+// Case body and polished outer rim
+cylinder(watch,1.48,1.48,.42,steel,0,0,0,128);
+cylinder(watch,1.49,1.49,.12,brightSteel,0,0,.24,128);
+cylinder(watch,1.39,1.39,.12,darkSteel,0,0,.31,128);
+
+// Bezel ring and green ceramic insert
+cylinder(watch,1.42,1.42,.13,green,0,0,.39,128);
+cylinder(watch,1.29,1.29,.08,brightSteel,0,0,.47,128);
+cylinder(watch,1.27,1.27,.055,black,0,0,.51,128);
+
+// Bezel minute markers
+for(let i=0;i<60;i++){
+ const a=i*Math.PI/30;
+ const r=i%5===0?1.34:1.365;
+ const len=i%5===0?.105:.045;
+ const mark=box(watch,.025,.018,len,
+  i%5===0?brightSteel:steel,
+  Math.sin(a)*r,Math.cos(a)*r,.47);
+ mark.rotation.z=-a;
+}
+
+// Dial
+cylinder(watch,1.245,1.245,.035,black,0,0,.55,128);
+
+// Dial minute track
+for(let i=0;i<60;i++){
+ const a=i*Math.PI/30;
+ const r=1.17;
+ const mark=box(watch,.018,.025,i%5===0?.12:.055,lume,
+  Math.sin(a)*r,Math.cos(a)*r,.578);
+ mark.rotation.z=-a;
+}
+
+// Hour indices
+for(let i=0;i<12;i++){
+ const a=i*Math.PI/6;
+ const r=.99;
+ const isQuarter=i%3===0;
+ const marker=new THREE.Mesh(
+  new THREE.BoxGeometry(isQuarter?.13:.105,isQuarter?.22:.14,.045),
+  lume
+ );
+ marker.position.set(Math.sin(a)*r,Math.cos(a)*r,.60);
+ marker.rotation.z=-a;
+ watch.add(marker);
+}
+
+// 12 o'clock triangle
+const triangle=new THREE.Mesh(
+ new THREE.ConeGeometry(.075,.16,3),lume
+);
+triangle.position.set(0,1.09,.61);
+watch.add(triangle);
+
+// Date window and date disc
+box(watch,.30,.23,.025,brightSteel,.79,.05,.595);
+box(watch,.255,.18,.018,black,.79,.05,.615);
+const dateCanvas=document.createElement('canvas');
+dateCanvas.width=128; dateCanvas.height=128;
+const dateCtx=dateCanvas.getContext('2d');
+const dateTexture=new THREE.CanvasTexture(dateCanvas);
+dateTexture.colorSpace=THREE.SRGBColorSpace;
+const dateNumber=new THREE.Mesh(
+ new THREE.PlaneGeometry(.21,.16),
+ new THREE.MeshBasicMaterial({map:dateTexture,transparent:true,depthWrite:false})
+);
+dateNumber.position.set(.79,.05,.655);
+watch.add(dateNumber);
+let shownDate=-1;
+function updateDate(day){
+ if(shownDate===day)return;
+ shownDate=day;
+ dateCtx.clearRect(0,0,128,128);
+ dateCtx.fillStyle='#ffffff';
+ dateCtx.font='bold 76px Arial';
+ dateCtx.textAlign='center';
+ dateCtx.textBaseline='middle';
+ dateCtx.fillText(String(day),64,66);
+ dateTexture.needsUpdate=true;
+}
+updateDate(new Date().getDate());
+
+
+// Dial text as canvas texture
+const dialCanvas=document.createElement('canvas');
+dialCanvas.width=512;dialCanvas.height=512;
+const ctx=dialCanvas.getContext('2d');
+ctx.textAlign='center';
+ctx.fillStyle='#d9e3d8';
+ctx.font='bold 25px Arial';
+ctx.fillText('ROLEX',256,190);
+ctx.font='bold 13px Arial';
+ctx.fillText('OYSTER PERPETUAL',256,212);
+ctx.font='12px Arial';
+ctx.fillText('SUBMARINER',256,310);
+ctx.font='10px Arial';
+ctx.fillText('SUPERLATIVE CHRONOMETER',256,330);
+ctx.fillText('OFFICIALLY CERTIFIED',256,345);
+const texture=new THREE.CanvasTexture(dialCanvas);
+texture.colorSpace=THREE.SRGBColorSpace;
+const dialText=new THREE.Mesh(
+ new THREE.PlaneGeometry(1.05,1.05),
+ new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false})
+);
+dialText.position.set(0,0,.586);
+watch.add(dialText);
+
+// Crown emblem, stylized small gold coronet
+const crownGroup=new THREE.Group();
+for(let i=0;i<5;i++){
+ const p=new THREE.Mesh(new THREE.SphereGeometry(.025,12,8),gold);
+ p.position.set((i-2)*.055,.15+(i%2)*.035,0);
+ crownGroup.add(p);
+}
+crownGroup.position.set(0,.76,.615);
+watch.add(crownGroup);
+
+// Hands pivot at the exact dial center
+function makeHand(length,width,mat,tail=.18){
+ const g=new THREE.Group();
+ const shape=new THREE.Shape();
+ shape.moveTo(-width/2,-tail);
+ shape.lineTo(-width*.42,length*.72);
+ shape.lineTo(0,length);
+ shape.lineTo(width*.42,length*.72);
+ shape.lineTo(width/2,-tail);
+ shape.closePath();
+ const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),mat);
+ mesh.position.z=.025;g.add(mesh);
+ g.position.z=.59;
+ const pin=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.035,32),gold);
+ pin.rotation.x=Math.PI/2;pin.position.z=.035;g.add(pin);
+ watch.add(g);return g;
+}
+const hourHand=makeHand(.67,.105,brightSteel,.19);
+const minuteHand=makeHand(.91,.075,brightSteel,.16);
+const secondHand=makeHand(1.04,.022,gold,.24);
+
+
+// Central pin
+const pin=new THREE.Mesh(new THREE.SphereGeometry(.075,24,16),gold);
+pin.position.z=.62;watch.add(pin);
+
+// Glass crystal
+const glassMat=new THREE.MeshPhysicalMaterial({
+ color:0xb9d8e8,metalness:0,roughness:.08,
+ transmission:.12,transparent:true,opacity:.13,
+ clearcoat:1,clearcoatRoughness:.05
+});
+cylinder(watch,1.255,1.255,.018,glassMat,0,0,.64,128);
+
+// Crown at right side
+const crown= new THREE.Group();
+const crownBase=new THREE.Mesh(
+ new THREE.CylinderGeometry(.13,.13,.23,48),brightSteel
+);
+crownBase.rotation.z=Math.PI/2;crown.add(crownBase);
+for(let i=0;i<12;i++){
+ const a=i*Math.PI/6;
+ const tooth=box(crown,.12,.035,.045,steel,.12,Math.cos(a)*.105,Math.sin(a)*.105);
+ tooth.rotation.x=a;
+}
+crown.position.set(1.53,0,.02);
+watch.add(crown);
+
+// Side guards and lugs
+for(const s of [-1,1]){
+ const lug1=box(watch,.42,.22,.38,steel,s*.91,0,.12);
+ lug1.rotation.z=s*.22;
+ const lug2=box(watch,.42,.22,.38,steel,s*.91,0,-.12);
+ lug2.rotation.z=s*.22;
+}
+
+// Slightly tilted initial display
+watch.rotation.x=-.12;
+watch.rotation.y=-.18;
+
+function updateClock(){
+ const now=new Date();
+ updateDate(now.getDate());
+ const ms=now.getMilliseconds();
+ const sec=now.getSeconds()+ms/1000;
+ const min=now.getMinutes()+sec/60;
+ const hrs=(now.getHours()%12)+min/60;
+
+ // Hands rotate clockwise from 12 o'clock
+ hourHand.rotation.z=-hrs*Math.PI/6;
+ minuteHand.rotation.z=-min*Math.PI/30;
+ secondHand.rotation.z=-sec*Math.PI/30;
+
+ document.getElementById('clock').textContent=
+  now.toLocaleTimeString(undefined,{hour12:false});
+}
+
+function resize(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ camera.aspect=w/h;camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+}
+window.addEventListener('resize',resize);
+resize();
+
+function animate(){
+ requestAnimationFrame(animate);
+ updateClock();
+ controls.update();
+ renderer.render(scene,camera);
+}
+animate();
+
+}catch(e){
+ errorBox.style.display='grid';
+ errorBox.textContent='3D preview could not start: '+e.message;
+ console.error(e);
+}
+</script>
+</body>
+</html>
