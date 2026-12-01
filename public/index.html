@@ -3,164 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17212b">
 <title>AETHER RELICS</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
 :root{
-  --tg-bg:#17212b;
-  --tg-panel:#212d3b;
-  --tg-panel-2:#1d2936;
-  --tg-border:#2b3948;
-  --tg-text:#f5f5f5;
-  --tg-muted:#91a0ad;
-  --tg-blue:#3390ec;
+ --tg-bg:#17212b;
+ --tg-panel:#212d3b;
+ --tg-text:#ffffff;
+ --tg-hint:#9eafbf;
+ --tg-button:#3390ec;
+ --tg-button-text:#ffffff;
 }
 *{box-sizing:border-box}
-html,body{
-  margin:0;
-  min-height:100%;
-  background:var(--tg-bg);
-  color:var(--tg-text);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+html{
+ background:var(--tg-bg);
+ color-scheme:dark;
 }
 body{
-  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-}
-header{
-  padding:22px 18px 16px;
-  text-align:center;
-}
-.brand{
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-.subtitle{
-  margin-top:6px;
-  color:var(--tg-muted);
-  font-size:11px;
-  letter-spacing:2px;
+ margin:0;
+ min-height:100vh;
+ background:var(--tg-bg);
+ color:var(--tg-text);
+ font-family:Arial,sans-serif;
 }
 main{
-  width:100%;
-  max-width:760px;
-  margin:auto;
-  padding:8px 12px 24px;
+ min-height:100vh;
+ min-height:100dvh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:
+  max(24px,env(safe-area-inset-top))
+  max(24px,env(safe-area-inset-right))
+  max(24px,env(safe-area-inset-bottom))
+  max(24px,env(safe-area-inset-left));
 }
-.intro{
-  text-align:center;
-  padding:18px 8px 20px;
+.panel{
+ width:100%;
+ max-width:480px;
+ background:var(--tg-panel);
+ border-radius:20px;
+ padding:36px 24px;
 }
-.intro h1{
-  margin:0 0 9px;
-  font-size:21px;
-  font-weight:700;
+.logo{font-size:25px;font-weight:800;letter-spacing:3px}
+.subtitle{margin-top:14px;color:var(--tg-hint);font-size:14px}
+.status{
+ margin-top:32px;
+ padding:16px;
+ background:var(--tg-bg);
+ border-radius:14px;
+ color:var(--tg-button);
 }
-.intro p{
-  margin:0;
-  color:var(--tg-muted);
-  font-size:13px;
-  line-height:1.6;
-}
-.viewer{
-  overflow:hidden;
-  width:100%;
-  height:620px;
-  min-height:480px;
-  border:1px solid var(--tg-border);
-  border-radius:20px;
-  background:var(--tg-panel);
-}
-.viewer iframe{
-  display:block;
-  width:100%;
-  height:100%;
-  border:0;
-  background:var(--tg-bg);
-}
-.hint{
-  margin:13px 4px 0;
-  text-align:center;
-  color:var(--tg-muted);
-  font-size:12px;
-}
-footer{
-  padding:20px 12px 28px;
-  text-align:center;
-  color:var(--tg-muted);
-  font-size:11px;
-  line-height:1.8;
-}
-.admin-link{
-  display:inline-block;
-  margin-top:12px;
-  color:var(--tg-blue);
-  text-decoration:none;
-  font-size:12px;
-}
-@media(max-width:420px){
-  header{padding-top:18px}
-  .viewer{height:590px;min-height:450px}
-}
+footer{margin-top:24px;font-size:12px;color:var(--tg-hint)}
 </style>
 </head>
-
 <body>
-<header>
-  <div class="brand">AETHER RELICS</div>
-  <div class="subtitle">DIGITAL COLLECTIBLES</div>
-</header>
-
 <main>
-  <section class="intro">
-    <h1>AZURE IMPERIAL GLADIATOR</h1>
-    <p>Explore the collectible in an interactive 3D preview.</p>
-  </section>
-
-  <section class="viewer">
-    <iframe
-      src="./helmet-preview.html"
-      title="AETHER RELICS 3D Helmet"
-      loading="eager"
-      allow="fullscreen">
-    </iframe>
-  </section>
-
-  <p class="hint">The helmet rotates automatically. Drag to explore it in 360°.</p>
+<section class="panel">
+<div class="logo">AETHER RELICS</div>
+<div class="subtitle">Digital creations · A new collection is being prepared</div>
+<div class="status">NEW DIGITAL CREATIONS</div>
+<footer>Independent project · Not affiliated with or endorsed by Telegram</footer>
+</section>
 </main>
-
-<footer>
-  AETHER RELICS
-  <br>
-  Independent digital collectibles project.
-  <br>
-  Not affiliated with or endorsed by Telegram.
-  <br>
-  <a class="admin-link" href="./admin/">Admin access</a>
-</footer>
-
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 (function(){
-  const tg=window.Telegram?.WebApp;
-  if(!tg)return;
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
 
   function applyTelegramTheme(){
-    const p=tg.themeParams||{};
-    const root=document.documentElement;
-    if(p.bg_color)root.style.setProperty("--tg-bg",p.bg_color);
-    if(p.secondary_bg_color)root.style.setProperty("--tg-panel",p.secondary_bg_color);
-    if(p.text_color)root.style.setProperty("--tg-text",p.text_color);
-    if(p.hint_color)root.style.setProperty("--tg-muted",p.hint_color);
-    if(p.button_color)root.style.setProperty("--tg-blue",p.button_color);
+    const p = tg.themeParams || {};
+    const root = document.documentElement;
+
+    const colors = {
+      '--tg-bg': p.bg_color,
+      '--tg-panel': p.secondary_bg_color || p.bg_color,
+      '--tg-text': p.text_color,
+      '--tg-hint': p.hint_color,
+      '--tg-button': p.button_color,
+      '--tg-button-text': p.button_text_color
+    };
+
+    for (const [name,value] of Object.entries(colors)){
+      if (typeof value === 'string' &&
+          /^#[0-9a-f]{6}$/i.test(value)){
+        root.style.setProperty(name,value);
+      }
+    }
+
+    if (p.bg_color && /^#[0-9a-f]{6}$/i.test(p.bg_color)){
+      try { tg.setBackgroundColor(p.bg_color); } catch(e) {}
+    }
+    try { tg.setHeaderColor('bg_color'); } catch(e) {}
   }
 
   applyTelegramTheme();
-  tg.onEvent("themeChanged",applyTelegramTheme);
-  tg.ready();
-  tg.expand();
+  try { tg.onEvent('themeChanged',applyTelegramTheme); } catch(e) {}
+  try { tg.ready(); } catch(e) {}
+  try { tg.expand(); } catch(e) {}
 })();
 </script>
+
 </body>
 </html>
