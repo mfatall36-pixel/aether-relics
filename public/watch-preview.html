@@ -3,32 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AETHER RELICS · Watch 001</title>
+<title>TELEGERAM · Watch 001</title>
+<script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed");</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{background:#17212b;color:#fff;font-family:Arial,sans-serif}
+:root{
+ --tg-bg:#17212b;--tg-text:#ffffff;--tg-hint:#8da2b5;
+ --tg-panel:#212d3b;--tg-border:#34485c;
+}
+body{background:var(--tg-bg);color:var(--tg-text);font-family:Arial,sans-serif}
 #app{height:100%;display:flex;flex-direction:column}
 header{padding:18px 20px 10px;text-align:center}
 .brand{font-size:17px;font-weight:800;letter-spacing:4px}
-.sub{font-size:11px;color:#8da2b5;margin-top:7px;letter-spacing:2px}
+.sub{font-size:11px;color:var(--tg-hint);margin-top:7px;letter-spacing:2px}
 #stage{flex:1;min-height:0;position:relative}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 #clock{position:absolute;top:14px;left:50%;transform:translateX(-50%);
-background:#212d3b;border:1px solid #34485c;border-radius:20px;
+background:var(--tg-panel);border:1px solid var(--tg-border);border-radius:20px;
 padding:8px 15px;font-size:13px;font-variant-numeric:tabular-nums;
-color:#d9e8f7;white-space:nowrap}
+color:var(--tg-text);white-space:nowrap}
 #hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;
-font-size:11px;color:#8da2b5;pointer-events:none}
+font-size:11px;color:var(--tg-hint);pointer-events:none}
 footer{text-align:center;padding:12px;color:#718394;font-size:10px}
 #error{display:none;position:absolute;inset:20px;color:#ffb4b4;
 text-align:center;align-content:center;font-size:13px}
-</style>
+
+.embed, .embed body{width:100%;height:100%;overflow:hidden}
+.embed header,.embed footer,.embed #clock,.embed #hint{display:none}
+.embed #app{height:100%;min-height:0}
+.embed #stage{height:100%;min-height:0;flex:1}
+.embed canvas{width:100%;height:100%;touch-action:none}
+\n</style>
 </head>
 <body>
 <div id="app">
 <header>
-<div class="brand">AETHER RELICS</div>
+<div class="brand">TELEGERAM</div>
 <div class="sub">WATCH COLLECTION · 001</div>
 </header>
 <div id="stage">
@@ -39,6 +50,7 @@ text-align:center;align-content:center;font-size:13px}
 <footer>Independent digital collectible preview</footer>
 </div>
 
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
@@ -52,6 +64,39 @@ const errorBox=document.getElementById('error');
 try{
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x17212b);
+const themeRoot=document.documentElement;
+const tg=window.Telegram && window.Telegram.WebApp;
+
+function applyWatchTheme(params={},scheme){
+ const map={
+  '--tg-bg':params.bg_color,
+  '--tg-text':params.text_color,
+  '--tg-hint':params.hint_color,
+  '--tg-panel':params.secondary_bg_color,
+  '--tg-border':params.section_separator_color
+ };
+ for(const [name,value] of Object.entries(map)){
+  if(typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value)){
+   themeRoot.style.setProperty(name,value);
+  }
+ }
+ if(scheme==='light'||scheme==='dark') themeRoot.style.colorScheme=scheme;
+ const bg=params.bg_color;
+ if(typeof bg==='string' && /^#[0-9a-f]{6}$/i.test(bg)){
+  scene.background=new THREE.Color(bg);
+ }
+}
+applyWatchTheme(tg?.themeParams||{},tg?.colorScheme);
+if(tg){
+ try{tg.onEvent('themeChanged',()=>{
+  applyWatchTheme(tg.themeParams||{},tg.colorScheme);
+ })}catch(e){}
+}
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin || !event.data ||
+    event.data.type!=='AETHER_THEME') return;
+ applyWatchTheme(event.data.params||{},event.data.colorScheme);
+});
 
 const camera=new THREE.PerspectiveCamera(35,1,0.1,100);
 camera.position.set(0,4.0,7.2);
@@ -228,11 +273,11 @@ const ctx=dialCanvas.getContext('2d');
 ctx.textAlign='center';
 ctx.fillStyle='#d9e3d8';
 ctx.font='bold 25px Arial';
-ctx.fillText('ROLEX',256,190);
+ctx.fillText('TELEGERAM',256,190);
 ctx.font='bold 13px Arial';
-ctx.fillText('OYSTER PERPETUAL',256,212);
+ctx.fillText('PRECISION AUTOMATIC',256,212);
 ctx.font='12px Arial';
-ctx.fillText('SUBMARINER',256,310);
+ctx.fillText('WATCH 001',256,310);
 ctx.font='10px Arial';
 ctx.fillText('SUPERLATIVE CHRONOMETER',256,330);
 ctx.fillText('OFFICIALLY CERTIFIED',256,345);
@@ -310,6 +355,85 @@ for(const s of [-1,1]){
  const lug2=box(watch,.42,.22,.38,steel,s*.91,0,-.12);
  lug2.rotation.z=s*.22;
 }
+
+
+// TELEGERAM_REAR_MEDALLION
+// Solid rear case medallion with engraved brand emblem
+cylinder(watch,1.08,1.08,.075,steel,0,0,-.255,128);
+
+const rearOuterRing = new THREE.Mesh(
+ new THREE.TorusGeometry(.99,.026,16,128),
+ brightSteel
+);
+rearOuterRing.position.set(0,0,-.303);
+watch.add(rearOuterRing);
+
+const rearInnerRing = new THREE.Mesh(
+ new THREE.TorusGeometry(.88,.009,12,128),
+ gold
+);
+rearInnerRing.position.set(0,0,-.304);
+watch.add(rearInnerRing);
+
+// Engraved Telegram-inspired emblem and TELEGERAM wordmark
+const rearCanvas = document.createElement('canvas');
+rearCanvas.width = 512;
+rearCanvas.height = 512;
+const rearCtx = rearCanvas.getContext('2d');
+
+rearCtx.clearRect(0,0,512,512);
+
+rearCtx.strokeStyle = '#dce5eb';
+rearCtx.lineWidth = 5;
+rearCtx.beginPath();
+rearCtx.arc(256,210,112,0,Math.PI*2);
+rearCtx.stroke();
+
+// Paper-plane emblem
+rearCtx.fillStyle = '#3390ec';
+rearCtx.beginPath();
+rearCtx.moveTo(180,207);
+rearCtx.lineTo(332,150);
+rearCtx.lineTo(295,278);
+rearCtx.lineTo(253,244);
+rearCtx.lineTo(230,267);
+rearCtx.lineTo(232,228);
+rearCtx.closePath();
+rearCtx.fill();
+
+rearCtx.fillStyle = '#ffffff';
+rearCtx.beginPath();
+rearCtx.moveTo(228,230);
+rearCtx.lineTo(354,132);
+rearCtx.lineTo(253,251);
+rearCtx.closePath();
+rearCtx.fill();
+
+rearCtx.fillStyle = '#e5edf2';
+rearCtx.font = 'bold 43px Arial';
+rearCtx.textAlign = 'center';
+rearCtx.textBaseline = 'middle';
+rearCtx.fillText('TELEGERAM',256,390);
+
+rearCtx.fillStyle = '#aebbc5';
+rearCtx.font = '18px Arial';
+rearCtx.fillText('WATCH 001',256,425);
+
+const rearTexture = new THREE.CanvasTexture(rearCanvas);
+rearTexture.colorSpace = THREE.SRGBColorSpace;
+
+const rearMark = new THREE.Mesh(
+ new THREE.PlaneGeometry(1.48,1.48),
+ new THREE.MeshBasicMaterial({
+  map:rearTexture,
+  transparent:true,
+  depthWrite:false,
+  side:THREE.DoubleSide
+ })
+);
+rearMark.position.set(0,0,-.309);
+rearMark.rotation.y=Math.PI;
+watch.add(rearMark);
 
 // Slightly tilted initial display
 watch.rotation.x=-.12;

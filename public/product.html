@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17212b">
-<title>AETHER WATCH 001 · AETHER RELICS</title>
+<title>TELEGERAM WATCH 001 · TELEGERAM</title>
 <style>
 :root{
  --tg-bg:#17212b;--tg-panel:#212d3b;--tg-text:#fff;
@@ -12,7 +12,7 @@
  --tg-link:#6ab3f3;--tg-separator:rgba(255,255,255,.09);
 }
 *{box-sizing:border-box}
-html{background:var(--tg-bg);color-scheme:dark}
+html{background:var(--tg-bg);color-scheme:light dark}
 body{
  margin:0;min-height:100vh;min-height:100dvh;
  background:var(--tg-bg);color:var(--tg-text);
@@ -99,24 +99,24 @@ h1{font-size:23px;margin:0 0 8px}
     </svg>
    </div>
    <div>
-    <div class="brand-name">AETHER RELICS</div>
+    <div class="brand-name">TELEGERAM</div>
     <div class="brand-caption">Digital collectibles</div>
    </div>
   </div>
  </header>
 
  <main>
-  <div class="eyebrow">AETHER ORIGINAL · PRODUCT 001</div>
-  <h1>AETHER WATCH 001</h1>
+  <div class="eyebrow">TELEGERAM ORIGINAL · PRODUCT 001</div>
+  <h1>TELEGERAM WATCH 001</h1>
   <p class="intro">
-   Explore the first AETHER RELICS timepiece in an interactive 3D preview.
+   Explore the first TELEGERAM timepiece in an interactive 3D preview.
    Touch and drag to inspect its design from different angles.
   </p>
 
   <div class="viewer">
    <iframe class="watch-frame"
     src="./watch-preview.html?embed=1"
-    title="Interactive 3D preview of AETHER WATCH 001"
+    title="Interactive 3D preview of TELEGERAM WATCH 001"
     loading="eager" scrolling="no"></iframe>
   </div>
 
@@ -141,7 +141,7 @@ h1{font-size:23px;margin:0 0 8px}
  </main>
 
  <footer class="footer">
-  AETHER RELICS<br>
+  TELEGERAM<br>
   Independent project · Not affiliated with or endorsed by Telegram
  </footer>
 </div>
@@ -167,6 +167,9 @@ h1{font-size:23px;margin:0 0 8px}
  function applyTelegramTheme(){
   const p=tg.themeParams||{};
   const root=document.documentElement;
+  root.style.colorScheme=tg.colorScheme==='light'?'light':'dark';
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta && p.bg_color) meta.setAttribute('content',p.bg_color);
   const colors={
    '--tg-bg':p.bg_color,
    '--tg-panel':p.secondary_bg_color,
@@ -174,14 +177,23 @@ h1{font-size:23px;margin:0 0 8px}
    '--tg-hint':p.hint_color,
    '--tg-button':p.button_color,
    '--tg-button-text':p.button_text_color,
-   '--tg-link':p.link_color
+   '--tg-link':p.link_color,
+   '--tg-separator':p.section_separator_color
   };
   for(const [name,value] of Object.entries(colors)){
    if(typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value))
     root.style.setProperty(name,value);
   }
+  const frame=document.querySelector('.watch-frame');
+  if(frame && frame.contentWindow){
+   frame.contentWindow.postMessage({
+    type:'AETHER_THEME',params:p,colorScheme:tg.colorScheme
+   },location.origin);
+  }
   try{tg.ready();tg.expand()}catch(e){}
  }
+ const frame=document.querySelector('.watch-frame');
+ if(frame) frame.addEventListener('load',applyTelegramTheme);
  applyTelegramTheme();
  try{tg.onEvent('themeChanged',applyTelegramTheme)}catch(e){}
 })();

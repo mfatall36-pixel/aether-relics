@@ -1,4 +1,4 @@
-name: Deploy AETHER RELICS
+name: Deploy TELEGERAM
 
 on:
   push:
