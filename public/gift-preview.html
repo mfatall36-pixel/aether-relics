@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17212b">
+<title>TELEGERAM Gift Preview</title>
+<style>
+:root{
+ --bg:#17212b;--panel:#212d3b;--text:#fff;--hint:#9eabb8;
+ --blue:#3390ec;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+ display:flex;flex-direction:column;
+ padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+header{padding:20px 4px 14px}
+.brand{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--blue)}
+h1{font-size:22px;margin:12px 0 6px}
+.subtitle{font-size:13px;color:var(--hint)}
+#stage{
+ position:relative;flex:1;min-height:380px;
+ margin:12px 0;border-radius:20px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 42%,#263e53 0%,#1b2b3a 48%,#17212b 100%);
+}
+canvas{display:block;width:100%;height:100%}
+#status{
+ position:absolute;bottom:18px;left:0;right:0;text-align:center;
+ color:var(--hint);font-size:11px;letter-spacing:1.5px;
+ pointer-events:none;
+}
+.info{
+ background:var(--panel);border-radius:15px;padding:16px;margin-bottom:16px;
+}
+.info strong{font-size:13px}
+.info p{font-size:12px;line-height:1.6;color:var(--hint);margin:8px 0 0}
+footer{text-align:center;color:var(--hint);font-size:10px;padding:10px}
+</style>
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+ <div class="brand">TELEGERAM · GIFTS</div>
+ <h1>Gift motion prototype</h1>
+ <div class="subtitle">A first independent 3D collectible experiment</div>
+</header>
+
+<div id="stage">
+ <div id="status">VERTICAL FLOAT · NO ROTATION</div>
+</div>
+
+<section class="info">
+ <strong>Motion profile · Vertical</strong>
+ <p>This prototype moves gently up and down. It does not rotate and does not require touch controls.</p>
+</section>
+
+<footer>Independent project · Not affiliated with or endorsed by Telegram</footer>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script type="module">
+import * as THREE from 'three';
+
+const stage=document.getElementById('stage');
+const status=document.getElementById('status');
+
+try{
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(35,1,.1,100);
+ camera.position.set(4,3.1,5.8);
+ camera.lookAt(0,0,0);
+
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.15;
+ stage.appendChild(renderer.domElement);
+
+ const tg=window.Telegram?.WebApp;
+ function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(!w||!h)return;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+ }
+ new ResizeObserver(resize).observe(stage);
+ resize();
+
+ const hemi=new THREE.HemisphereLight(0xe8f5ff,0x243344,2.1);
+ scene.add(hemi);
+ const key=new THREE.DirectionalLight(0xffffff,3);
+ key.position.set(4,6,5);
+ scene.add(key);
+ const rim=new THREE.DirectionalLight(0x3390ec,2);
+ rim.position.set(-4,2,-4);
+ scene.add(rim);
+
+ const blue=new THREE.MeshStandardMaterial({
+  color:0x2588df,metalness:.28,roughness:.28
+ });
+ const lightBlue=new THREE.MeshStandardMaterial({
+  color:0x65b9f5,metalness:.2,roughness:.25
+ });
+ const white=new THREE.MeshStandardMaterial({
+  color:0xf4f8ff,metalness:.18,roughness:.3
+ });
+
+ const gift=new THREE.Group();
+ scene.add(gift);
+
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2,1.5,1.55),blue);
+ gift.add(body);
+
+ const lid=new THREE.Mesh(new THREE.BoxGeometry(2.12,.25,1.66),lightBlue);
+ lid.position.y=.86;
+ gift.add(lid);
+
+ const frontRibbon=new THREE.Mesh(
+  new THREE.BoxGeometry(.27,1.53,.035),white
+ );
+ frontRibbon.position.set(0,0,.795);
+ gift.add(frontRibbon);
+
+ const sideRibbon=new THREE.Mesh(
+  new THREE.BoxGeometry(2.015,.22,.035),white
+ );
+ sideRibbon.position.set(0,.12,.795);
+ gift.add(sideRibbon);
+
+ const topRibbon=new THREE.Mesh(
+  new THREE.BoxGeometry(.27,.025,1.68),white
+ );
+ topRibbon.position.set(0,1.0,0);
+ gift.add(topRibbon);
+
+ const starShape=new THREE.Shape();
+ const points=5;
+ for(let i=0;i<points*2;i++){
+  const r=i%2===0?.31:.14;
+  const a=Math.PI/2+i*Math.PI/points;
+  const x=Math.cos(a)*r,y=Math.sin(a)*r;
+  if(i===0)starShape.moveTo(x,y);
+  else starShape.lineTo(x,y);
+ }
+ starShape.closePath();
+
+ const star=new THREE.Mesh(
+  new THREE.ExtrudeGeometry(starShape,{depth:.035,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2}),
+  white
+ );
+ star.position.set(0,.0,.83);
+ gift.add(star);
+
+ const bowLeft=new THREE.Mesh(
+  new THREE.TorusGeometry(.34,.095,14,48),
+  white
+ );
+ bowLeft.scale.set(.85,1.15,.55);
+ bowLeft.position.set(-.23,1.22,0);
+ bowLeft.rotation.z=-.35;
+ gift.add(bowLeft);
+
+ const bowRight=bowLeft.clone();
+ bowRight.position.x=.23;
+ bowRight.rotation.z=.35;
+ gift.add(bowRight);
+
+ const knot=new THREE.Mesh(
+  new THREE.SphereGeometry(.16,24,18),
+  lightBlue
+ );
+ knot.position.set(0,1.2,.04);
+ knot.scale.set(1,.8,.8);
+ gift.add(knot);
+
+ const floor=new THREE.Mesh(
+  new THREE.CircleGeometry(1.65,64),
+  new THREE.MeshBasicMaterial({color:0x3390ec,transparent:true,opacity:.09})
+ );
+ floor.rotation.x=-Math.PI/2;
+ floor.position.y=-1.15;
+ floor.scale.set(1.1,.65,1);
+ scene.add(floor);
+
+  // سایه ثابت روی زمین، با اندازه و تیرگی متغیر
+  const shadowMaterial = new THREE.MeshBasicMaterial({
+   color:0x07111b, transparent:true, opacity:.34, depthWrite:false
+  });
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1,64),shadowMaterial);
+  shadow.rotation.x=-Math.PI/2;
+  shadow.position.y=-1.135;
+  shadow.scale.set(1.05,.48,1);
+  scene.add(shadow);
+
+
+
+ // جشن تولد با لمس گیفت
+ const celebrationStyle=document.createElement('style');
+ celebrationStyle.textContent=`
+  #birthday-message{
+   position:absolute;z-index:5;left:0;right:0;top:15%;
+   text-align:center;pointer-events:none;
+   font:bold  clamp(25px,7vw,42px) Arial,sans-serif;
+   letter-spacing:2px;color:#fff4ad;
+   text-shadow:0 0 8px #ffcf55,0 0 22px #ff8c00,0 3px 5px #000;
+   opacity:0;transform:translateY(65px) scale(.65);
+  }
+  @keyframes birthday-rise{
+   0%{opacity:0;transform:translateY(65px) scale(.65)}
+   18%{opacity:1;transform:translateY(0) scale(1.12)}
+   35%{transform:translateY(-5px) scale(1)}
+   78%{opacity:1;transform:translateY(-12px) scale(1)}
+   100%{opacity:0;transform:translateY(-65px) scale(.9)}
+  }
+ `;
+ document.head.appendChild(celebrationStyle);
+
+ const birthdayMessage=document.createElement('div');
+ birthdayMessage.id='birthday-message';
+ birthdayMessage.textContent='HAPPY BIRTHDAY!';
+ stage.appendChild(birthdayMessage);
+
+ const raycaster=new THREE.Raycaster();
+ const pointer=new THREE.Vector2();
+ const confettiColors=[0xffd34e,0xff6688,0x45d6ff,0xffffff,
+                       0x9b7bff,0x63e6a5,0xff9b42];
+
+
+ let birthdayBusy=false;
+
+ function launchBirthdayCelebration(){
+  if(birthdayBusy)return;
+  birthdayBusy=true;
+
+  // باز شدن در جعبه
+  const openStart=performance.now();
+
+  function openLid(now){
+   const k=Math.min(1,(now-openStart)/650);
+   const e=1-Math.pow(1-k,3);
+
+   lid.rotation.x=-.95*e;
+   lid.position.y=.86+.25*e;
+   topRibbon.position.y=1+.25*e;
+   topRibbon.rotation.x=-.95*e;
+   bowLeft.position.y=1.22+.48*e;
+   bowRight.position.y=1.22+.48*e;
+   knot.position.y=1.2+.48*e;
+
+   if(k<1)requestAnimationFrame(openLid);
+  }
+  requestAnimationFrame(openLid);
+
+  // ذرات رنگی و درخشان
+  const pieces=[];
+  const geometries=[
+   new THREE.SphereGeometry(.075,10,8),
+   new THREE.BoxGeometry(.12,.12,.055),
+   new THREE.TetrahedronGeometry(.095)
+  ];
+
+  gift.updateMatrixWorld(true);
+  const origin=new THREE.Vector3(0,1.05,.15);
+  gift.localToWorld(origin);
+
+  for(let i=0;i<180;i++){
+   const color=confettiColors[i%confettiColors.length];
+   const material=new THREE.MeshStandardMaterial({
+    color,
+    metalness:.35,
+    roughness:.3,
+    emissive:color,
+    emissiveIntensity:.18,
+    transparent:true,
+    depthWrite:false
+   });
+
+   const mesh=new THREE.Mesh(
+    geometries[Math.floor(Math.random()*geometries.length)],
+    material
+   );
+
+   mesh.position.copy(origin);
+   mesh.position.x+=(Math.random()-.5)*.8;
+   mesh.position.z+=(Math.random()-.5)*.65;
+   scene.add(mesh);
+
+   pieces.push({
+    mesh,
+    velocity:new THREE.Vector3(
+     (Math.random()-.5)*5,
+     2+Math.random()*5,
+     (Math.random()-.5)*4
+    ),
+    spin:new THREE.Vector3(
+     Math.random()*8,
+     Math.random()*8,
+     Math.random()*8
+    ),
+    age:0,
+    life:3.2+Math.random()*.8
+   });
+  }
+
+  let previous=performance.now();
+  const birthdayStart=performance.now()+1200;
+  let birthdayShown=false;
+
+  function animateConfetti(now){
+   if(!birthdayShown && now>=birthdayStart){
+    birthdayShown=true;
+    birthdayMessage.style.animation='none';
+    void birthdayMessage.offsetWidth;
+    birthdayMessage.style.animation='birthday-rise 3.1s ease-out forwards';
+   }
+
+   const dt=Math.min((now-previous)/1000,.035);
+   previous=now;
+   let alive=false;
+
+   for(const part of pieces){
+    if(part.age>=part.life)continue;
+    alive=true;
+    part.age+=dt;
+    part.velocity.y-=5.5*dt;
+    part.mesh.position.addScaledVector(part.velocity,dt);
+    part.mesh.rotation.x+=part.spin.x*dt;
+    part.mesh.rotation.y+=part.spin.y*dt;
+    part.mesh.rotation.z+=part.spin.z*dt;
+    part.mesh.material.opacity=Math.max(0,1-part.age/part.life);
+   }
+
+   if(alive){
+    requestAnimationFrame(animateConfetti);
+   }else{
+    for(const part of pieces){
+     scene.remove(part.mesh);
+     part.mesh.material.dispose();
+    }
+    geometries.forEach(g=>g.dispose());
+
+    // پس از پایان بارش، پاکسازی ذرات انجام می‌شود.
+    // پیام از قبل هم‌زمان با بارش نمایش داده شده است.
+
+    // پس از پایان پیام، در آرام بسته می‌شود
+    setTimeout(()=>{
+     const closeStart=performance.now();
+
+     function closeLid(now){
+      const k=Math.min(1,(now-closeStart)/650);
+      const e=1-Math.pow(1-k,3);
+      const openAmount=1-e;
+
+      lid.rotation.x=-.95*openAmount;
+      lid.position.y=.86+.25*openAmount;
+      topRibbon.position.y=1+.25*openAmount;
+      topRibbon.rotation.x=-.95*openAmount;
+      bowLeft.position.y=1.22+.48*openAmount;
+      bowRight.position.y=1.22+.48*openAmount;
+      knot.position.y=1.2+.48*openAmount;
+
+      if(k<1){
+       requestAnimationFrame(closeLid);
+      }else{
+       // بازگرداندن کامل مدل به حالت اولیه
+       lid.rotation.x=0;
+       lid.position.y=.86;
+       topRibbon.position.y=1;
+       topRibbon.rotation.x=0;
+       bowLeft.position.y=1.22;
+       bowRight.position.y=1.22;
+       knot.position.y=1.2;
+       birthdayBusy=false;
+      }
+     }
+
+     requestAnimationFrame(closeLid);
+    },Math.max(0,birthdayStart+3100-performance.now()));
+   }
+  }
+
+  requestAnimationFrame(animateConfetti);
+ }
+
+ renderer.domElement.style.touchAction
+='manipulation';
+ renderer.domElement.addEventListener('pointerdown',(event)=>{
+  const rect=renderer.domElement.getBoundingClientRect();
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  if(raycaster.intersectObject(gift,true).length){
+   launchBirthdayCelebration();
+  }
+ });
+
+ const clock=new THREE.Clock();
+ function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+
+  // واضح و پیوسته: حرکت عمودی بدون چرخش
+  gift.position.y=Math.sin(t*2.0)*.42;
+
+    const height=(Math.sin(t*2.0)+1)/2;
+    shadow.scale.set(1.05-height*.42,.48-height*.20,1);
+    shadowMaterial.opacity=.34-height*.22;
+
+
+  renderer.render(scene,camera);
+ }
+ animate();
+
+ if(tg){
+  try{tg.ready();tg.expand()}catch(e){}
+ }
+}catch(error){
+ status.textContent='3D PREVIEW ERROR · '+error.message;
+ console.error(error);
+}
+</script>
+</body>
+</html>

@@ -235,6 +235,109 @@ button,a{-webkit-tap-highlight-color:transparent}
  #ar-splash{transition:none}
 }
 
+
+/* TELEGERAM GIFT MARKET */
+.market-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin:12px 0 15px;
+}
+.market-count{
+ color:var(--tg-hint);font-size:12px;
+ background:var(--tg-panel);padding:7px 11px;border-radius:20px;
+}
+.gift-search{
+ display:flex;align-items:center;gap:10px;
+ min-height:46px;padding:0 14px;border-radius:12px;
+ background:var(--tg-panel);border:1px solid var(--tg-separator);
+ color:var(--tg-hint);margin:14px 0;
+}
+.gift-search input{
+ width:100%;border:0;outline:0;background:transparent;
+ color:var(--tg-text);font-size:14px;
+}
+.gift-search input::placeholder{color:var(--tg-hint)}
+.gift-tabs{
+ display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;
+ scrollbar-width:none;
+}
+.gift-tab{
+ flex:0 0 auto;padding:9px 15px;border-radius:20px;
+ background:var(--tg-panel);color:var(--tg-hint);
+ font-size:12px;font-weight:600;
+}
+.gift-tab.active{
+ background:var(--tg-button);color:var(--tg-button-text);
+}
+.gift-filters{
+ display:flex;gap:8px;overflow-x:auto;padding:3px 0 15px;
+ scrollbar-width:none;
+}
+.gift-filter{
+ flex:0 0 auto;padding:8px 12px;border-radius:9px;
+ border:1px solid var(--tg-separator);
+ color:var(--tg-text);font-size:11px;
+}
+.gift-empty{
+ margin-top:8px;padding:34px 18px 30px;
+ border-radius:16px;background:var(--tg-panel);
+ text-align:center;
+}
+.gift-empty-art{
+ width:82px;height:82px;margin:0 auto 18px;
+ border-radius:24px;display:grid;place-items:center;
+ background:var(--tg-bg);font-size:43px;
+}
+.gift-empty h2{font-size:17px;margin:0 0 9px}
+.gift-empty p{
+ color:var(--tg-hint);font-size:13px;line-height:1.6;
+ margin:0 auto 16px;max-width:280px;
+}
+.gift-empty-tag{
+ display:inline-block;padding:7px 11px;border-radius:20px;
+ color:var(--tg-link);background:rgba(51,144,236,.12);
+ font-size:10px;font-weight:700;letter-spacing:.5px;
+}
+.gift-info{
+ margin-top:14px;padding:15px;border-radius:14px;
+ background:var(--tg-panel);
+}
+.gift-info-title{font-size:13px;font-weight:700;margin-bottom:7px}
+.gift-info-copy{
+ font-size:12px;color:var(--tg-hint);line-height:1.7;
+}
+
+
+/* TWO CONNECTED MARKET PREVIEWS */
+.market-preview-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:11px;
+ margin-top:14px;
+}
+.market-item{
+ display:block;min-width:0;overflow:hidden;
+ text-decoration:none;color:var(--tg-text);
+ border:1px solid var(--tg-separator);
+ border-radius:15px;background:var(--tg-panel);
+}
+.market-item-art{
+ height:135px;display:grid;place-items:center;
+ background:radial-gradient(ellipse at center,rgba(51,144,236,.23),transparent 70%),var(--tg-bg);
+}
+.market-item-art span{
+ font-size:55px;
+ filter:drop-shadow(0 8px 12px rgba(0,0,0,.25));
+}
+.market-item-info{padding:12px}
+.market-item-name{font-size:14px;font-weight:700}
+.market-item-sub{font-size:10px;color:var(--tg-hint);margin-top:6px}
+.market-item-tag{
+ display:inline-block;margin-top:10px;padding:5px 8px;
+ border-radius:20px;background:rgba(51,144,236,.12);
+ color:var(--tg-link);font-size:9px;font-weight:700;
+}
+.market-item:active{transform:scale(.98)}
+
 </style>
 </head>
 <body>
@@ -260,113 +363,74 @@ button,a{-webkit-tap-highlight-color:transparent}
    </div>
    <div>
     <div class="brand-name">TELEGERAM</div>
-    <div class="brand-caption">Digital collectibles</div>
+    <div class="brand-caption">Gift collectibles</div>
    </div>
   </div>
-  <div class="store-label">MARKETPLACE</div>
+  <div class="store-label">GIFTS</div>
  </header>
 
- <main>
-  <div class="section-title">Featured collectible</div>
-  <div class="section-subtitle">Explore the first TELEGERAM creation.</div>
+ <main class="gift-market">
+ <div class="market-head">
+  <div>
+   <div class="section-title">Gifts</div>
+   <div class="section-subtitle">Discover collectible gifts from TELEGERAM.</div>
+  </div>
+  <div class="market-count">2 Previews</div>
+ </div>
 
-  <article class="product">
-   <div class="product-art">
-    <iframe
-      class="watch-frame"
-      src="./watch-preview.html?embed=1"
-      title="Interactive 3D preview of TELEGERAM WATCH 001"
-      loading="eager"
-      scrolling="no">
-    </iframe>
-   </div>
-   <div class="product-info">
-    <div class="product-top">
-     <div class="product-name">TELEGERAM WATCH 001</div>
-     <div class="preview-tag">PREVIEW</div>
-    </div>
-    <p class="description">
-     Discover the first TELEGERAM watch. Explore its 3D model,
-     rotate it through 360 degrees and see the live clock and date.
-    </p>
-    <div class="features">
-     <span class="feature">360° rotation</span>
-     <span class="feature">Live clock</span>
-     <span class="feature">Live date</span>
-    </div>
+ <label class="gift-search">
+  <span aria-hidden="true">⌕</span>
+  <input type="search" placeholder="Search gifts" disabled>
+ </label>
 
-    <div class="original-tag">✦ TELEGERAM ORIGINAL</div>
-    <div class="product-meta">
-     <span>COLLECTIBLE ID</span>
-     <strong>AR-WATCH-001</strong>
-    </div>
-    <div class="spec-grid">
-     <div class="spec">
-      <span class="spec-label">CATEGORY</span>
-      <div class="spec-value">Digital timepiece</div>
-     </div>
-     <div class="spec">
-      <span class="spec-label">3D EXPERIENCE</span>
-      <div class="spec-value">Interactive 360°</div>
-     </div>
-     <div class="spec">
-      <span class="spec-label">CONTROLS</span>
-      <div class="spec-value">Touch + auto-rotation</div>
-     </div>
-     <div class="spec">
-      <span class="spec-label">DISPLAY</span>
-      <div class="spec-value">Live time &amp; date</div>
-     </div>
-    </div>
+ <div class="gift-tabs" aria-label="Gift categories">
+  <div class="gift-tab active">All Gifts</div>
+  <div class="gift-tab">Collectible</div>
+  <div class="gift-tab">Limited</div>
+ </div>
 
-    <a class="primary" href="./product.html">View product details</a>
-    <div class="purchase-state">Purchases are not available yet</div>
-   </div>
-  </article>
+ <div class="gift-filters" aria-label="Gift filters">
+  <div class="gift-filter">Model⌄</div>
+  <div class="gift-filter">Backdrop⌄</div>
+  <div class="gift-filter">Symbol⌄</div>
+ </div>
 
 
-  <section class="section collection-section">
-   <div class="section-heading">THE COLLECTION</div>
-   <div class="section-copy">
-    Discover the world of TELEGERAM. New digital creations are in development.
-   </div>
-   <div class="collection-grid">
-    <div class="collection-item">
-     <div class="collection-icon">⌚</div>
-     <div class="collection-name">TIMEPIECES</div>
-     <span class="collection-status">FIRST PREVIEW</span>
-    </div>
-    <div class="collection-item">
-     <div class="collection-icon">✧</div>
-     <div class="collection-name">3D COLLECTIBLES</div>
-     <span class="collection-status">IN DEVELOPMENT</span>
-    </div>
-    <div class="collection-item">
-     <div class="collection-icon">◇</div>
-     <div class="collection-name">SPECIAL SERIES</div>
-     <span class="collection-status">COMING SOON</span>
-    </div>
-    <div class="collection-item">
-     <div class="collection-icon">✦</div>
-     <div class="collection-name">NEW CREATIONS</div>
-     <span class="collection-status">IN DEVELOPMENT</span>
-    </div>
-   </div>
-  </section>
+<section class="market-preview-grid" aria-label="Available previews">
+ <a class="market-item" href="gift-preview.html">
+  <div class="market-item-art"><span>🎁</span></div>
+  <div class="market-item-info">
+   <div class="market-item-name">Gift</div>
+   <div class="market-item-sub">Interactive 3D gift preview</div>
+   <span class="market-item-tag">OPEN PREVIEW</span>
+  </div>
+ </a>
+ <a class="market-item" href="watch-preview.html">
+  <div class="market-item-art"><span>⌚</span></div>
+  <div class="market-item-info">
+   <div class="market-item-name">Watch</div>
+   <div class="market-item-sub">Interactive 3D watch preview</div>
+   <span class="market-item-tag">OPEN PREVIEW</span>
+  </div>
+ </a>
+</section>
 
-  <section class="section">
-   <div class="section-heading">Marketplace updates</div>
-   <div class="section-copy">
-    New digital creations are being prepared.
-    Product availability and official purchase options will be announced here.
-   </div>
-   <div class="divider"></div>
-   <div class="section-heading">Payment status</div>
-   <div class="section-copy">
-    Preview mode · Payments disabled · No purchase or delivery is currently available.
-   </div>
-  </section>
- </main>
+
+ <section class="gift-info">
+  <div class="gift-info-title">Collectible attributes</div>
+  <div class="gift-info-copy">
+   Model · Backdrop · Symbol · Unique number
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-heading">Marketplace status</div>
+  <div class="section-copy">
+   Gift marketplace preview · Payments disabled ·
+   No purchase or delivery is currently available.
+  </div>
+ </section>
+</main>
 
  <footer class="footer">
   TELEGERAM<br>
