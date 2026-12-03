@@ -338,6 +338,181 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .market-item:active{transform:scale(.98)}
 
+
+.my-collection{
+ margin:18px 0;
+ padding:16px;
+ border-radius:16px;
+ background:var(--tg-panel);
+ border:1px solid var(--tg-separator);
+}
+.my-collection-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:12px;
+}
+.my-collection-title{font-size:16px;font-weight:700}
+.my-collection-count{
+ color:var(--tg-link);
+ background:rgba(51,144,236,.13);
+ padding:6px 9px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:700;
+ white-space:nowrap;
+}
+.ownership-status{
+ padding:13px;
+ border-radius:11px;
+ background:var(--tg-bg);
+ color:var(--tg-hint);
+ font-size:12px;
+ line-height:1.6;
+}
+.owned-assets{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.owned-asset{
+ min-width:0;
+ padding:13px;
+ border-radius:12px;
+ background:var(--tg-bg);
+ border:1px solid var(--tg-separator);
+}
+.owned-asset-icon{
+ font-size:25px;
+ margin-bottom:10px;
+}
+.owned-asset-name{font-size:13px;font-weight:700}
+.owned-asset-edition{
+ margin-top:6px;
+ color:var(--tg-hint);
+ font-size:11px;
+}
+.owned-asset-status{
+ display:inline-block;
+ margin-top:10px;
+ color:var(--tg-link);
+ font-size:9px;
+ font-weight:700;
+ letter-spacing:.5px;
+}
+
+
+/* FUNCTIONAL MARKET CONTROLS */
+.gift-tab{
+ border:0;
+ font:inherit;
+ cursor:pointer;
+}
+.gift-tab:focus-visible,
+.gift-search input:focus-visible{
+ outline:2px solid var(--tg-link);
+ outline-offset:3px;
+}
+.market-no-results{
+ margin-top:12px;
+ padding:25px 16px;
+ text-align:center;
+ border-radius:14px;
+ background:var(--tg-panel);
+ color:var(--tg-hint);
+ font-size:13px;
+}
+.market-item[hidden]{display:none!important}
+
+
+/* TELEGERAM MARKET CARD DESIGN V2 */
+.market-preview-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.market-item{
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  color:var(--tg-text);
+  text-decoration:none;
+  background:var(--tg-panel);
+  border:1px solid var(--tg-separator);
+  border-radius:16px;
+  transition:transform .18s ease;
+}
+.market-item:active{transform:scale(.975)}
+.market-item:focus-visible{
+  outline:2px solid var(--tg-link);
+  outline-offset:3px;
+}
+.market-item[hidden]{display:none!important}
+.market-item-art{
+  position:relative;
+  isolation:isolate;
+  height:158px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at center,rgba(51,144,236,.30),transparent 68%),
+    linear-gradient(145deg,#263d55,#17212b);
+}
+.market-item[data-market-card="watch"] .market-item-art{
+  background:
+    radial-gradient(ellipse at center,rgba(99,164,220,.32),transparent 68%),
+    linear-gradient(145deg,#344354,#17212b);
+}
+.market-item-art:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:118px;
+  height:118px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 35px rgba(51,144,236,.14),
+             inset 0 0 25px rgba(255,255,255,.04);
+}
+.market-item-art span{
+  font-size:66px;
+  filter:drop-shadow(0 12px 15px rgba(0,0,0,.35));
+  transition:transform .25s ease;
+}
+.market-item:active .market-item-art span{transform:scale(1.08)}
+.market-item-info{padding:13px 12px 14px}
+.market-item-name{font-size:15px;font-weight:700}
+.market-item-sub{
+  min-height:28px;
+  margin-top:6px;
+  color:var(--tg-hint);
+  font-size:11px;
+  line-height:1.45;
+}
+.market-item-tag{
+  display:inline-block;
+  margin-top:11px;
+  padding:6px 9px;
+  border-radius:8px;
+  background:rgba(51,144,236,.14);
+  color:var(--tg-link);
+  font-size:9px;
+  letter-spacing:.45px;
+}
+@media(min-width:480px){
+  .market-preview-grid{gap:15px}
+  .market-item-art{height:185px}
+}
+@media(prefers-reduced-motion:reduce){
+  .market-item,.market-item-art span{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -375,46 +550,64 @@ button,a{-webkit-tap-highlight-color:transparent}
    <div class="section-title">Gifts</div>
    <div class="section-subtitle">Discover collectible gifts from TELEGERAM.</div>
   </div>
-  <div class="market-count">2 Previews</div>
+  <div class="market-count" id="marketCount">3 Previews</div>
  </div>
 
  <label class="gift-search">
   <span aria-hidden="true">⌕</span>
-  <input type="search" placeholder="Search gifts" disabled>
+  <input id="marketSearch" type="search" placeholder="Search gifts, watches and candle boxes" autocomplete="off">
  </label>
 
- <div class="gift-tabs" aria-label="Gift categories">
-  <div class="gift-tab active">All Gifts</div>
-  <div class="gift-tab">Collectible</div>
-  <div class="gift-tab">Limited</div>
+ <div class="gift-tabs" aria-label="Product categories">
+  <button class="gift-tab active" type="button" data-market-filter="all" aria-pressed="true">All</button>
+  <button class="gift-tab" type="button" data-market-filter="gift" aria-pressed="false">Gifts</button>
+  <button class="gift-tab" type="button" data-market-filter="watch" aria-pressed="false">Watches</button>
+  <button class="gift-tab" type="button" data-market-filter="candle" aria-pressed="false">Candle Boxes</button>
  </div>
-
- <div class="gift-filters" aria-label="Gift filters">
-  <div class="gift-filter">Model⌄</div>
-  <div class="gift-filter">Backdrop⌄</div>
-  <div class="gift-filter">Symbol⌄</div>
- </div>
-
 
 <section class="market-preview-grid" aria-label="Available previews">
- <a class="market-item" href="gift-preview.html">
+ <a class="market-item" data-market-card="gift" href="gift-preview.html">
   <div class="market-item-art"><span>🎁</span></div>
   <div class="market-item-info">
    <div class="market-item-name">Gift</div>
-   <div class="market-item-sub">Interactive 3D gift preview</div>
-   <span class="market-item-tag">OPEN PREVIEW</span>
+   <div class="market-item-sub">Edition 001 · 3D Gift Preview</div>
+   <span class="market-item-tag">VIEW PRODUCT</span>
   </div>
  </a>
- <a class="market-item" href="watch-preview.html">
+ <a class="market-item" data-market-card="watch" href="watch-preview.html">
   <div class="market-item-art"><span>⌚</span></div>
   <div class="market-item-info">
    <div class="market-item-name">Watch</div>
-   <div class="market-item-sub">Interactive 3D watch preview</div>
-   <span class="market-item-tag">OPEN PREVIEW</span>
+   <div class="market-item-sub">Edition 001 · 360° Watch Preview</div>
+   <span class="market-item-tag">VIEW PRODUCT</span>
+  </div>
+ </a>
+ <a class="market-item" data-market-card="candle" href="candle-box-preview.html">
+  <div class="market-item-art"><span>🕯️</span></div>
+  <div class="market-item-info">
+   <div class="market-item-name">Candle Box</div>
+   <div class="market-item-sub">Edition 001 · 3D Birthday Candle</div>
+   <span class="market-item-tag">VIEW PRODUCT</span>
   </div>
  </a>
 </section>
 
+
+
+ <div id="marketNoResults" class="market-no-results" hidden>
+ No matching previews found.
+</div>
+
+ <section class="my-collection" id="myCollection" aria-live="polite">
+  <div class="my-collection-head">
+   <div class="my-collection-title">My Collection</div>
+   <div class="my-collection-count" id="ownedCount">0 ASSETS</div>
+  </div>
+  <div class="ownership-status" id="ownershipStatus">
+   Checking Telegram account…
+  </div>
+  <div class="owned-assets" id="ownedAssets" hidden></div>
+ </section>
 
  <section class="gift-info">
   <div class="gift-info-title">Collectible attributes</div>
@@ -496,6 +689,140 @@ button,a{-webkit-tap-highlight-color:transparent}
  if(document.readyState==='complete') onLoad();
  else window.addEventListener('load',onLoad,{once:true});
  setTimeout(dismiss,4500);
+})();
+</script>
+
+
+<script>
+(function(){
+ const status = document.getElementById('ownershipStatus');
+ const count = document.getElementById('ownedCount');
+ const list = document.getElementById('ownedAssets');
+ if(!status || !count || !list) return;
+
+ const tg = window.Telegram && window.Telegram.WebApp;
+
+ function showMessage(message){
+  status.textContent = message;
+  status.hidden = false;
+  list.hidden = true;
+ }
+
+ function renderAssets(assets){
+  status.hidden = assets.length > 0;
+  list.hidden = assets.length === 0;
+  count.textContent = assets.length + (assets.length === 1 ? ' ASSET' : ' ASSETS');
+
+  if(!assets.length){
+   showMessage('No digital assets are registered to this Telegram account yet.');
+   return;
+  }
+
+  list.replaceChildren();
+
+  assets.forEach(function(asset){
+   const type = String(asset.product_type || '').toLowerCase();
+   const isGift = type === 'gift';
+   const article = document.createElement('article');
+   article.className = 'owned-asset';
+
+   const icon = document.createElement('div');
+   icon.className = 'owned-asset-icon';
+   icon.textContent = isGift ? '🎁' : (type === 'watch' ? '⌚' : '◇');
+
+   const name = document.createElement('div');
+   name.className = 'owned-asset-name';
+   name.textContent = isGift ? 'TELEGERAM Gift' :
+     (type === 'watch' ? 'TELEGERAM Watch' : 'Digital Asset');
+
+   const edition = document.createElement('div');
+   edition.className = 'owned-asset-edition';
+   edition.textContent = 'Edition #' + String(asset.edition);
+
+   const state = document.createElement('div');
+   state.className = 'owned-asset-status';
+   state.textContent = 'OWNED';
+
+   article.append(icon, name, edition, state);
+   list.appendChild(article);
+  });
+ }
+
+ if(!tg || !tg.initData){
+  showMessage('Open this Mini App inside Telegram to check your collection.');
+  return;
+ }
+
+ fetch('/api/ownership/me', {
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({initData:tg.initData})
+ })
+ .then(function(response){
+  if(!response.ok) throw new Error('Ownership service unavailable');
+  return response.json();
+ })
+ .then(function(data){
+  if(data.authenticated !== true || !Array.isArray(data.assets)){
+   throw new Error('Invalid ownership response');
+  }
+  renderAssets(data.assets);
+ })
+ .catch(function(){
+  showMessage('Your collection service is not connected yet. No asset data is being displayed.');
+ });
+})();
+</script>
+
+
+<script>
+(function(){
+ const search = document.getElementById('marketSearch');
+ const tabs = Array.from(document.querySelectorAll('[data-market-filter]'));
+ const cards = Array.from(document.querySelectorAll('[data-market-card]'));
+ const count = document.getElementById('marketCount');
+ const empty = document.getElementById('marketNoResults');
+
+ if(!search || !tabs.length || !cards.length || !count || !empty) return;
+
+ let activeFilter = 'all';
+
+ function updateMarket(){
+  const query = search.value.trim().toLocaleLowerCase();
+  let visible = 0;
+
+  cards.forEach(function(card){
+   const type = card.dataset.marketCard;
+   const name = card.querySelector('.market-item-name')?.textContent || '';
+   const description = card.querySelector('.market-item-sub')?.textContent || '';
+   const matchesType = activeFilter === 'all' || type === activeFilter;
+   const matchesText = (name + ' ' + description).toLocaleLowerCase().includes(query);
+   const show = matchesType && matchesText;
+
+   card.hidden = !show;
+   if(show) visible++;
+  });
+
+  count.textContent = visible + (visible === 1 ? ' Preview' : ' Previews');
+  empty.hidden = visible !== 0;
+ }
+
+ tabs.forEach(function(tab){
+  tab.addEventListener('click', function(){
+   activeFilter = tab.dataset.marketFilter;
+
+   tabs.forEach(function(item){
+    const selected = item === tab;
+    item.classList.toggle('active', selected);
+    item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+   });
+
+   updateMarket();
+  });
+ });
+
+ search.addEventListener('input', updateMarket);
+ updateMarket();
 })();
 </script>
 
