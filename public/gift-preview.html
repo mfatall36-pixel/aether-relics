@@ -22,7 +22,7 @@ header{padding:20px 4px 14px}
 h1{font-size:22px;margin:12px 0 6px}
 .subtitle{font-size:13px;color:var(--hint)}
 #stage{
- position:relative;flex:1;min-height:380px;
+ position:relative;flex:none;height:clamp(320px,48vh,440px);min-height:320px;
  margin:12px 0;border-radius:20px;overflow:hidden;
  background:radial-gradient(ellipse at 50% 42%,#263e53 0%,#1b2b3a 48%,#17212b 100%);
 }
@@ -38,6 +38,56 @@ canvas{display:block;width:100%;height:100%}
 .info strong{font-size:13px}
 .info p{font-size:12px;line-height:1.6;color:var(--hint);margin:8px 0 0}
 footer{text-align:center;color:var(--hint);font-size:10px;padding:10px}
+
+/* TELEGERAM PRODUCT DETAILS V1 */
+.product-details{
+ margin:14px 0 18px;padding:17px;border-radius:17px;
+ background:var(--panel,#212d3b);
+ border:1px solid rgba(142,166,190,.13);
+}
+.product-kicker{
+ color:#3390ec;font-size:10px;font-weight:800;
+ letter-spacing:1.8px;margin-bottom:8px;
+}
+.product-title{
+ font-size:19px;font-weight:800;margin:0 0 7px;
+}
+.product-description{
+ color:var(--hint,#9eabb8);font-size:12px;
+ line-height:1.65;margin:0 0 15px;
+}
+.product-specs{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;
+}
+.product-spec{
+ padding:11px;border-radius:11px;background:rgba(128,160,190,.08);
+ min-width:0;
+}
+.product-spec-label{
+ color:var(--hint,#9eabb8);font-size:10px;margin-bottom:5px;
+}
+.product-spec-value{font-size:12px;font-weight:700}
+.product-status{
+ margin-top:13px;padding:11px;border-radius:10px;
+ background:rgba(51,144,236,.10);color:#70b7ff;
+ font-size:11px;font-weight:700;text-align:center;
+}
+.product-footnote{
+ margin-top:10px;color:var(--hint,#9eabb8);
+ font-size:10px;line-height:1.6;text-align:center;
+}
+
+
+/* TELEGERAM NUMERIC CANDLE SETTINGS */
+#gift-settings{background:var(--panel);border:1px solid rgba(142,166,190,.16);border-radius:15px;padding:16px;margin:12px 0 16px}
+#gift-settings h2{font-size:15px;margin:0 0 7px}
+#gift-settings p{font-size:11px;color:var(--hint);line-height:1.6;margin:0 0 13px}
+.gift-field{display:block;font-size:11px;color:var(--hint);margin:10px 0 6px}
+#gift-settings input{width:100%;height:44px;border-radius:10px;padding:0 12px;border:1px solid rgba(150,180,210,.2);background:#17212b;color:white;font-size:16px;outline:none}
+#gift-confirm{width:100%;height:44px;margin-top:13px;border:0;border-radius:10px;background:#3390ec;color:white;font-size:13px;font-weight:800}
+#gift-settings-status{font-size:11px;color:#75c6ff;margin-top:9px;min-height:15px}
+#birthday-message{white-space:pre-line}
+
 </style>
 <script type="importmap">
 {
@@ -58,9 +108,52 @@ footer{text-align:center;color:var(--hint);font-size:10px;padding:10px}
  <div id="status">VERTICAL FLOAT · NO ROTATION</div>
 </div>
 
+
+<section id="gift-settings">
+ <h2>تنظیم هدیه تولد</h2>
+ <p>نام گیرنده و عدد شمع را وارد کن. این پیش‌نمایش تنظیمات را روی همین دستگاه ذخیره می‌کند.</p>
+ <label class="gift-field" for="gift-recipient">نام گیرنده</label>
+ <input id="gift-recipient" type="text" maxlength="32" placeholder="نام شخص">
+ <label class="gift-field" for="gift-candle-number">عدد شمع</label>
+ <input id="gift-candle-number" type="number" inputmode="numeric" min="0" max="99999999" step="1" placeholder="مثلاً 18">
+ <button id="gift-confirm" type="button">تأیید تنظیمات</button>
+ <div id="gift-settings-status">نام و عدد شمع را وارد کن.</div>
+</section>
 <section class="info">
  <strong>Motion profile · Vertical</strong>
  <p>This prototype moves gently up and down. It does not rotate and does not require touch controls.</p>
+</section>
+
+
+<section class="product-details" aria-label="Gift product details">
+ <div class="product-kicker">TELEGERAM · GIFT COLLECTION</div>
+ <h2 class="product-title">Gift · Edition 001</h2>
+ <p class="product-description">
+  An interactive digital gift prototype with a gentle vertical motion.
+  This is an independent TELEGERAM collectible concept.
+ </p>
+ <div class="product-specs">
+  <div class="product-spec">
+   <div class="product-spec-label">PRODUCT</div>
+   <div class="product-spec-value">Digital Gift</div>
+  </div>
+  <div class="product-spec">
+   <div class="product-spec-label">MOTION</div>
+   <div class="product-spec-value">Vertical Float</div>
+  </div>
+  <div class="product-spec">
+   <div class="product-spec-label">EDITION</div>
+   <div class="product-spec-value">001 · Preview</div>
+  </div>
+  <div class="product-spec">
+   <div class="product-spec-label">OWNERSHIP</div>
+   <div class="product-spec-value">Not yet available</div>
+  </div>
+ </div>
+ <div class="product-status">PREVIEW ONLY · PURCHASE DISABLED</div>
+ <div class="product-footnote">
+  No payment, delivery or ownership transfer is currently active.
+ </div>
 </section>
 
 <footer>Independent project · Not affiliated with or endorsed by Telegram</footer>
@@ -74,8 +167,9 @@ const status=document.getElementById('status');
 
 try{
  const scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x1b2b3a);
  const camera=new THREE.PerspectiveCamera(35,1,.1,100);
- camera.position.set(4,3.1,5.8);
+ camera.position.set(3.4,2.7,7.5);
  camera.lookAt(0,0,0);
 
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
@@ -93,8 +187,10 @@ try{
   camera.aspect=w/h;
   camera.updateProjectionMatrix();
  }
- new ResizeObserver(resize).observe(stage);
+ if('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
+ window.addEventListener('resize',resize,{passive:true});
  resize();
+ requestAnimationFrame(()=>{resize();requestAnimationFrame(resize)});
 
  const hemi=new THREE.HemisphereLight(0xe8f5ff,0x243344,2.1);
  scene.add(hemi);
@@ -228,193 +324,255 @@ try{
  const birthdayMessage=document.createElement('div');
  birthdayMessage.id='birthday-message';
  birthdayMessage.textContent='HAPPY BIRTHDAY!';
+ birthdayMessage.style.display='none';
  stage.appendChild(birthdayMessage);
+
+
 
  const raycaster=new THREE.Raycaster();
  const pointer=new THREE.Vector2();
- const confettiColors=[0xffd34e,0xff6688,0x45d6ff,0xffffff,
-                       0x9b7bff,0x63e6a5,0xff9b42];
 
+ let lidProgress=0;
+ let lidTarget=0;
+ let surpriseRunning=false;
+ let surpriseDone=false;
+ let surpriseStart=0;
 
- let birthdayBusy=false;
-
- function launchBirthdayCelebration(){
-  if(birthdayBusy)return;
-  birthdayBusy=true;
-
-  // باز شدن در جعبه
-  const openStart=performance.now();
-
-  function openLid(now){
-   const k=Math.min(1,(now-openStart)/650);
-   const e=1-Math.pow(1-k,3);
-
-   lid.rotation.x=-.95*e;
-   lid.position.y=.86+.25*e;
-   topRibbon.position.y=1+.25*e;
-   topRibbon.rotation.x=-.95*e;
-   bowLeft.position.y=1.22+.48*e;
-   bowRight.position.y=1.22+.48*e;
-   knot.position.y=1.2+.48*e;
-
-   if(k<1)requestAnimationFrame(openLid);
-  }
-  requestAnimationFrame(openLid);
-
-  // ذرات رنگی و درخشان
-  const pieces=[];
-  const geometries=[
-   new THREE.SphereGeometry(.075,10,8),
-   new THREE.BoxGeometry(.12,.12,.055),
-   new THREE.TetrahedronGeometry(.095)
-  ];
-
-  gift.updateMatrixWorld(true);
-  const origin=new THREE.Vector3(0,1.05,.15);
-  gift.localToWorld(origin);
-
-  for(let i=0;i<180;i++){
-   const color=confettiColors[i%confettiColors.length];
-   const material=new THREE.MeshStandardMaterial({
-    color,
-    metalness:.35,
-    roughness:.3,
-    emissive:color,
-    emissiveIntensity:.18,
-    transparent:true,
-    depthWrite:false
-   });
-
-   const mesh=new THREE.Mesh(
-    geometries[Math.floor(Math.random()*geometries.length)],
-    material
-   );
-
-   mesh.position.copy(origin);
-   mesh.position.x+=(Math.random()-.5)*.8;
-   mesh.position.z+=(Math.random()-.5)*.65;
-   scene.add(mesh);
-
-   pieces.push({
-    mesh,
-    velocity:new THREE.Vector3(
-     (Math.random()-.5)*5,
-     2+Math.random()*5,
-     (Math.random()-.5)*4
-    ),
-    spin:new THREE.Vector3(
-     Math.random()*8,
-     Math.random()*8,
-     Math.random()*8
-    ),
-    age:0,
-    life:3.2+Math.random()*.8
-   });
-  }
-
-  let previous=performance.now();
-  const birthdayStart=performance.now()+1200;
-  let birthdayShown=false;
-
-  function animateConfetti(now){
-   if(!birthdayShown && now>=birthdayStart){
-    birthdayShown=true;
-    birthdayMessage.style.animation='none';
-    void birthdayMessage.offsetWidth;
-    birthdayMessage.style.animation='birthday-rise 3.1s ease-out forwards';
-   }
-
-   const dt=Math.min((now-previous)/1000,.035);
-   previous=now;
-   let alive=false;
-
-   for(const part of pieces){
-    if(part.age>=part.life)continue;
-    alive=true;
-    part.age+=dt;
-    part.velocity.y-=5.5*dt;
-    part.mesh.position.addScaledVector(part.velocity,dt);
-    part.mesh.rotation.x+=part.spin.x*dt;
-    part.mesh.rotation.y+=part.spin.y*dt;
-    part.mesh.rotation.z+=part.spin.z*dt;
-    part.mesh.material.opacity=Math.max(0,1-part.age/part.life);
-   }
-
-   if(alive){
-    requestAnimationFrame(animateConfetti);
-   }else{
-    for(const part of pieces){
-     scene.remove(part.mesh);
-     part.mesh.material.dispose();
-    }
-    geometries.forEach(g=>g.dispose());
-
-    // پس از پایان بارش، پاکسازی ذرات انجام می‌شود.
-    // پیام از قبل هم‌زمان با بارش نمایش داده شده است.
-
-    // پس از پایان پیام، در آرام بسته می‌شود
-    setTimeout(()=>{
-     const closeStart=performance.now();
-
-     function closeLid(now){
-      const k=Math.min(1,(now-closeStart)/650);
-      const e=1-Math.pow(1-k,3);
-      const openAmount=1-e;
-
-      lid.rotation.x=-.95*openAmount;
-      lid.position.y=.86+.25*openAmount;
-      topRibbon.position.y=1+.25*openAmount;
-      topRibbon.rotation.x=-.95*openAmount;
-      bowLeft.position.y=1.22+.48*openAmount;
-      bowRight.position.y=1.22+.48*openAmount;
-      knot.position.y=1.2+.48*openAmount;
-
-      if(k<1){
-       requestAnimationFrame(closeLid);
-      }else{
-       // بازگرداندن کامل مدل به حالت اولیه
-       lid.rotation.x=0;
-       lid.position.y=.86;
-       topRibbon.position.y=1;
-       topRibbon.rotation.x=0;
-       bowLeft.position.y=1.22;
-       bowRight.position.y=1.22;
-       knot.position.y=1.2;
-       birthdayBusy=false;
-      }
-     }
-
-     requestAnimationFrame(closeLid);
-    },Math.max(0,birthdayStart+3100-performance.now()));
-   }
-  }
-
-  requestAnimationFrame(animateConfetti);
+ function setLidPose(amount){
+  lid.rotation.x=-.95*amount;
+  lid.position.y=.86+.25*amount;
+  topRibbon.position.y=1+.25*amount;
+  topRibbon.rotation.x=-.95*amount;
+  bowLeft.position.y=1.22+.48*amount;
+  bowRight.position.y=1.22+.48*amount;
+  knot.position.y=1.2+.48*amount;
  }
 
- renderer.domElement.style.touchAction
-='manipulation';
- renderer.domElement.addEventListener('pointerdown',(event)=>{
+
+ // TELEGERAM_NUMERIC_CANDLE_V1
+ const recipientInput=document.getElementById('gift-recipient');
+ const numberInput=document.getElementById('gift-candle-number');
+ const confirmButton=document.getElementById('gift-confirm');
+ const settingsStatus=document.getElementById('gift-settings-status');
+
+ let recipientName='';
+ let candleNumber='18';
+
+ try{
+  const saved=JSON.parse(localStorage.getItem('telegeram-gift-settings')||'{}');
+  if(typeof saved.name==='string')recipientName=saved.name.slice(0,32);
+  if(saved.number!==undefined)candleNumber=String(saved.number);
+ }catch(e){}
+
+ recipientInput.value=recipientName;
+ numberInput.value=candleNumber;
+
+ const candle=new THREE.Group();
+
+ const candleBody=new THREE.Mesh(
+  new THREE.CylinderGeometry(.19,.22,1.05,32),
+  new THREE.MeshStandardMaterial({color:0xffe6a8,roughness:.34,metalness:.04})
+ );
+ candleBody.position.y=.53;
+ candle.add(candleBody);
+
+ const candleBase=new THREE.Mesh(
+  new THREE.CylinderGeometry(.24,.24,.09,32),
+  new THREE.MeshStandardMaterial({color:0xd9a94c,metalness:.65,roughness:.25})
+ );
+ candleBase.position.y=.07;
+ candle.add(candleBase);
+
+ const numberCanvas=document.createElement('canvas');
+ numberCanvas.width=512;
+ numberCanvas.height=512;
+ const numberContext=numberCanvas.getContext('2d');
+ const numberTexture=new THREE.CanvasTexture(numberCanvas);
+ numberTexture.colorSpace=THREE.SRGBColorSpace;
+
+ const numberFace=new THREE.Mesh(
+  new THREE.PlaneGeometry(.34,.55),
+  new THREE.MeshBasicMaterial({map:numberTexture,transparent:true,side:THREE.DoubleSide})
+ );
+ numberFace.position.set(0,.57,.205);
+ candle.add(numberFace);
+
+ function drawCandleNumber(value){
+  numberContext.clearRect(0,0,512,512);
+  numberContext.textAlign='center';
+  numberContext.textBaseline='middle';
+  numberContext.font='bold 330px Arial';
+  numberContext.lineWidth=13;
+  numberContext.strokeStyle='#9b6420';
+  numberContext.fillStyle='#ff2020';
+  numberContext.strokeText(String(value),256,260,470);
+  numberContext.fillText(String(value),256,260,470);
+  numberTexture.needsUpdate=true;
+ }
+ drawCandleNumber(candleNumber);
+
+ const flame=new THREE.Mesh(
+  new THREE.SphereGeometry(.105,20,16),
+  new THREE.MeshStandardMaterial({
+   color:0xffb52e,emissive:0xff6a00,emissiveIntensity:2.4,roughness:.25
+  })
+ );
+ flame.scale.set(.62,1.45,.62);
+ flame.position.y=1.19;
+ candle.add(flame);
+
+ const flameCore=new THREE.Mesh(
+  new THREE.SphereGeometry(.045,16,12),
+  new THREE.MeshBasicMaterial({color:0xfff5b0})
+ );
+ flameCore.position.y=1.18;
+ candle.add(flameCore);
+
+ const candleLight=new THREE.PointLight(0xffa52b,1.8,3.2);
+ candleLight.position.set(0,1.28,.15);
+ candle.add(candleLight);
+
+ candle.position.set(0,-.35,0);
+ candle.scale.setScalar(.001);
+ gift.add(candle);
+
+ function updateBirthdayMessage(){
+  birthdayMessage.textContent=recipientName
+   ? 'HAPPY BIRTHDAY!\n'+recipientName.toUpperCase()
+   : 'HAPPY BIRTHDAY!';
+ }
+
+ updateBirthdayMessage();
+
+ function applyGiftSettings(){
+  const name=recipientInput.value.trim().slice(0,32);
+  const number=numberInput.value.trim();
+
+  if(!name){
+   settingsStatus.textContent='نام گیرنده را وارد کن.';
+   return;
+  }
+  if(!/^[0-9]{1,8}$/.test(number)){
+   settingsStatus.textContent='عدد صحیح بین 0 تا 99999999 وارد کن.';
+   return;
+  }
+
+  recipientName=name;
+  candleNumber=number;
+  drawCandleNumber(candleNumber);
+  updateBirthdayMessage();
+
+  try{
+   localStorage.setItem('telegeram-gift-settings',JSON.stringify({
+    name:recipientName,number:candleNumber
+   }));
+   settingsStatus.textContent='تنظیمات ذخیره شد. جعبه را لمس کن.';
+  }catch(e){
+   settingsStatus.textContent='تنظیمات در این پیش‌نمایش اعمال شد.';
+  }
+ }
+
+ confirmButton.addEventListener('click',applyGiftSettings);
+
+ birthdayMessage.textContent='HAPPY BIRTHDAY!';
+ birthdayMessage.style.display='none';
+ birthdayMessage.style.top='39%';
+ birthdayMessage.style.fontSize='clamp(25px,7vw,42px)';
+ birthdayMessage.style.opacity='0';
+ birthdayMessage.style.transform='translateY(25px) scale(.85)';
+ birthdayMessage.style.transition='opacity .5s ease, transform .6s ease';
+ birthdayMessage.style.zIndex='10';
+
+ renderer.domElement.style.touchAction='manipulation';
+ renderer.domElement.addEventListener('click',(event)=>{
+  if(!event.isTrusted || surpriseRunning)return;
+
   const rect=renderer.domElement.getBoundingClientRect();
+  if(!rect.width || !rect.height)return;
+
   pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
   pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
   raycaster.setFromCamera(pointer,camera);
-  if(raycaster.intersectObject(gift,true).length){
-   launchBirthdayCelebration();
-  }
- });
+  gift.updateMatrixWorld(true);
 
+  if(!raycaster.intersectObject(gift,true).length)return;
+
+  if(surpriseDone){
+   candle.position.y=-.35;
+   candle.scale.setScalar(.001);
+   birthdayMessage.style.opacity='0';
+   birthdayMessage.style.display='none';
+   surpriseDone=false;
+   lidTarget=0;
+   return;
+  }
+
+  surpriseRunning=true;
+  surpriseStart=performance.now();
+  lidTarget=1;
+  birthdayMessage.style.display='block';
+  birthdayMessage.style.opacity='0';
+  birthdayMessage.style.transform='translateY(25px) scale(.85)';
+ });
  const clock=new THREE.Clock();
+ let previousFrame=performance.now();
+
  function animate(){
   requestAnimationFrame(animate);
+  const now=performance.now();
+  const dt=Math.min((now-previousFrame)/1000,.05);
+  previousFrame=now;
   const t=clock.getElapsedTime();
 
-  // واضح و پیوسته: حرکت عمودی بدون چرخش
-  gift.position.y=Math.sin(t*2.0)*.42;
+  // TELEGERAM_CANDLE_ANIMATION_V1
+  if(surpriseRunning){
+   const elapsed=(now-surpriseStart)/1000;
+   lidTarget=elapsed<1.05?1:0;
 
-    const height=(Math.sin(t*2.0)+1)/2;
-    shadow.scale.set(1.05-height*.42,.48-height*.20,1);
-    shadowMaterial.opacity=.34-height*.22;
+   const raw=Math.max(0,Math.min(1,(elapsed-.25)/1.25));
+   const eased=1-Math.pow(1-raw,3);
+   candle.position.y=-.35+1.18*eased;
+   candle.scale.setScalar(Math.max(.001,eased));
+
+
+   const messageProgress=Math.max(0,Math.min(1,(elapsed-.75)/.55));
+   birthdayMessage.style.opacity=String(messageProgress);
+   birthdayMessage.style.transform=
+    `translateY(${25*(1-messageProgress)}px) scale(${.85+.15*messageProgress})`;
+
+   if(elapsed>2.5){
+    surpriseRunning=false;
+    surpriseDone=true;
+    lidTarget=0;
+    candle.position.y=.83;
+    candle.scale.setScalar(1);
+    birthdayMessage.style.opacity='1';
+    birthdayMessage.style.transform='translateY(0) scale(1)';
+   }
+  }
+
+  if(surpriseRunning || surpriseDone){
+   const flamePulse=1+Math.sin(t*17)*.12+Math.sin(t*29)*.055;
+   flame.scale.set(
+    .62*(1+Math.sin(t*13)*.065),
+    1.45*flamePulse,
+    .62*(1+Math.cos(t*11)*.06)
+   );
+   flame.rotation.z=Math.sin(t*11)*.15+Math.sin(t*19)*.04;
+   flame.position.x=Math.sin(t*9)*.02;
+   flameCore.position.x=flame.position.x*.45;
+   flame.material.emissiveIntensity=2.4+flamePulse*.7;
+   candleLight.intensity=1.8*flamePulse;
+  }
+
+  lidProgress+=(lidTarget-lidProgress)*Math.min(1,dt*4.5);
+  if(Math.abs(lidTarget-lidProgress)<.001)lidProgress=lidTarget;
+  setLidPose(lidProgress);
+
+  // واضح و پیوسته: حرکت عمودی بدون چرخش
+  gift.position.y=Math.sin(t*1.4)*.10;
+
+    // Shadow remains fixed beneath the gift.
 
 
   renderer.render(scene,camera);
@@ -422,7 +580,17 @@ try{
  animate();
 
  if(tg){
-  try{tg.ready();tg.expand()}catch(e){}
+  try{
+   tg.ready();
+   tg.expand();
+   if(tg.BackButton){
+    tg.BackButton.show();
+    tg.BackButton.onClick(()=>{
+     tg.BackButton.hide();
+     window.location.href='index.html';
+    });
+   }
+  }catch(e){console.warn('Telegram back button unavailable:',e)}
  }
 }catch(error){
  status.textContent='3D PREVIEW ERROR · '+error.message;
