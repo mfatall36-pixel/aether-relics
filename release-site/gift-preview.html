@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17212b">
+<script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed");</script>
+<title>TELEGERAM Gift Preview</title>
+<style>
+:root{
+ --bg:#17212b;--panel:#212d3b;--text:#fff;--hint:#9eabb8;
+ --blue:#3390ec;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+ display:flex;flex-direction:column;
+ padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+header{padding:20px 4px 14px}
+.brand{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--blue)}
+h1{font-size:22px;margin:12px 0 6px}
+.subtitle{font-size:13px;color:var(--hint)}
+#stage{
+ position:relative;flex:none;height:clamp(320px,48vh,440px);min-height:320px;
+ margin:12px 0;border-radius:20px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 42%,#263e53 0%,#1b2b3a 48%,#17212b 100%);
+}
+canvas{display:block;width:100%;height:100%}
+#status{
+ position:absolute;bottom:18px;left:0;right:0;text-align:center;
+ color:var(--hint);font-size:11px;letter-spacing:1.5px;
+ pointer-events:none;
+}
+.info{
+ background:var(--panel);border-radius:15px;padding:16px;margin-bottom:16px;
+}
+.info strong{font-size:13px}
+.info p{font-size:12px;line-height:1.6;color:var(--hint);margin:8px 0 0}
+footer{text-align:center;color:var(--hint);font-size:10px;padding:10px}
+
+/* TELEGERAM PRODUCT DETAILS V1 */
+.product-details{
+ margin:14px 0 18px;padding:17px;border-radius:17px;
+ background:var(--panel,#212d3b);
+ border:1px solid rgba(142,166,190,.13);
+}
+.product-kicker{
+ color:#3390ec;font-size:10px;font-weight:800;
+ letter-spacing:1.8px;margin-bottom:8px;
+}
+.product-title{
+ font-size:19px;font-weight:800;margin:0 0 7px;
+}
+.product-description{
+ color:var(--hint,#9eabb8);font-size:12px;
+ line-height:1.65;margin:0 0 15px;
+}
+.product-specs{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;
+}
+.product-spec{
+ padding:11px;border-radius:11px;background:rgba(128,160,190,.08);
+ min-width:0;
+}
+.product-spec-label{
+ color:var(--hint,#9eabb8);font-size:10px;margin-bottom:5px;
+}
+.product-spec-value{font-size:12px;font-weight:700}
+.product-status{
+ margin-top:13px;padding:11px;border-radius:10px;
+ background:rgba(51,144,236,.10);color:#70b7ff;
+ font-size:11px;font-weight:700;text-align:center;
+}
+.product-footnote{
+ margin-top:10px;color:var(--hint,#9eabb8);
+ font-size:10px;line-height:1.6;text-align:center;
+}
+
+
+
+#birthday-message{white-space:pre-line}
+
+
+/* TELEGERAM visible in-page market navigation */
+.market-back{
+ position:fixed;
+ top:calc(env(safe-area-inset-top, 0px) + 12px);
+ left:14px;
+ z-index:99999;
+ width:44px;
+ height:44px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:14px;
+ background:#3390ec;
+ color:#fff;
+ text-decoration:none;
+ font:700 28px/1 Arial,sans-serif;
+ box-shadow:0 3px 12px rgba(0,0,0,.28);
+ -webkit-tap-highlight-color:transparent;
+}
+.market-back:active{transform:scale(.94)}
+body{padding-top:0}
+header{padding-top:66px !important}
+
+
+html.embed,html.embed body{width:100%;height:100%;min-height:0;overflow:hidden}
+html.embed body{display:block;padding:0!important;margin:0}
+html.embed header,html.embed footer,html.embed .info,
+html.embed .product-details,html.embed #gift-settings,
+html.embed .market-back,html.embed #status{display:none!important}
+html.embed #stage{
+ width:100%;height:100%;height:100dvh;min-height:0!important;
+ margin:0!important;border-radius:0!important;flex:none!important;
+}
+html.embed #stage canvas{width:100%;height:100%;display:block;touch-action:none}
+
+</style>
+<script type="importmap">
+{
+ "imports":{
+  "three":"./offline-assets/three/three.module.js"
+ }
+}
+</script>
+</head>
+<body>
+<a class="market-back" href="index.html" aria-label="بازگشت به بازار" title="بازگشت به بازار">←</a>
+<header>
+ <div class="brand">TELEGERAM · GIFTS</div>
+ <h1>Gift motion prototype</h1>
+ <div class="subtitle">A first independent 3D collectible experiment</div>
+</header>
+
+<div id="stage">
+ <div id="status">VERTICAL FLOAT · NO ROTATION</div>
+</div>
+
+
+
+<section class="info">
+ <strong>Motion profile · Vertical</strong>
+ <p>This prototype moves gently up and down. It does not rotate and does not require touch controls.</p>
+</section>
+
+
+<section class="product-details" aria-label="Gift product details">
+ <div class="product-kicker">TELEGERAM · GIFT COLLECTION</div>
+ <h2 class="product-title">Gift · Edition 001</h2>
+ <p class="product-description">
+  An interactive digital gift prototype with a gentle vertical motion.
+  This is an independent TELEGERAM collectible concept.
+ </p>
+ <div class="product-specs">
+  <div class="product-spec">
+   <div class="product-spec-label">PRODUCT</div>
+   <div class="product-spec-value">Digital Gift</div>
+  </div>
+  <div class="product-spec">
+   <div class="product-spec-label">MOTION</div>
+   <div class="product-spec-value">Vertical Float</div>
+  </div>
+  <div class="product-spec">
+   <div class="product-spec-label">EDITION</div>
+   <div class="product-spec-value">001 · Preview</div>
+  </div>
+  <div class="product-spec">
+   <div class="product-spec-label">OWNERSHIP</div>
+   <div class="product-spec-value">Not yet available</div>
+  </div>
+ </div>
+ <div class="product-status">PREVIEW ONLY · PURCHASE DISABLED</div>
+ <div class="product-footnote">
+  No payment, delivery or ownership transfer is currently active.
+ </div>
+</section>
+
+<footer>Independent project · Not affiliated with or endorsed by Telegram</footer>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script type="module">
+import * as THREE from 'three';
+
+const stage=document.getElementById('stage');
+const status=document.getElementById('status');
+
+try{
+ const scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x1b2b3a);
+ const camera=new THREE.PerspectiveCamera(35,1,.1,100);
+ camera.position.set(3.4,2.7,7.5);
+ camera.lookAt(0,0,0);
+
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.15;
+ stage.appendChild(renderer.domElement);
+
+ const tg=window.Telegram?.WebApp;
+
+// TELEGERAM: live Telegram theme synchronization
+function applyProductTheme(params={}, scheme){
+ const root=document.documentElement;
+ const colors={
+  '--bg':params.bg_color,
+  '--panel':params.secondary_bg_color,
+  '--text':params.text_color,
+  '--hint':params.hint_color
+ };
+
+ for(const [key,value] of Object.entries(colors)){
+  if(typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value)){
+   root.style.setProperty(key,value);
+  }
+ }
+
+ if(scheme==='light'||scheme==='dark'){
+  root.style.colorScheme=scheme;
+ }
+
+ const bg=params.bg_color;
+ if(typeof bg==='string' && /^#[0-9a-f]{6}$/i.test(bg)){
+  scene.background=new THREE.Color(bg);
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',bg);
+ }
+}
+
+applyProductTheme(tg?.themeParams||{},tg?.colorScheme);
+
+if(tg){
+ try{
+  tg.onEvent('themeChanged',()=>{
+   applyProductTheme(tg.themeParams||{},tg.colorScheme);
+  });
+ }catch(e){}
+}
+
+ function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(!w||!h)return;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+ }
+ if('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
+ window.addEventListener('resize',resize,{passive:true});
+ resize();
+ requestAnimationFrame(()=>{resize();requestAnimationFrame(resize)});
+
+ const hemi=new THREE.HemisphereLight(0xe8f5ff,0x243344,2.1);
+ scene.add(hemi);
+ const key=new THREE.DirectionalLight(0xffffff,3);
+ key.position.set(4,6,5);
+ scene.add(key);
+ const rim=new THREE.DirectionalLight(0x3390ec,2);
+ rim.position.set(-4,2,-4);
+ scene.add(rim);
+
+ const blue=new THREE.MeshStandardMaterial({
+  color:0x2588df,metalness:.28,roughness:.28
+ });
+ const lightBlue=new THREE.MeshStandardMaterial({
+  color:0x65b9f5,metalness:.2,roughness:.25
+ });
+ const white=new THREE.MeshStandardMaterial({
+  color:0xf4f8ff,metalness:.18,roughness:.3
+ });
+
+ const gift=new THREE.Group();
+ scene.add(gift);
+
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin) return;
+  const d = event.data;
+  if (!d || d.type !== 'TELEGERAM_PREVIEW_SCALE') return;
+  const v = [d.x, d.y, d.z];
+  if (!v.every(n => Number.isFinite(n) && n >= 0.25 && n <= 3)) return;
+  gift.scale.set(d.x, d.y, d.z);
+});
+
+
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2,1.5,1.55),blue);
+ gift.add(body);
+
+ const lid=new THREE.Mesh(new THREE.BoxGeometry(2.12,.25,1.66),lightBlue);
+ lid.position.y=.86;
+ gift.add(lid);
+
+ const frontRibbon=new THREE.Mesh(
+  new THREE.BoxGeometry(.27,1.53,.035),white
+ );
+ frontRibbon.position.set(0,0,.795);
+ gift.add(frontRibbon);
+
+ const sideRibbon=new THREE.Mesh(
+  new THREE.BoxGeometry(2.015,.22,.035),white
+ );
+ sideRibbon.position.set(0,.12,.795);
+ gift.add(sideRibbon);
+
+ const topRibbon=new THREE.Mesh(
+  new THREE.BoxGeometry(.27,.025,1.68),white
+ );
+ topRibbon.position.set(0,1.0,0);
+ gift.add(topRibbon);
+
+ const starShape=new THREE.Shape();
+ const points=5;
+ for(let i=0;i<points*2;i++){
+  const r=i%2===0?.31:.14;
+  const a=Math.PI/2+i*Math.PI/points;
+  const x=Math.cos(a)*r,y=Math.sin(a)*r;
+  if(i===0)starShape.moveTo(x,y);
+  else starShape.lineTo(x,y);
+ }
+ starShape.closePath();
+
+ const star=new THREE.Mesh(
+  new THREE.ExtrudeGeometry(starShape,{depth:.035,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2}),
+  white
+ );
+ star.position.set(0,.0,.83);
+ gift.add(star);
+
+ const bowLeft=new THREE.Mesh(
+  new THREE.TorusGeometry(.34,.095,14,48),
+  white
+ );
+ bowLeft.scale.set(.85,1.15,.55);
+ bowLeft.position.set(-.23,1.22,0);
+ bowLeft.rotation.z=-.35;
+ gift.add(bowLeft);
+
+ const bowRight=bowLeft.clone();
+ bowRight.position.x=.23;
+ bowRight.rotation.z=.35;
+ gift.add(bowRight);
+
+ const knot=new THREE.Mesh(
+  new THREE.SphereGeometry(.16,24,18),
+  lightBlue
+ );
+ knot.position.set(0,1.2,.04);
+ knot.scale.set(1,.8,.8);
+ gift.add(knot);
+
+ const floor=new THREE.Mesh(
+  new THREE.CircleGeometry(1.65,64),
+  new THREE.MeshBasicMaterial({color:0x3390ec,transparent:true,opacity:.09})
+ );
+ floor.rotation.x=-Math.PI/2;
+ floor.position.y=-1.15;
+ floor.scale.set(1.1,.65,1);
+ scene.add(floor);
+
+  // سایه ثابت روی زمین، با اندازه و تیرگی متغیر
+  const shadowMaterial = new THREE.MeshBasicMaterial({
+   color:0x07111b, transparent:true, opacity:.34, depthWrite:false
+  });
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1,64),shadowMaterial);
+  shadow.rotation.x=-Math.PI/2;
+  shadow.position.y=-1.135;
+  shadow.scale.set(1.05,.48,1);
+  scene.add(shadow);
+
+
+
+ // جشن تولد با لمس گیفت
+ const celebrationStyle=document.createElement('style');
+ celebrationStyle.textContent=`
+  #birthday-message{
+   position:absolute;z-index:5;left:0;right:0;top:15%;
+   text-align:center;pointer-events:none;
+   font:bold  clamp(25px,7vw,42px) Arial,sans-serif;
+   letter-spacing:2px;color:#fff4ad;
+   text-shadow:0 0 8px #ffcf55,0 0 22px #ff8c00,0 3px 5px #000;
+   opacity:0;transform:translateY(65px) scale(.65);
+  }
+  @keyframes birthday-rise{
+   0%{opacity:0;transform:translateY(65px) scale(.65)}
+   18%{opacity:1;transform:translateY(0) scale(1.12)}
+   35%{transform:translateY(-5px) scale(1)}
+   78%{opacity:1;transform:translateY(-12px) scale(1)}
+   100%{opacity:0;transform:translateY(-65px) scale(.9)}
+  }
+ `;
+ document.head.appendChild(celebrationStyle);
+
+ const birthdayMessage=document.createElement('div');
+ birthdayMessage.id='birthday-message';
+ birthdayMessage.textContent='HAPPY BIRTHDAY!';
+ birthdayMessage.style.display='none';
+ stage.appendChild(birthdayMessage);
+
+
+
+ const raycaster=new THREE.Raycaster();
+ const pointer=new THREE.Vector2();
+
+ let lidProgress=0;
+ let lidTarget=0;
+ let surpriseRunning=false;
+ let surpriseDone=false;
+ let surpriseStart=0;
+
+ function setLidPose(amount){
+  lid.rotation.x=-.95*amount;
+  lid.position.y=.86+.25*amount;
+  topRibbon.position.y=1+.25*amount;
+  topRibbon.rotation.x=-.95*amount;
+  bowLeft.position.y=1.22+.48*amount;
+  bowRight.position.y=1.22+.48*amount;
+  knot.position.y=1.2+.48*amount;
+ }
+
+
+
+
+ // 50 independent flower heads — no stems, no leaves, no bouquet
+ const flowerColors=[
+  0xff5d8f,0xffcf4a,0x9c7bff,0xff7b54,
+  0xffffff,0xff8fc7,0x63d7b0,0x5daeff,
+  0xff6688,0xffb347,0xc58cff,0x72d6bd
+ ];
+ const flowerCenterMaterial=new THREE.MeshStandardMaterial({
+  color:0xffd34e,metalness:.15,roughness:.4
+ });
+ const petalGeometry=new THREE.SphereGeometry(.14,14,12);
+ const centerGeometry=new THREE.SphereGeometry(.105,16,12);
+ const flowers=[];
+ let nextFlower=0;
+
+ for(let i=0;i<50;i++){
+  const flower=new THREE.Group();
+  flower.position.set(0,-.25,0);
+  flower.scale.setScalar(.001);
+  flower.userData={
+   active:false,life:0,vx:0,vy:0,vz:0,
+   spinX:0,spinY:0,spinZ:0
+  };
+
+  const petalMaterial=new THREE.MeshStandardMaterial({
+   color:flowerColors[i%flowerColors.length],
+   roughness:.38,metalness:.08
+  });
+
+  for(let j=0;j<8;j++){
+   const angle=j*Math.PI*2/8;
+   const petal=new THREE.Mesh(petalGeometry,petalMaterial);
+   petal.scale.set(.9,1.35,.55);
+   petal.position.set(
+    Math.cos(angle)*.145,
+    0,
+    Math.sin(angle)*.145
+   );
+   petal.rotation.y=-angle;
+   flower.add(petal);
+  }
+
+  const center=new THREE.Mesh(centerGeometry,flowerCenterMaterial);
+  center.position.y=.015;
+  flower.add(center);
+
+  scene.add(flower);
+  flowers.push(flower);
+ }
+
+ birthdayMessage.textContent='HAPPY BIRTHDAY!';
+ birthdayMessage.style.display='none';
+ birthdayMessage.style.top='39%';
+ birthdayMessage.style.fontSize='clamp(25px,7vw,42px)';
+ birthdayMessage.style.opacity='0';
+ birthdayMessage.style.transform='translateY(25px) scale(.85)';
+ birthdayMessage.style.transition='opacity .5s ease, transform .6s ease';
+ birthdayMessage.style.zIndex='10';
+
+ renderer.domElement.style.touchAction='manipulation';
+ renderer.domElement.addEventListener('click',(event)=>{
+  if(!event.isTrusted || surpriseRunning)return;
+
+  const rect=renderer.domElement.getBoundingClientRect();
+  if(!rect.width || !rect.height)return;
+
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  gift.updateMatrixWorld(true);
+
+  if(!raycaster.intersectObject(gift,true).length)return;
+
+  if(surpriseDone){
+   flowers.forEach(f=>{
+    f.userData.active=false;
+    f.userData.life=0;
+    f.visible=true;
+    f.position.set(0,-.25,0);
+    f.rotation.set(0,0,0);
+    f.scale.setScalar(.001);
+   });
+   nextFlower=0;
+   birthdayMessage.style.opacity='0';
+   birthdayMessage.style.display='none';
+   surpriseDone=false;
+   lidTarget=0;
+  }
+
+  surpriseRunning=true;
+  surpriseStart=performance.now();
+  nextFlower=0;
+  flowers.forEach(f=>{f.userData.active=false;});
+  lidTarget=1;
+  birthdayMessage.style.display='block';
+  birthdayMessage.style.opacity='0';
+  birthdayMessage.style.transform='translateY(25px) scale(.85)';
+ });
+ const clock=new THREE.Clock();
+ let previousFrame=performance.now();
+
+ function animate(){
+  requestAnimationFrame(animate);
+  const now=performance.now();
+  const dt=Math.min((now-previousFrame)/1000,.05);
+  previousFrame=now;
+  const t=clock.getElapsedTime();
+
+
+
+  if(surpriseRunning){
+   const elapsed=(now-surpriseStart)/1000;
+   const launchDuration=2.7;
+
+   // Launch flowers continuously while the lid is open.
+   lidTarget=elapsed<launchDuration?1:0;
+
+   while(nextFlower<flowers.length && elapsed>=nextFlower*.054){
+    const flower=flowers[nextFlower++];
+    flower.userData.active=true;
+    flower.userData.life=0;
+
+    flower.position.set(
+     (Math.random()-.5)*.42,
+     .48,
+     (Math.random()-.5)*.42
+    );
+
+    flower.rotation.set(
+     Math.random()*Math.PI,
+     Math.random()*Math.PI,
+     Math.random()*Math.PI
+    );
+
+    flower.scale.setScalar(.72+Math.random()*.38);
+
+    flower.userData.vx=(Math.random()-.5)*2.8;
+    flower.userData.vy=2.7+Math.random()*1.8;
+    flower.userData.vz=(Math.random()-.5)*2.8;
+    flower.userData.spinX=(Math.random()-.5)*7;
+    flower.userData.spinY=(Math.random()-.5)*7;
+    flower.userData.spinZ=(Math.random()-.5)*7;
+   }
+
+   flowers.forEach(flower=>{
+    const d=flower.userData;
+    if(!d.active)return;
+
+    d.life+=dt;
+    flower.position.x+=d.vx*dt;
+    flower.position.y+=d.vy*dt;
+    flower.position.z+=d.vz*dt;
+
+    d.vy-=3.4*dt;
+    d.vx*=Math.max(0,1-dt*.22);
+    d.vz*=Math.max(0,1-dt*.22);
+
+    flower.rotation.x+=d.spinX*dt;
+    flower.rotation.y+=d.spinY*dt;
+    flower.rotation.z+=d.spinZ*dt;
+
+    if(d.life>3.1 || flower.position.y<-.9){
+     d.active=false;
+     flower.visible=false;
+    }
+   });
+
+   // Keep newly launched flowers visible.
+   flowers.forEach(f=>{
+    if(f.userData.active)f.visible=true;
+   });
+
+   const messageProgress=Math.max(0,Math.min(1,(elapsed-.65)/.55));
+   birthdayMessage.style.opacity=String(messageProgress);
+   birthdayMessage.style.transform=
+    `translateY(${25*(1-messageProgress)}px) scale(${.85+.15*messageProgress})`;
+
+   const allFinished=flowers.every(f=>!f.userData.active);
+   if(elapsed>=launchDuration && allFinished){
+    surpriseRunning=false;
+    surpriseDone=true;
+    lidTarget=0;
+    birthdayMessage.style.opacity='1';
+    birthdayMessage.style.transform='translateY(0) scale(1)';
+   }
+  }
+
+  lidProgress+=(lidTarget-lidProgress)*Math.min(1,dt*4.5);
+  if(Math.abs(lidTarget-lidProgress)<.001)lidProgress=lidTarget;
+  setLidPose(lidProgress);
+
+  // واضح و پیوسته: حرکت عمودی بدون چرخش
+  gift.position.y=Math.sin(t*1.4)*.10;
+
+    // Shadow remains fixed beneath the gift.
+
+
+  renderer.render(scene,camera);
+ }
+ animate();
+
+ if(tg){
+  try{
+   tg.ready();
+   tg.expand();
+   if(tg.BackButton){
+    tg.BackButton.show();
+    tg.BackButton.onClick(()=>{
+     tg.BackButton.hide();
+     window.location.href='index.html';
+    });
+   }
+  }catch(e){console.warn('Telegram back button unavailable:',e)}
+ }
+}catch(error){
+ status.textContent='3D PREVIEW ERROR · '+error.message;
+ console.error(error);
+}
+</script>
+</body>
+</html>

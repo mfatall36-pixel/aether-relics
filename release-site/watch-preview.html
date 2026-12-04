@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TELEGERAM · Watch 001</title>
+<script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed");</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+:root{
+ --tg-bg:#17212b;--tg-text:#ffffff;--tg-hint:#8da2b5;
+ --tg-panel:#212d3b;--tg-border:#34485c;
+}
+body{background:var(--tg-bg);color:var(--tg-text);font-family:Arial,sans-serif}
+#app{height:100%;display:flex;flex-direction:column}
+header{padding:18px 20px 10px;text-align:center}
+.brand{font-size:17px;font-weight:800;letter-spacing:4px}
+.sub{font-size:11px;color:var(--tg-hint);margin-top:7px;letter-spacing:2px}
+#stage{flex:1;min-height:0;position:relative}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#clock{position:absolute;top:14px;left:50%;transform:translateX(-50%);
+background:var(--tg-panel);border:1px solid var(--tg-border);border-radius:20px;
+padding:8px 15px;font-size:13px;font-variant-numeric:tabular-nums;
+color:var(--tg-text);white-space:nowrap}
+#hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;
+font-size:11px;color:var(--tg-hint);pointer-events:none}
+footer{text-align:center;padding:12px;color:#718394;font-size:10px}
+#error{display:none;position:absolute;inset:20px;color:#ffb4b4;
+text-align:center;align-content:center;font-size:13px}
+
+.embed, .embed body{width:100%;height:100%;overflow:hidden}
+.embed header,.embed footer,.embed #clock,.embed #hint{display:none}
+.embed #app{height:100%;min-height:0}
+.embed #stage{height:100%;min-height:0;flex:1}
+.embed canvas{width:100%;height:100%;touch-action:none}
+html.embed .market-back,html.embed .product-details{display:none!important}
+\n
+/* TELEGERAM PRODUCT DETAILS V1 */
+.product-details{
+ margin:14px 0 18px;padding:17px;border-radius:17px;
+ background:var(--panel,#212d3b);
+ border:1px solid rgba(142,166,190,.13);
+}
+.product-kicker{
+ color:#3390ec;font-size:10px;font-weight:800;
+ letter-spacing:1.8px;margin-bottom:8px;
+}
+.product-title{
+ font-size:19px;font-weight:800;margin:0 0 7px;
+}
+.product-description{
+ color:var(--hint,#9eabb8);font-size:12px;
+ line-height:1.65;margin:0 0 15px;
+}
+.product-specs{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;
+}
+.product-spec{
+ padding:11px;border-radius:11px;background:rgba(128,160,190,.08);
+ min-width:0;
+}
+.product-spec-label{
+ color:var(--hint,#9eabb8);font-size:10px;margin-bottom:5px;
+}
+.product-spec-value{font-size:12px;font-weight:700}
+.product-status{
+ margin-top:13px;padding:11px;border-radius:10px;
+ background:rgba(51,144,236,.10);color:#70b7ff;
+ font-size:11px;font-weight:700;text-align:center;
+}
+.product-footnote{
+ margin-top:10px;color:var(--hint,#9eabb8);
+ font-size:10px;line-height:1.6;text-align:center;
+}
+
+
+/* TELEGERAM visible in-page market navigation */
+.market-back{
+ position:fixed;
+ top:calc(env(safe-area-inset-top, 0px) + 12px);
+ left:14px;
+ z-index:99999;
+ width:44px;
+ height:44px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:14px;
+ background:#3390ec;
+ color:#fff;
+ text-decoration:none;
+ font:700 28px/1 Arial,sans-serif;
+ box-shadow:0 3px 12px rgba(0,0,0,.28);
+ -webkit-tap-highlight-color:transparent;
+}
+.market-back:active{transform:scale(.94)}
+header{padding-top:66px !important}
+
+</style>
+</head>
+<body>
+<a class="market-back" href="index.html" aria-label="Back to market" title="Back to market">←</a>
+<div id="app">
+<header>
+<div class="brand">TELEGERAM</div>
+<div class="sub">WATCH COLLECTION · 001</div>
+</header>
+<div id="stage">
+<div id="clock">--:--:--</div>
+<div id="error"></div>
+<div id="hint">360° HORIZONTAL ROTATION</div>
+</div>
+
+<section class="product-details" aria-label="Watch product details">
+ <div class="product-kicker">TELEGERAM · WATCH COLLECTION</div>
+ <h2 class="product-title">Watch · Edition 001</h2>
+ <p class="product-description">
+  A metallic digital timepiece with continuous horizontal 360-degree
+  rotation and interactive 3D presentation.
+ </p>
+ <div class="product-specs">
+  <div class="product-spec">
+   <div class="product-spec-label">PRODUCT</div>
+   <div class="product-spec-value">Digital Watch</div>
+  </div>
+  <div class="product-spec">
+   <div class="product-spec-label">MOTION</div>
+   <div class="product-spec-value">360° Rotation</div>
+  </div>
+  <div class="product-spec">
+   <div class="product-spec-label">EDITION</div>
+   <div class="product-spec-value">001 · Preview</div>
+  </div>
+  <div class="product-spec">
+   <div class="product-spec-label">OWNERSHIP</div>
+   <div class="product-spec-value">Not yet available</div>
+  </div>
+ </div>
+ <div class="product-status">PREVIEW ONLY · PURCHASE DISABLED</div>
+ <div class="product-footnote">
+  No payment, delivery or ownership transfer is currently active.
+ </div>
+</section>
+
+<footer>Independent digital collectible preview</footer>
+</div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script type="importmap">
+{"imports":{"three":"./offline-assets/three/three.module.js","three/addons/":"./offline-assets/three/addons/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const stage=document.getElementById('stage');
+const errorBox=document.getElementById('error');
+
+try{
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x17212b);
+const themeRoot=document.documentElement;
+const tg=window.Telegram && window.Telegram.WebApp;
+
+function applyWatchTheme(params={},scheme){
+ const map={
+  '--tg-bg':params.bg_color,
+  '--tg-text':params.text_color,
+  '--tg-hint':params.hint_color,
+  '--tg-panel':params.secondary_bg_color,
+  '--tg-border':params.section_separator_color
+ };
+ for(const [name,value] of Object.entries(map)){
+  if(typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value)){
+   themeRoot.style.setProperty(name,value);
+  }
+ }
+ if(scheme==='light'||scheme==='dark') themeRoot.style.colorScheme=scheme;
+ const bg=params.bg_color;
+ if(typeof bg==='string' && /^#[0-9a-f]{6}$/i.test(bg)){
+  scene.background=new THREE.Color(bg);
+ }
+}
+applyWatchTheme(tg?.themeParams||{},tg?.colorScheme);
+if(tg){
+ try{tg.onEvent('themeChanged',()=>{
+  applyWatchTheme(tg.themeParams||{},tg.colorScheme);
+ })}catch(e){}
+}
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin || !event.data ||
+    event.data.type!=='AETHER_THEME') return;
+ applyWatchTheme(event.data.params||{},event.data.colorScheme);
+});
+
+const camera=new THREE.PerspectiveCamera(35,1,0.1,100);
+camera.position.set(0,3.2,12.8);
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+renderer.shadowMap.enabled=false;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;
+stage.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.dampingFactor=.055;
+controls.minDistance=10.5;
+controls.maxDistance=19.5;
+controls.autoRotate=true;
+controls.autoRotateSpeed=12.0;
+controls.target.set(0,0,0);
+controls.enableRotate=true;
+controls.enableZoom=false;
+controls.enablePan=false;
+const fixedPolarAngle=controls.getPolarAngle();
+controls.minPolarAngle=fixedPolarAngle;
+controls.maxPolarAngle=fixedPolarAngle;
+
+scene.add(new THREE.HemisphereLight(0xdcecff,0x26303b,2.1));
+const key=new THREE.DirectionalLight(0xffffff,3.2);
+key.position.set(4,7,6);scene.add(key);
+const rim=new THREE.DirectionalLight(0x70a88d,2.4);
+rim.position.set(-5,2,-4);scene.add(rim);
+const fill=new THREE.PointLight(0x8dbbff,1.1);
+fill.position.set(-3,-2,5);scene.add(fill);
+
+const steel=new THREE.MeshStandardMaterial({
+ color:0xb8c1c8,metalness:.94,roughness:.22
+});
+const brightSteel=new THREE.MeshStandardMaterial({
+ color:0xe1e6e9,metalness:.96,roughness:.16
+});
+const darkSteel=new THREE.MeshStandardMaterial({
+ color:0x343d43,metalness:.9,roughness:.3
+});
+const black=new THREE.MeshStandardMaterial({
+ color:0x080d11,metalness:.25,roughness:.2
+});
+const green=new THREE.MeshStandardMaterial({
+ color:0x075c3e,metalness:.65,roughness:.22
+});
+const gold=new THREE.MeshStandardMaterial({
+ color:0xc9a65a,metalness:.88,roughness:.2
+});
+const lume=new THREE.MeshStandardMaterial({
+ color:0xd9e8bd,emissive:0x526d35,emissiveIntensity:.35,
+ metalness:.15,roughness:.3
+});
+
+const watch=new THREE.Group();
+scene.add(watch);
+
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin) return;
+  const d = event.data;
+  if (!d || d.type !== 'TELEGERAM_PREVIEW_SCALE') return;
+  const v = [d.x, d.y, d.z];
+  if (!v.every(n => Number.isFinite(n) && n >= 0.25 && n <= 3)) return;
+  watch.scale.set(d.x, d.y, d.z);
+});
+
+
+function cylinder(parent,r1,r2,depth,mat,x,y,z,segments=96){
+ const m=new THREE.Mesh(
+  new THREE.CylinderGeometry(r1,r2,depth,segments),mat
+ );
+ m.position.set(x,y,z);
+ m.rotation.x=Math.PI/2;
+ parent.add(m);return m;
+}
+function box(parent,w,h,d,mat,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);parent.add(m);return m;
+}
+
+// Bracelet: articulated-looking steel links above and below case
+for(const sign of [-1,1]){
+ for(let i=0;i<9;i++){
+  const y=sign*(1.12+i*.31);
+  const width=Math.max(.56,.9-i*.025);
+  box(watch,width,.27,.17,steel,0,y,0);
+  box(watch,width*.22,.275,.185,brightSteel,-width*.29,y,0);
+  box(watch,width*.22,.275,.185,brightSteel,width*.29,y,0);
+  box(watch,width*.12,.28,.19,darkSteel,0,y,0);
+ }
+}
+
+// Case body and polished outer rim
+cylinder(watch,1.48,1.48,.42,steel,0,0,0,128);
+cylinder(watch,1.49,1.49,.12,brightSteel,0,0,.24,128);
+cylinder(watch,1.39,1.39,.12,darkSteel,0,0,.31,128);
+
+// Bezel ring and green ceramic insert
+cylinder(watch,1.42,1.42,.13,green,0,0,.39,128);
+cylinder(watch,1.29,1.29,.08,brightSteel,0,0,.47,128);
+cylinder(watch,1.27,1.27,.055,black,0,0,.51,128);
+
+// Bezel minute markers
+for(let i=0;i<60;i++){
+ const a=i*Math.PI/30;
+ const r=i%5===0?1.34:1.365;
+ const len=i%5===0?.105:.045;
+ const mark=box(watch,.025,.018,len,
+  i%5===0?brightSteel:steel,
+  Math.sin(a)*r,Math.cos(a)*r,.47);
+ mark.rotation.z=-a;
+}
+
+// Dial
+cylinder(watch,1.245,1.245,.035,black,0,0,.55,128);
+
+// Dial minute track
+for(let i=0;i<60;i++){
+ const a=i*Math.PI/30;
+ const r=1.17;
+ const mark=box(watch,.018,.025,i%5===0?.12:.055,lume,
+  Math.sin(a)*r,Math.cos(a)*r,.578);
+ mark.rotation.z=-a;
+}
+
+// Hour indices
+for(let i=0;i<12;i++){
+ const a=i*Math.PI/6;
+ const r=.99;
+ const isQuarter=i%3===0;
+ const marker=new THREE.Mesh(
+  new THREE.BoxGeometry(isQuarter?.13:.105,isQuarter?.22:.14,.045),
+  lume
+ );
+ marker.position.set(Math.sin(a)*r,Math.cos(a)*r,.60);
+ marker.rotation.z=-a;
+ watch.add(marker);
+}
+
+// 12 o'clock triangle
+const triangle=new THREE.Mesh(
+ new THREE.ConeGeometry(.075,.16,3),lume
+);
+triangle.position.set(0,1.09,.61);
+watch.add(triangle);
+
+// Date window and date disc
+box(watch,.30,.23,.025,brightSteel,.79,.05,.595);
+box(watch,.255,.18,.018,black,.79,.05,.615);
+const dateCanvas=document.createElement('canvas');
+dateCanvas.width=128; dateCanvas.height=128;
+const dateCtx=dateCanvas.getContext('2d');
+const dateTexture=new THREE.CanvasTexture(dateCanvas);
+dateTexture.colorSpace=THREE.SRGBColorSpace;
+const dateNumber=new THREE.Mesh(
+ new THREE.PlaneGeometry(.21,.16),
+ new THREE.MeshBasicMaterial({map:dateTexture,transparent:true,depthWrite:false})
+);
+dateNumber.position.set(.79,.05,.655);
+watch.add(dateNumber);
+let shownDate=-1;
+function updateDate(day){
+ if(shownDate===day)return;
+ shownDate=day;
+ dateCtx.clearRect(0,0,128,128);
+ dateCtx.fillStyle='#ffffff';
+ dateCtx.font='bold 76px Arial';
+ dateCtx.textAlign='center';
+ dateCtx.textBaseline='middle';
+ dateCtx.fillText(String(day),64,66);
+ dateTexture.needsUpdate=true;
+}
+updateDate(new Date().getDate());
+
+
+// Dial text as canvas texture
+const dialCanvas=document.createElement('canvas');
+dialCanvas.width=512;dialCanvas.height=512;
+const ctx=dialCanvas.getContext('2d');
+ctx.textAlign='center';
+ctx.fillStyle='#d9e3d8';
+ctx.font='bold 25px Arial';
+ctx.fillText('TELEGERAM',256,190);
+ctx.font='bold 13px Arial';
+ctx.fillText('PRECISION AUTOMATIC',256,212);
+ctx.font='12px Arial';
+ctx.fillText('WATCH 001',256,310);
+ctx.font='10px Arial';
+ctx.fillText('SUPERLATIVE CHRONOMETER',256,330);
+ctx.fillText('OFFICIALLY CERTIFIED',256,345);
+const texture=new THREE.CanvasTexture(dialCanvas);
+texture.colorSpace=THREE.SRGBColorSpace;
+const dialText=new THREE.Mesh(
+ new THREE.PlaneGeometry(1.05,1.05),
+ new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false})
+);
+dialText.position.set(0,0,.586);
+watch.add(dialText);
+
+// Crown emblem, stylized small gold coronet
+const crownGroup=new THREE.Group();
+for(let i=0;i<5;i++){
+ const p=new THREE.Mesh(new THREE.SphereGeometry(.025,12,8),gold);
+ p.position.set((i-2)*.055,.15+(i%2)*.035,0);
+ crownGroup.add(p);
+}
+crownGroup.position.set(0,.76,.615);
+watch.add(crownGroup);
+
+// Hands pivot at the exact dial center
+function makeHand(length,width,mat,tail=.18){
+ const g=new THREE.Group();
+ const shape=new THREE.Shape();
+ shape.moveTo(-width/2,-tail);
+ shape.lineTo(-width*.42,length*.72);
+ shape.lineTo(0,length);
+ shape.lineTo(width*.42,length*.72);
+ shape.lineTo(width/2,-tail);
+ shape.closePath();
+ const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),mat);
+ mesh.position.z=.025;g.add(mesh);
+ g.position.z=.59;
+ const pin=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.035,32),gold);
+ pin.rotation.x=Math.PI/2;pin.position.z=.035;g.add(pin);
+ watch.add(g);return g;
+}
+const hourHand=makeHand(.67,.105,brightSteel,.19);
+const minuteHand=makeHand(.91,.075,brightSteel,.16);
+const secondHand=makeHand(1.04,.022,gold,.24);
+
+
+// Central pin
+const pin=new THREE.Mesh(new THREE.SphereGeometry(.075,24,16),gold);
+pin.position.z=.62;watch.add(pin);
+
+// Glass crystal
+const glassMat=new THREE.MeshPhysicalMaterial({
+ color:0xb9d8e8,metalness:0,roughness:.08,
+ transmission:.12,transparent:true,opacity:.13,
+ clearcoat:1,clearcoatRoughness:.05
+});
+cylinder(watch,1.255,1.255,.018,glassMat,0,0,.64,128);
+
+// Crown at right side
+const crown= new THREE.Group();
+const crownBase=new THREE.Mesh(
+ new THREE.CylinderGeometry(.13,.13,.23,48),brightSteel
+);
+crownBase.rotation.z=Math.PI/2;crown.add(crownBase);
+for(let i=0;i<12;i++){
+ const a=i*Math.PI/6;
+ const tooth=box(crown,.12,.035,.045,steel,.12,Math.cos(a)*.105,Math.sin(a)*.105);
+ tooth.rotation.x=a;
+}
+crown.position.set(1.53,0,.02);
+watch.add(crown);
+
+// Side guards and lugs
+for(const s of [-1,1]){
+ const lug1=box(watch,.42,.22,.38,steel,s*.91,0,.12);
+ lug1.rotation.z=s*.22;
+ const lug2=box(watch,.42,.22,.38,steel,s*.91,0,-.12);
+ lug2.rotation.z=s*.22;
+}
+
+
+// TELEGERAM_REAR_MEDALLION
+// Solid rear case medallion with engraved brand emblem
+cylinder(watch,1.08,1.08,.075,steel,0,0,-.255,128);
+
+const rearOuterRing = new THREE.Mesh(
+ new THREE.TorusGeometry(.99,.026,16,128),
+ brightSteel
+);
+rearOuterRing.position.set(0,0,-.303);
+watch.add(rearOuterRing);
+
+const rearInnerRing = new THREE.Mesh(
+ new THREE.TorusGeometry(.88,.009,12,128),
+ gold
+);
+rearInnerRing.position.set(0,0,-.304);
+watch.add(rearInnerRing);
+
+// Engraved Telegram-inspired emblem and TELEGERAM wordmark
+const rearCanvas = document.createElement('canvas');
+rearCanvas.width = 512;
+rearCanvas.height = 512;
+const rearCtx = rearCanvas.getContext('2d');
+
+rearCtx.clearRect(0,0,512,512);
+
+rearCtx.strokeStyle = '#dce5eb';
+rearCtx.lineWidth = 5;
+rearCtx.beginPath();
+rearCtx.arc(256,210,112,0,Math.PI*2);
+rearCtx.stroke();
+
+// Paper-plane emblem
+rearCtx.fillStyle = '#3390ec';
+rearCtx.beginPath();
+rearCtx.moveTo(180,207);
+rearCtx.lineTo(332,150);
+rearCtx.lineTo(295,278);
+rearCtx.lineTo(253,244);
+rearCtx.lineTo(230,267);
+rearCtx.lineTo(232,228);
+rearCtx.closePath();
+rearCtx.fill();
+
+rearCtx.fillStyle = '#ffffff';
+rearCtx.beginPath();
+rearCtx.moveTo(228,230);
+rearCtx.lineTo(354,132);
+rearCtx.lineTo(253,251);
+rearCtx.closePath();
+rearCtx.fill();
+
+rearCtx.fillStyle = '#e5edf2';
+rearCtx.font = 'bold 43px Arial';
+rearCtx.textAlign = 'center';
+rearCtx.textBaseline = 'middle';
+rearCtx.fillText('TELEGERAM',256,390);
+
+rearCtx.fillStyle = '#aebbc5';
+rearCtx.font = '18px Arial';
+rearCtx.fillText('WATCH 001',256,425);
+
+const rearTexture = new THREE.CanvasTexture(rearCanvas);
+rearTexture.colorSpace = THREE.SRGBColorSpace;
+
+const rearMark = new THREE.Mesh(
+ new THREE.PlaneGeometry(1.48,1.48),
+ new THREE.MeshBasicMaterial({
+  map:rearTexture,
+  transparent:true,
+  depthWrite:false,
+  side:THREE.DoubleSide
+ })
+);
+rearMark.position.set(0,0,-.309);
+rearMark.rotation.y=Math.PI;
+watch.add(rearMark);
+
+// Slightly tilted initial display
+watch.scale.setScalar(1.00); // Fit full watch and bracelet inside mobile viewport
+watch.rotation.x=-.12;
+watch.rotation.y=-.18;
+
+function updateClock(){
+ const now=new Date();
+ updateDate(now.getDate());
+ const ms=now.getMilliseconds();
+ const sec=now.getSeconds()+ms/1000;
+ const min=now.getMinutes()+sec/60;
+ const hrs=(now.getHours()%12)+min/60;
+
+ // Hands rotate clockwise from 12 o'clock
+ hourHand.rotation.z=-hrs*Math.PI/6;
+ minuteHand.rotation.z=-min*Math.PI/30;
+ secondHand.rotation.z=-sec*Math.PI/30;
+
+ document.getElementById('clock').textContent=
+  now.toLocaleTimeString(undefined,{hour12:false});
+}
+
+function resize(){
+ const rect=stage.getBoundingClientRect();
+ const w=Math.max(1,Math.floor(stage.clientWidth||rect.width||window.innerWidth));
+ const h=Math.max(1,Math.floor(stage.clientHeight||rect.height||window.innerHeight));
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h,false);
+}
+window.addEventListener('resize',resize);
+if(typeof ResizeObserver!=='undefined'){
+ const stageObserver=new ResizeObserver(()=>resize());
+ stageObserver.observe(stage);
+}
+resize();
+requestAnimationFrame(resize);
+
+function animate(){
+ requestAnimationFrame(animate);
+ updateClock();
+ controls.update();
+ renderer.render(scene,camera);
+}
+animate();
+
+if(tg){
+ try{
+  tg.ready();
+  tg.expand();
+  if(tg.BackButton){
+   tg.BackButton.show();
+   tg.BackButton.onClick(()=>{
+    tg.BackButton.hide();
+    window.location.href='index.html';
+   });
+  }
+ }catch(err){console.warn('Telegram back button unavailable:',err)}
+}
+
+}catch(e){
+ errorBox.style.display='grid';
+ errorBox.textContent='3D preview could not start: '+e.message;
+ console.error(e);
+}
+</script>
+</body>
+</html>
