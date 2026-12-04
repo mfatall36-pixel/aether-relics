@@ -39,6 +39,15 @@ h1{font-size:21px;margin:8px 0 6px}
 .section p{font-size:11px;color:var(--hint);line-height:1.6;margin:0}
 .footer{text-align:center;color:var(--hint);font-size:10px;line-height:1.7;padding:22px 8px 8px}
 @media(min-width:480px){.app{padding-left:22px;padding-right:22px}}
+
+.wallet-panel{background:var(--panel);border-radius:15px;padding:15px;margin:18px 0}
+.wallet-heading{font-size:13px;font-weight:700;margin:0 0 7px}
+.wallet-note{font-size:11px;color:var(--hint);line-height:1.6;margin:0 0 13px}
+.wallet-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ton-connect-button{min-height:42px}
+.wallet-status{font-size:11px;color:var(--hint);line-height:1.5;margin-top:11px;overflow-wrap:anywhere}
+.wallet-disconnect{display:none;border:0;border-radius:10px;padding:11px 14px;background:#17212b;color:var(--link);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -50,6 +59,17 @@ h1{font-size:21px;margin:8px 0 6px}
 <main>
 <h1>Digital collectibles</h1>
 <p class="intro">Explore the TELEGERAM collection. Open each item to view its details and interactive preview.</p>
+
+<section class="wallet-panel" aria-label="TON wallet connection">
+ <h2 class="wallet-heading">TON WALLET</h2>
+ <p class="wallet-note">Connect a wallet to view its connection status. This is a connection-only preview; payments and transfers are disabled.</p>
+ <div class="wallet-controls">
+  <div id="ton-connect-button"></div>
+  <button class="wallet-disconnect" id="ton-disconnect" type="button">Disconnect</button>
+ </div>
+ <div class="wallet-status" id="ton-wallet-status" role="status" aria-live="polite">Wallet connection is available after this page is published.</div>
+</section>
+
 
 <article class="product">
  <div class="art"><iframe class="frame" src="./watch-preview.html?embed=1" title="WATCH-001 3D preview" loading="lazy"></iframe></div>
@@ -103,4 +123,68 @@ h1{font-size:21px;margin:8px 0 6px}
  theme();try{tg.onEvent('themeChanged',theme);tg.ready();tg.expand();tg.BackButton.hide()}catch(e){}
 })();
 </script>
+
+<script src="./assets/tonconnect-ui.min.js"></script>
+<script>
+(function(){
+  const statusEl = document.getElementById('ton-wallet-status');
+  const disconnectBtn = document.getElementById('ton-disconnect');
+  const connectRoot = document.getElementById('ton-connect-button');
+  if (!statusEl || !connectRoot || !disconnectBtn) return;
+
+  function showStatus(message, connected) {
+    statusEl.textContent = message;
+    disconnectBtn.style.display = connected ? 'inline-block' : 'none';
+  }
+
+  try {
+    if (!window.TON_CONNECT_UI || !window.TON_CONNECT_UI.TonConnectUI) {
+      showStatus('TON Connect could not be loaded. Please reload the page.', false);
+      return;
+    }
+
+    const tonConnectUI = new window.TON_CONNECT_UI.TonConnectUI({
+      manifestUrl: 'https://mfatall36-pixel.github.io/aether-relics/tonconnect-manifest.json',
+      buttonRootId: 'ton-connect-button',
+      analytics: { mode: 'off' }
+    });
+
+    tonConnectUI.setConnectionNetwork('-239');
+
+    tonConnectUI.onStatusChange(function(wallet) {
+      if (!wallet || !wallet.account || !wallet.account.address) {
+        showStatus('Wallet not connected.', false);
+        return;
+      }
+
+      const address = wallet.account.address;
+      const shortAddress = address.length > 16
+        ? address.slice(0, 8) + '…' + address.slice(-6)
+        : address;
+
+      showStatus('Connected · ' + shortAddress + ' · Connection only; no payment or transfer is enabled.', true);
+    }, function(error) {
+      console.error('TON Connect status error:', error);
+      showStatus('Wallet connection status could not be read.', false);
+    });
+
+    disconnectBtn.addEventListener('click', async function() {
+      disconnectBtn.disabled = true;
+      try {
+        await tonConnectUI.disconnect();
+        showStatus('Wallet disconnected.', false);
+      } catch (error) {
+        console.error('TON disconnect error:', error);
+        showStatus('Could not disconnect. Please try again.', true);
+      } finally {
+        disconnectBtn.disabled = false;
+      }
+    });
+  } catch (error) {
+    console.error('TON Connect initialization error:', error);
+    showStatus('TON Connect could not be initialized. Check the published manifest and reload.', false);
+  }
+})();
+</script>
+
 </body></html>
