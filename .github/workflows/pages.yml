@@ -1,21 +1,51 @@
-name: Deploy TELEGERAM
+name: TELEGERAM Auto Deploy and Recovery
 
 on:
   push:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  build:
+  healthcheck:
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    outputs:
+      healthy: ${{ steps.probe.outputs.healthy }}
+    steps:
+      - name: Check live website
+        id: probe
+        shell: bash
+        run: |
+          URL="https://mfatall36-pixel.github.io/aether-relics/"
+          for attempt in 1 2 3; do
+            if curl -fsSL --max-time 20 "$URL" | grep -qi 'TELEGERAM'; then
+              echo "healthy=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "healthy=false" >> "$GITHUB_OUTPUT"
+          echo "Website unavailable or expected content missing."
+
+  deploy:
+    needs: healthcheck
+    if: always() && (github.event_name != 'schedule' || needs.healthcheck.outputs.healthy != 'true')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,17 +57,24 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: release-site
+          name: github-pages
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify deployment
+        shell: bash
+        env:
+          DEPLOY_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          URL="${DEPLOY_URL:-https://mfatall36-pixel.github.io/aether-relics/}"
+          for attempt in 1 2 3 4 5; do
+            if curl -fsSL --max-time 20 "$URL" | grep -qi 'TELEGERAM'; then
+              echo "Deployment verified."
+              exit 0
+            fi
+            sleep 12
+          done
+          echo "Deployment verification failed."
+          exit 1
